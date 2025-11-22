@@ -1,0 +1,8 @@
+ 프로그램
+   BeforeStart
+     스크립트: Feature.script
+     modbus_tcp("192.168.0.31")
+   로봇 프로그램
+     get_r1_cp≔modbus_get_data_tcp(p[0.21845,0.2799,0.60906,0,0,0])
+     cp_register≔pose_trans(포인트_1_const, get_r1_cp)
+     servo_move(cp_register)

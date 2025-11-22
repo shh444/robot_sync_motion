@@ -1,0 +1,125 @@
+def P210928_gwkia_develop_01():
+  set_gravity([0.0, 0.0, 9.82])
+  set_target_payload(5.000000, [0.027000, 0.000000, 0.068000], [0.022505, 0.022505, 0.022505, 0.000000, 0.000000, 0.000000])
+  set_tcp(p[0.0,0.0,0.0,0.0,0.0,0.0])
+  set_tool_communication(True, 1000000, 2, 1, 1.5, 3.5)
+  set_tool_output_mode(0)
+  set_tool_digital_output_mode(0, 1)
+  set_tool_digital_output_mode(1, 1)
+  set_tool_voltage(0)
+  set_safety_mode_transition_hardness(1)
+  set_standard_analog_input_domain(0, 1)
+  set_standard_analog_input_domain(1, 1)
+  set_tool_analog_input_domain(0, 1)
+  set_tool_analog_input_domain(1, 1)
+  set_analog_outputdomain(0, 0)
+  set_analog_outputdomain(1, 0)
+  set_input_actions_to_default()
+  set_runstate_standard_digital_outputs([4,5])
+  set_runstate_standard_digital_output_to_value(4, 1)
+  set_runstate_standard_digital_output_to_value(5, 1)
+  step_count_9304c71d_d334_4e2c_a186_7508943422da = 0.0
+  thread Step_Counter_Thread_2ea06f30_857b_4c0a_a9b3_396eaf7a4416():
+    while (True):
+      step_count_9304c71d_d334_4e2c_a186_7508943422da = step_count_9304c71d_d334_4e2c_a186_7508943422da + 1.0
+      sync()
+    end
+  end
+  run Step_Counter_Thread_2ea06f30_857b_4c0a_a9b3_396eaf7a4416()
+  global i_cnt_pad_2=2
+  global i_cnt_pad_1=0
+  global i_Write_Value=[1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  global i_Read_Value=[0, 25, 256, 0, 256, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 256, 0, 0, 0, 0, 256, 0, 0, 0, 0, 256, 256, 256, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  # begin: URCap Installation Node
+  #   Source: OnRobot, 5.10.1, OnRobot A/S
+  #   Type: OnRobot 설정
+  # end: URCap Installation Node
+  $ 1 "BeforeStart"
+  $ 2 "socket_close()"
+  socket_close()
+  $ 3 "ip_address≔'192.168.0.101'"
+  global ip_address="192.168.0.101"
+  $ 7 "comm_open≔socket_open(ip_address,1000)"
+  global comm_open=socket_open(ip_address,1000)
+  $ 8 "Loop comm_open≟ False "
+  while (comm_open ==   False  ):
+    $ 9 "comm_open≔socket_open(ip_address,1000)"
+    global comm_open=socket_open(ip_address,1000)
+  end
+  $ 10 "tDivision≔65536"
+  global tDivision=65536
+  $ 16 "Thread_1"
+  thread Thread_1():
+    while (True):
+      $ 17 "Wait: 0.01"
+      sleep(0.01)
+      $ 18 "tRead_Int≔socket_read_binary_integer(25)"
+      global tRead_Int=socket_read_binary_integer(25)
+      $ 19 "tSize_Int≔size(tRead_Int)"
+      global tSize_Int=size(tRead_Int)
+      $ 20 "If tSize_Int≥25"
+      if (tSize_Int >= 25):
+        $ 21 "cnt_i≔1"
+        global cnt_i=1
+        $ 22 "Loop (cnt_i < tSize_Int) and (cnt_i < 26)"
+        while ((cnt_i < tSize_Int)  and  (cnt_i < 26)):
+          $ 23 "out_index≔cnt_i*2"
+          global out_index=cnt_i*2
+          $ 24 "tF≔1.0/tDivision"
+          global tF=1.0/tDivision
+          $ 25 "tHi≔floor(tRead_Int[cnt_i]*tF)"
+          global tHi=floor(tRead_Int[cnt_i]*tF)
+          $ 26 "tLow≔tRead_Int[cnt_i]%tDivision"
+          global tLow=tRead_Int[cnt_i]%tDivision
+          $ 27 "i_Read_Value[out_index+1]=tLow"
+          i_Read_Value[out_index+1]=tLow
+          $ 28 "i_Read_Value[out_index+0]=tHi"
+          i_Read_Value[out_index+0]=tHi
+          $ 29 "cnt_i=cnt_i+1"
+          cnt_i=cnt_i+1
+        end
+      end
+    end
+  end
+  threadId_Thread_1 = run Thread_1()
+  $ 30 "Thread_2"
+  thread Thread_2():
+    while (True):
+      $ 31 "Wait: 0.01"
+      sleep(0.01)
+      $ 32 "tSize_Int2≔size(i_Write_Value)"
+      global tSize_Int2=size(i_Write_Value)
+      $ 33 "tWrite_Int≔[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]"
+      global tWrite_Int=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+      $ 34 "cnt_i2≔0"
+      global cnt_i2=0
+      $ 35 "Loop cnt_i2<(tSize_Int2/2)"
+      while (cnt_i2<(tSize_Int2/2)):
+        $ 36 "in_index≔cnt_i2*2"
+        global in_index=cnt_i2*2
+        $ 37 "tHi2≔i_Write_Value[in_index+1]*tDivision"
+        global tHi2=i_Write_Value[in_index+1]*tDivision
+        $ 38 "tLow2≔i_Write_Value[in_index+0]"
+        global tLow2=i_Write_Value[in_index+0]
+        $ 39 "tWrite_Int[cnt_i2]=tHi2+tLow2"
+        tWrite_Int[cnt_i2]=tHi2+tLow2
+        $ 40 "cnt_i2=cnt_i2+1"
+        cnt_i2=cnt_i2+1
+      end
+      $ 41 "socket_send_int(tWrite_Int)"
+      socket_send_int(tWrite_Int)
+    end
+  end
+  threadId_Thread_2 = run Thread_2()
+  while (True):
+    $ 11 "Robot Program"
+    $ 12 "Wait: 1.0"
+    sleep(1.0)
+    $ 13 "i_Write_Value[1]=1"
+    i_Write_Value[1]=1
+    $ 14 "Wait: 1.0"
+    sleep(1.0)
+    $ 15 "i_Write_Value[1]=0"
+    i_Write_Value[1]=0
+  end
+end

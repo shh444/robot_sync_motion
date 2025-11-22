@@ -1,0 +1,976 @@
+ Program
+   BeforeStart
+     socket_close()
+     ip_address≔"192.168.0.101"
+     'socket_open(ip_address,1000)'
+     'var_1≔size(i_Read_Value)'
+     'var_2≔size(i_Write_Value)'
+     comm_open≔socket_open(ip_address,1000)
+     Loop comm_open≟ False 
+       comm_open≔socket_open(ip_address,1000)
+     tDivision≔65536
+     tDiv2≔256
+     tGovern≔0
+     tGovern_Emblem≔0
+     i_Write_Value[0]=1
+     i_Write_Value[10]=1
+     i_Write_Value[20]=0
+     tUnderFilmOff≔ False 
+     tIOTest≔ False 
+     tMotionTest≔ True 
+     tBackRMSucc≔ False 
+   Robot Program
+     'i_Write_Value[10]=1'
+     If tBackRMSucc≟ False 
+       IO Reset
+         cnt_i4≔15
+         Loop cnt_i4<34
+           i_Write_Value[cnt_i4]=0
+           cnt_i4=cnt_i4+1
+     Wait tGovern≠0
+     Switch tGovern
+       Case 1
+         Wait: 0.1
+         Call sub_attach_flim
+       Case 2
+         Wait: 0.1
+         Call sub_attach_emblem
+       Case 3
+         Wait: 0.1
+         Call sub_chg_film
+       Case 4
+         Wait: 0.1
+         Call sub_chg_emblem
+       Case 5
+         Wait: 0.01
+         Call subIOTest
+       Case 6
+         Wait: 0.01
+         Call subMotionTest
+       Default Case
+         Wait: 0.1
+         MoveJ
+           Home_pos
+           'Waypoint_1'
+   subMotionTest
+     tMotionNum≔'Select Motion Test Number'
+     Switch tMotionNum
+       Case 1
+         Popup: Motion,Film Removing
+         MoveJ
+           Home_pos
+         MoveJ
+           pFilmAppP1
+         MoveJ
+           pFilmAppP2
+         MoveJ
+           pFilmAppP3
+         MoveL
+           pFilmRemvP1
+         'Wait: 0.75'
+         Upper Film Cyl Vacuum On
+           i_Write_Value[20]=1
+           Wait i_Read_Value[20]≟1
+           Wait: 1.0
+           'Popup: Upper_Cyl Vacuum Test'
+           'i_Write_Value[20]=0'
+           'Wait i_Read_Value[20]≟0'
+         MoveJ
+           pFilmRemvP2
+         'MoveL'
+         'MoveJ'
+         MoveJ
+           pFilmRemvP23
+         Upper Film Cyl L Up
+           i_Write_Value[16]=1
+           'i_Write_Value[18]=1'
+           Wait: 0.5
+           i_Write_Value[16]=0
+           'i_Write_Value[18]=0'
+           Wait i_Read_Value[16]≟1
+           'Wait i_Read_Value[18]≟1'
+           'Popup: Upper Film Cyl L Up Test'
+         MoveJ
+           pFilmRemvP24
+         MoveJ
+           pFilmRemvP23
+         Upper Film Cyl R Up
+           'i_Write_Value[16]=1'
+           i_Write_Value[18]=1
+           Wait: 0.5
+           'i_Write_Value[16]=0'
+           i_Write_Value[18]=0
+           'Wait i_Read_Value[16]≟1'
+           Wait i_Read_Value[18]≟1
+           'Popup: Upper Film Cyl L Up Test'
+         MoveJ
+           pFilmRemvP26
+         'MoveJ'
+         MoveJ
+           pFilmRemvP27
+         MoveJ
+           pFilmRemvP28
+         MoveL
+           pFilmRemvP29
+         'MoveL'
+         'MoveL'
+         'Upper Film Cyl Up'
+         Popup: Film Remove
+       Case 2
+         Popup: Motion,Film Attaching Test1
+         Motion,Cylinder Up
+           i_Write_Value[18]=1
+           Wait: 0.5
+           i_Write_Value[18]=0
+           Wait: 1.1
+         MoveJ
+           pFilmAttP0
+           pFilmAttP1
+         'Popup: Plz, Cylinder Up'
+         Motion,TouchDown
+           MoveL
+             pFilmAttP2
+           Motion,Cylinder Purge
+             i_Write_Value[40]=1
+             Wait: 0.5
+             i_Write_Value[40]=0
+           Force
+             Wait: 0.5
+             'MoveL'
+             Motion,Roadless Right
+               'Roadless,Right'
+               i_Write_Value[17]=1
+               Wait: 0.5
+               i_Write_Value[17]=0
+               Wait: 1.8
+             Motion,Cylinder Up
+               i_Write_Value[18]=1
+               Wait: 0.5
+               i_Write_Value[18]=0
+               Wait: 2.0
+             'Popup: Motion,Purge Film'
+             Upper Film Cyl Vacuum Off
+               i_Write_Value[20]=0
+               Wait i_Read_Value[20]≟0
+               Wait: 1.0
+               'Popup: Upper_Cyl Vacuum Test'
+               'i_Write_Value[20]=0'
+               'Wait i_Read_Value[20]≟0'
+             'Motion,Roadless Left'
+             'Wait: 0.5'
+           MoveL
+             Waypoint_25
+         Motion,RollUp1
+           Force
+             Wait: 0.15
+             MoveL
+               Waypoint_28
+             'MoveP'
+           MoveL
+             Waypoint_28
+             Waypoint_29
+           MoveL
+             Waypoint_30
+           Force
+             Wait: 0.75
+             MoveL
+               Waypoint_34
+           MoveL
+             Waypoint_79
+             Waypoint_80
+             Waypoint_81
+           Force
+             Wait: 0.75
+             MoveL
+               Waypoint_82
+           MoveL
+             Waypoint_83
+           MoveL
+             Waypoint_35
+           MoveL
+             Waypoint_26
+           Force
+             Wait: 1.0
+             Motion,Roadless Left
+               'Roadless,Left'
+               i_Write_Value[16]=1
+               Wait: 0.5
+               i_Write_Value[16]=0
+               Wait: 1.8
+             MoveL
+               Waypoint_31
+           MoveL
+             Waypoint_32
+             Waypoint_33
+             'Waypoint_27'
+           Force
+             Wait: 0.75
+             MoveL
+               Waypoint_21
+               'Waypoint_22'
+               'Waypoint_23'
+               'Waypoint_24'
+           MoveL
+             pAttachW1E1
+             pAttachW1E2
+           'Popup: Step'
+         'Motion,RollUp2'
+         Motion,Tool Change
+           MoveJ
+             pAttachW2E1
+             pAttachW2E2
+             pAttachW2E3
+         Motion,Applicator1
+           MoveJ
+             pAttachW3S1
+           MoveL
+             pAttachW3S2
+           Force
+             'MoveP'
+             Wait: 0.3
+             MoveL
+               Waypoint_36
+           MoveL
+             pAttachW3E1
+             pAttachW3E2
+         Motion,Applicator2
+           MoveJ
+             pAttachW4S1
+           MoveL
+             pAttachW4S2
+           Force
+             Wait: 0.3
+             'MoveP'
+             MoveL
+               Waypoint_37
+           MoveL
+             pAttachW4E1
+             pAttachW4E2
+         Motion,Applicator3
+           MoveJ
+             pAttachW5S1
+           MoveL
+             pAttachW5S2
+           Force
+             Wait: 0.3
+             MoveP
+               pAttachW5P1
+               pAttachW5P2
+               pAttachW5P3
+               pAttachW5P4
+               pAttachW5P5
+             'MoveL'
+           MoveL
+             pAttachW5E1
+             pAttachW5E2
+           Popup: step
+         Motion,Applicator4
+           MoveJ
+             pAttachW6S1
+           MoveL
+             pAttachW6S2
+           Force
+             MoveP
+               pAttachW6P1
+               pAttachW6P2
+               pAttachW6P3
+           MoveL
+             pAttachW6E1
+             pAttachW6E2
+         Motion,Applicator5
+           MoveJ
+             pAttachW7S1
+           MoveL
+             pAttachW7S2
+           Force
+             MoveP
+               pAttachW7P1
+               pAttachW7P2
+               pAttachW7P3
+           MoveL
+             pAttachW7E1
+             pAttachW7E2
+         Motion,Applicator6
+           MoveJ
+             pAttachW8S1
+           MoveL
+             pAttachW8S2
+           Force
+             MoveP
+               pAttachW8P1
+               pAttachW8P2
+               pAttachW8P3
+           MoveL
+             pAttachW8E1
+             pAttachW8E2
+           'Popup: step'
+         Motion,Applicator7
+           MoveJ
+             pAttachW9S1
+           MoveL
+             pAttachW9S2
+           Force
+             MoveP
+               pAttachW9P1
+               pAttachW9P2
+               pAttachW9P3
+           MoveL
+             pAttachW9E1
+             pAttachW9E2
+         Motion,Applicator8
+           MoveJ
+             Waypoint_40
+           MoveL
+             Waypoint_41
+           Force
+             MoveP
+               Waypoint_42
+               Waypoint_43
+               Waypoint_44
+           MoveL
+             Waypoint_45
+             Waypoint_46
+         Motion,Applicator9
+           MoveJ
+             Waypoint_47
+           MoveL
+             Waypoint_48
+           Force
+             MoveP
+               Waypoint_49
+               Waypoint_50
+               Waypoint_51
+           MoveL
+             Waypoint_52
+             Waypoint_53
+         Popup: Step
+       Case 3
+         Popup: Motion,Loading Emblm1
+         Motion,PickEmblm1
+           Set
+           MoveJ
+             pWayEmblm1
+             pEmblm1Up
+           MoveL
+             pEmblm1
+           Force
+             Wait: 1.0
+           IO,Em1Up On
+             i_Write_Value[24]=1
+             Wait: 0.75
+           MoveL
+             pEmblm1RM_p1
+             pEmblm1RM_p2
+             pEmblm1RM_p3
+             pEmblm1RM_p4
+           MoveJ
+             pEmblm1Up
+             pWayEmblm1
+             pEmblm1_w2
+             Waypoint_13
+             Waypoint_14
+             Waypoint_15
+           MoveL
+             Waypoint_16
+             Waypoint_17
+           Force
+             Wait: 2.0
+           MoveL
+             Waypoint_18
+             Waypoint_19
+             Waypoint_20
+             Waypoint_54
+             Wait: 0.5
+             Waypoint_55
+             Waypoint_56
+             Waypoint_57
+           MoveJ
+             Waypoint_58
+           IO,Em1Up Off
+             i_Write_Value[24]=0
+             'Wait: 0.75'
+           Popup: Motion,Attach Emblem1 End
+       Case 4
+         Popup: Motion,Loading Emblm2
+         Motion,PickEmblm2
+           Set
+           MoveJ
+             Waypoint_59
+             pEmblm2Up
+           MoveL
+             pEmblm2
+           Force
+             Wait: 1.0
+           IO,Em2Up On
+             i_Write_Value[25]=1
+             Wait: 1.0
+           MoveL
+             Waypoint_60
+             Waypoint_61
+             Waypoint_62
+             Waypoint_63
+           MoveL
+             pEmblm2Up
+           MoveJ
+             Waypoint_64
+             Waypoint_66
+             Waypoint_67
+           MoveL
+             Waypoint_65
+           Force
+             Wait: 1.0
+           IO,Em2Up Off
+             i_Write_Value[25]=0
+             Wait: 0.5
+           MoveL
+             Waypoint_67
+           IO,Em2Up On
+             i_Write_Value[25]=1
+             'Wait: 1.0'
+           MoveL
+             Waypoint_68
+             Waypoint_69
+           Force
+             Wait: 1.0
+           MoveL
+             'Waypoint_69'
+             Waypoint_68
+             Waypoint_70
+             Waypoint_71
+           IO,Em2Up Off
+             i_Write_Value[25]=0
+             Wait: 1.0
+             i_Write_Value[25]=1
+           MoveL
+             Waypoint_68
+             Waypoint_69
+           Force
+             Wait: 1.0
+           MoveL
+             'Waypoint_69'
+             Waypoint_68
+             Waypoint_70
+             Waypoint_71
+           IO,Em2Up Off
+             i_Write_Value[25]=0
+             'Wait: 1.0'
+             'i_Write_Value[25]=1'
+           'MoveJ'
+           'MoveL'
+       Case 5
+         Popup: Motion,Loading Emblm3
+         Motion,PickEmblm3
+           Set
+           MoveJ
+             pWaytoEmblm3
+             pEmblm3Up
+           MoveL
+             pEmblm3
+           Force
+             Wait: 1.0
+           IO,Em3Up On
+             i_Write_Value[26]=1
+             Wait: 0.75
+           MoveL
+             pEmblm3RM_p1
+             pEmblm3RM_p2
+             Waypoint_11
+             pEmblm3RM_p3
+           tBackRMSucc= True 
+         Motion,AttachEmblm3
+           Set
+           MoveJ
+             pEmblm3Up
+             pWaytoEmblm3
+             pSportage_W1
+             pSportage_W2
+             'Waypoint_6'
+             'Waypoint_8'
+             'Waypoint_9'
+           MoveL
+             pSportage_W3
+             pSportage_W4
+           Force
+             Wait: 0.75
+           Wait: 0.5
+           Force
+             MoveL
+               'Waypoint_7'
+               Waypoint_10
+             Wait: 2.3
+           MoveL
+             pSportage_B1
+             Waypoint_12
+             Waypoint_72
+             Waypoint_73
+           Force
+             Wait: 1.5
+           MoveL
+             Waypoint_74
+             Waypoint_75
+             Waypoint_76
+             Waypoint_77
+             Waypoint_78
+           IO,Em3Up Off
+             i_Write_Value[26]=0
+             Wait: 0.75
+           Popup: Motion,Attach Emblem3 End
+       Case 6
+         Popup: Motion,Attach Emblm1
+         'Motion,AttachEmblm1'
+       Case 7
+         Popup: Motion,Attach Emblm2
+         'Motion,AttachEmblm2'
+       Case 8
+         Popup: Motion,Attach Emblm3
+         Motion,AttachEmblm3
+           Set
+           MoveJ
+             pEmblm3Up
+             pWaytoEmblm3
+             pSportage_W1
+             pSportage_W2
+             'Waypoint_6'
+             'Waypoint_8'
+             'Waypoint_9'
+           MoveL
+             pSportage_W3
+             pSportage_W4
+           Force
+             Wait: 0.75
+           Wait: 0.5
+           Force
+             MoveL
+               'Waypoint_7'
+               Waypoint_10
+             Wait: 2.3
+           MoveL
+             pSportage_B1
+             Waypoint_12
+             Waypoint_72
+             Waypoint_73
+           Force
+             Wait: 1.5
+           MoveL
+             Waypoint_74
+             Waypoint_75
+             Waypoint_76
+             Waypoint_77
+             Waypoint_78
+           IO,Em3Up Off
+             i_Write_Value[26]=0
+             Wait: 0.75
+           Popup: Motion,Attach Emblem3 End
+       Case 9
+         Popup: Motion,AttachTool_Film
+         Motion,AttachTool_Film
+           Set
+           i_Write_Value[31]=0
+           i_Write_Value[32]=1
+           i_Write_Value[33]=1
+           MoveJ
+             pToolFilmUp
+           MoveL
+             pToolFilm
+           'Wait: 1.0'
+           ACT Clamp
+             i_Write_Value[31]=1
+             i_Write_Value[32]=0
+             Wait: 0.4
+             i_Write_Value[31]=0
+             Wait i_Read_Value[31]≟1
+             'Popup: ACT Clamp'
+           페이로드 설정: Tool_Film
+           MoveL
+             pToolFilmUp
+           i_Write_Value[33]=1
+           i_ToolSlct≔1
+           tRtnHome≔'If you want UR going home'
+           If tRtnHome≟ True 
+             MoveJ
+               Home_pos
+       Case 10
+         Popup: Motion,AttachTool_Emblm
+         Motion,AttachToolEmblm
+           Set
+           i_Write_Value[31]=0
+           i_Write_Value[33]=1
+           i_Write_Value[32]=1
+           Wait: 0.5
+           'Wait i_Read_Value[32]≟1'
+           MoveJ
+             pToolEmblmUp
+           MoveL
+             pToolEmblm
+           'Wait: 1.0'
+           ACT Clamp
+             i_Write_Value[31]=1
+             i_Write_Value[32]=0
+             Wait: 0.5
+             i_Write_Value[31]=0
+             Wait i_Read_Value[31]≟1
+             'Popup: ACT Clamp'
+           페이로드 설정: Tool_Emblem
+           MoveL
+             pToolEmblmUp
+           i_ToolSlct≔2
+           i_Write_Value[33]=0
+           tRtnHome≔'If you want UR going home'
+           If tRtnHome≟ True 
+             MoveJ
+               Home_pos
+       Case 11
+         Popup: Motion,DetachTool_Film
+         Motion,DetachTool_Film
+           Set
+           i_Write_Value[31]=0
+           i_Write_Value[32]=0
+           MoveJ
+             pToolFilmUp
+           MoveL
+             pToolFilm
+           ACT Unclamp
+             i_Write_Value[31]=0
+             i_Write_Value[32]=1
+             i_Write_Value[33]=1
+             Wait: 0.5
+             Wait i_Read_Value[32]≟1
+             'Popup: ACT Unclamp'
+           Wait: 0.5
+           페이로드 설정: ToolUnclamp
+           MoveL
+             pToolFilmUp
+           i_Write_Value[32]=0
+           i_Write_Value[33]=0
+           i_ToolSlct≔0
+           tRtnHome≔'If you want UR going home'
+           If tRtnHome≟ True 
+             MoveJ
+               Home_pos
+       Case 12
+         Popup: Motion,DetachTool_Emblm
+         Motion,DetachToolEmblm
+           Set
+           i_Write_Value[31]=0
+           i_Write_Value[32]=0
+           i_Write_Value[33]=0
+           Wait: 0.25
+           MoveJ
+             pToolEmblmUp
+           MoveL
+             pToolEmblm
+           ACT Unclamp
+             i_Write_Value[31]=0
+             i_Write_Value[32]=1
+             i_Write_Value[33]=1
+             Wait: 0.5
+             Wait i_Read_Value[32]≟1
+             'Popup: ACT Unclamp'
+           Wait: 0.5
+           페이로드 설정: ToolUnclamp
+           MoveL
+             pToolEmblmUp
+           i_Write_Value[32]=0
+           i_Write_Value[33]=0
+           i_ToolSlct≔0
+           tRtnHome≔'If you want UR going home'
+           If tRtnHome≟ True 
+             MoveJ
+               Home_pos
+       Case 13
+         Popup: Motion,Film Removing Manual
+         Upper Film Cyl Down
+           'i_Write_Value[17]=1'
+           i_Write_Value[19]=1
+           Wait: 0.5
+           i_Write_Value[19]=0
+           'Wait i_Read_Value[17]≟1'
+           Wait i_Read_Value[19]≟1
+           'i_Write_Value[17]=0'
+           'Popup: Upper Film Cyl L Up Test'
+         IO,UnderVacumm Off
+           i_Write_Value[21]=0
+           Wait: 0.5
+           Wait i_Read_Value[21]≟0
+         MoveJ
+           Home_pos
+         MoveJ
+           pFilmAppP1
+         MoveJ
+           pFilmAppP2
+         MoveJ
+           pFilmAppP3
+         MoveL
+           pFilmRemvP1
+         Upper Film Cyl Vacuum On
+           i_Write_Value[20]=1
+           Wait i_Read_Value[20]≟1
+           Wait: 1.0
+           'Popup: Upper_Cyl Vacuum Test'
+           'i_Write_Value[20]=0'
+           'Wait i_Read_Value[20]≟0'
+         'Upper Film Cyl Up'
+         MoveL
+           pFilmUp
+         MoveJ
+           pFilmTilt
+           pFilmTilt2
+           pFilmTilt3
+           pFilmTilt4
+         IO,UnderVacumm On
+           i_Write_Value[21]=1
+           Wait: 0.5
+         MoveL
+           pFilmBackP1
+         MoveL
+           'Wait i_Read_Value[21]≟1'
+           Wait: 1.0
+           pFilmBackP2
+           pFilmBackP3
+           pFilmBackP4
+           pFilmBackP5
+           'pFilmBackP6'
+           'Waypoint_2'
+           'Waypoint_3'
+           'Waypoint_4'
+           'Waypoint_5'
+           'pFilmBackPEnd'
+         'Popup: Pick The Back Cover'
+         IO,UnderVacumm Off
+           i_Write_Value[21]=0
+           'Wait: 0.5'
+           'Wait i_Read_Value[21]≟0'
+         tBackRMSucc≔ True 
+         Popup: Remove Film Manual
+   subIOTest
+     var_3≔i_Read_Value[26]
+     cnt_j1≔16
+     Loop cnt_j1<34
+       i_Write_Value[cnt_j1]=0
+       cnt_j1=cnt_j1+1
+     tIO_num≔'Select_IO'
+     Switch tIO_num
+       Case 1
+         Upper Film Cyl L Down
+           i_Write_Value[17]=1
+           Wait i_Read_Value[17]≟1
+           Popup: Upper Film Cyl L Down Test
+           i_Write_Value[17]=0
+       Case 2
+         Upper Film Cyl R Down
+           i_Write_Value[19]=1
+           Wait i_Read_Value[19]≟1
+           Popup: Upper_Cyl R Down Test
+           i_Write_Value[19]=0
+       Case 3
+         Upper Film Cyl L Up
+           i_Write_Value[16]=1
+           Wait i_Read_Value[16]≟1
+           Popup: Upper Film Cyl L Up Test
+           i_Write_Value[16]=0
+       Case 4
+         Upper Film Cyl R Up
+           i_Write_Value[18]=1
+           Wait i_Read_Value[18]≟1
+           Popup: Upper Film Cyl R Up Test
+           i_Write_Value[18]=0
+       Case 5
+         Upper Film Cyl Vacuum 1s
+           i_Write_Value[20]=1
+           Wait i_Read_Value[20]≟1
+           Popup: Upper_Cyl Vacuum Test
+           Wait: 1.0
+           i_Write_Value[20]=0
+           Wait i_Read_Value[20]≟0
+       Case 6
+         Lower Film Off
+           i_Write_Value[22]=1
+           Wait i_Read_Value[22]≟1
+           Popup: Lower Film Off
+           i_Write_Value[22]=0
+       Case 7
+         ACT Clamp
+           i_Write_Value[32]=0
+           i_Write_Value[31]=1
+           Wait: 0.5
+           i_Write_Value[31]=0
+           Wait i_Read_Value[31]≟1
+           Popup: ACT Clamp
+       Case 8
+         ACT Unclamp
+           i_Write_Value[31]=0
+           i_Write_Value[32]=1
+           i_Write_Value[33]=1
+           Wait: 5.0
+           i_Write_Value[32]=0
+           Wait i_Read_Value[32]≟1
+           Popup: ACT Unclamp
+           i_Write_Value[33]=0
+       Case 9
+         Upper Emblem1 Vacuum 1s
+           i_Write_Value[24]=1
+           Wait i_Read_Value[24]≟1
+           Popup: Upper Emblem1 Vac Test
+           Wait: 1.0
+           i_Write_Value[24]=0
+           Wait i_Read_Value[24]≟0
+       Case 10
+         Upper Emblem2 Vacuum 1s
+           i_Write_Value[25]=1
+           Wait i_Read_Value[25]≟1
+           Popup: Upper Emblem2 Vacuum Test
+           Wait: 1.0
+           i_Write_Value[25]=0
+           Wait i_Read_Value[25]≟0
+       Case 11
+         Upper Emblem3 Vacuum 1s
+           i_Write_Value[26]=1
+           Wait i_Read_Value[26]≟1
+           Popup: Upper Emblem3 Vacuum Test
+           Wait: 1.0
+           i_Write_Value[26]=0
+           Wait i_Read_Value[26]≟0
+       Case 12
+         Lower Emblem 1 Off
+           i_Write_Value[27]=1
+           Popup: Lower Emblem 1 Off
+           Wait i_Read_Value[27]≟1
+           i_Write_Value[27]=0
+       Case 13
+         Lower Emblem 2 Off
+           i_Write_Value[28]=1
+           Popup: Lower Emblem 2 Off
+           Wait i_Read_Value[28]≟1
+           i_Write_Value[28]=0
+       Case 14
+         Lower Emblem 3 Off
+           i_Write_Value[29]=1
+           Popup: Lower Emblem 3 Off
+           Wait i_Read_Value[29]≟1
+           i_Write_Value[29]=0
+   sub_chg_emblem
+     Wait: 0.1
+     Wait tGovern_Emblem≠0
+   sub_chg_film
+     Wait: 0.1
+   sub_attach_emblem
+     Wait: 0.1
+   sub_attach_flim
+     Wait: 0.1
+     MoveJ
+       Home_pos
+     DownCylLR
+       If i_Read_Value[17]≠1 and i_Read_Value[19]≠1
+         i_Write_Value[17]=1
+         i_Write_Value[19]=1
+         Wait i_Read_Value[17]≟1 and i_Read_Value[19]≟1
+         i_Write_Value[17]=0
+         i_Write_Value[19]=0
+         'Wait: 0.5'
+     MoveJ
+       pFilmPickup
+     MoveL
+       pFilmPick
+     Pick Film
+       i_Write_Value[20]=1
+       'i_Write_Value[21]=1'
+       Wait i_Read_Value[20]≟1
+       'i_Write_Value[20]=0'
+       'i_Write_Value[21]=0'
+       Wait: 0.5
+     MoveL
+       pFilmPickup
+     UpCylLR
+       i_Write_Value[16]=1
+       i_Write_Value[18]=1
+       Wait i_Read_Value[16]≟1 and i_Read_Value[18]≟1
+       i_Write_Value[16]=0
+       i_Write_Value[18]=0
+     tUnderFilmOff= True 
+     MoveJ
+       p_film_door_app
+       p_dr_touchup
+     MoveL
+       p_dr_touchdown
+     MoveL
+       p_dr_p1
+       p_dr_p2
+     Put Flim
+       i_Write_Value[20]=0
+       'i_Write_Value[21]=0'
+       Wait i_Read_Value[20]≟0
+       Wait: 0.5
+     MoveL
+       p_dr_touchup
+     MoveJ
+       p_film_door_app
+       Home_pos
+   Thread_1
+     Wait: 0.1
+     tRead_Int≔socket_read_binary_integer(25)
+     tSize_Int≔size(tRead_Int)
+     If tSize_Int≥25
+       cnt_i≔1
+       Loop (cnt_i < tSize_Int) and (cnt_i < 26)
+         out_index≔(cnt_i-1)*2
+         tF≔1.0/tDivision
+         tF2≔1.0/tDiv2
+         tHi≔floor(tRead_Int[cnt_i]*tF)
+         tLow≔tRead_Int[cnt_i]%tDivision
+         tHiHi≔((tHi%tDiv2)*tDiv2)+floor(tHi*tF2)
+         tLoLo≔((tLow%tDiv2)*tDiv2)+floor(tLow*tF2)
+         i_Read_Value[out_index+1]=tLoLo
+         i_Read_Value[out_index+0]=tHiHi
+         cnt_i=cnt_i+1
+   Thread_2
+     Wait: 0.2
+     tSize_Int2≔size(i_Write_Value)
+     tWrite_Int≔[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+     tF2≔1.0/tDiv2
+     cnt_i2≔0
+     Loop cnt_i2<(tSize_Int2/2)
+       in_index≔cnt_i2*2
+       tHi2≔i_Write_Value[in_index+1]%tDiv2*tDiv2+floor(i_Write_Value[in_index+1]*tF2)
+       tLow2≔(i_Write_Value[in_index+0]%tDiv2*tDiv2+floor(i_Write_Value[in_index+0]*tF2))*tDivision
+       'tHi2≔i_Write_Value[in_index+1]*tDivision'
+       'tLow2≔i_Write_Value[in_index+0]'
+       tWrite_Int[cnt_i2]=tHi2+tLow2
+       cnt_i2=cnt_i2+1
+     cnt_i3≔0
+     Loop cnt_i3<(tSize_Int2/2)
+       socket_send_int(tWrite_Int[cnt_i3])
+       cnt_i3=cnt_i3+1
+   Thread_3
+     Wait: 0.01
+     Governer
+       'Main_Prg selector'
+       If i_Read_Value[11]≟1
+         tGovern=1
+       ElseIf i_Read_Value[12]≟1
+         tGovern=2
+       ElseIf i_Read_Value[13]≟1
+         tGovern=3
+       ElseIf i_Read_Value[14]≟1
+         tGovern=4
+       ElseIf tIOTest≟ True 
+         tGovern=5
+       ElseIf tMotionTest≟ True 
+         tGovern=6
+       Else
+         tGovern=0
+     Govern_Emblem
+       'Emblem Selector'
+       If i_Read_Value[34]≟1
+         tGovern_Emblem=1
+       ElseIf i_Read_Value[35]≟1
+         tGovern_Emblem=2
+       ElseIf i_Read_Value[36]≟1
+         tGovern_Emblem=3
+       Else
+         tGovern_Emblem=0
+     Under_film_off
+       If tUnderFilmOff≟ True 
+         i_Write_Value[22]=1
+         Wait i_Read_Value[22]≟1
+         i_Write_Value[22]=0
+         tUnderFilmOff≔ False 

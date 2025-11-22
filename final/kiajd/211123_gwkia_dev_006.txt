@@ -1,0 +1,2743 @@
+ Program
+   BeforeStart
+     socket_close()
+     ip_address≔"192.168.0.101"
+     'socket_open(ip_address,1000)'
+     'var_1≔size(i_Read_Value)'
+     'var_2≔size(i_Write_Value)'
+     comm_open≔socket_open(ip_address,1000)
+     Loop comm_open≟ False 
+       comm_open≔socket_open(ip_address,1000)
+     tDivision≔65536
+     tDiv2≔256
+     tGovern≔0
+     tGovern_Emblem≔0
+     Emblem_Selector≔[0,0,0]
+     i_Write_Value[0]=1
+     i_Write_Value[10]=1
+     i_Write_Value[20]=0
+     tUnderFilmOff≔ False 
+     tIOTest≔ False 
+     tMotionTest≔ False 
+     tBackRMSucc≔ False 
+     tDev_mode≔ True 
+     current_pos≔get_actual_tcp_pose()
+     'Set'
+     MoveJ
+       current_pos
+   Robot Program
+     'i_Write_Value[10]=1'
+     Wait: 0.1
+     If tDev_mode≟ False 
+       IO Reset
+         cnt_i4≔15
+         Loop cnt_i4<50
+           i_Write_Value[cnt_i4]=0
+           cnt_i4=cnt_i4+1
+         'i_Write_Value[33]=1'
+     Wait tGovern≠0
+     Switch tGovern
+       Case 1
+         Wait: 0.1
+         Call sub_attach_flim
+       Case 2
+         Wait: 0.1
+         Call sub_attach_emblem
+       Case 3
+         Wait: 0.1
+         Call sub_chg_film
+       Case 4
+         Wait: 0.1
+         Call sub_chg_emblem
+       Case 5
+         Wait: 0.01
+         Call subIOTest
+       Case 6
+         Wait: 0.01
+         Call subMotionTest
+       Default Case
+         Wait: 0.1
+         MoveJ
+           Home_pos
+           'Waypoint_1'
+   'sub_Attach_Emblm3'
+   'sub_Attach_Emblm2'
+   'sub_Attach_Emblm1'
+   subMotionTest
+     tMotionNum≔'Select Motion Test Number'
+     Switch tMotionNum
+       Case 1
+         Popup: Motion,Film Removing
+         MoveJ
+           Home_pos
+         MoveJ
+           pFilmAppP1
+         'MoveJ'
+         MoveJ
+           pFilmAppP3
+         MoveL
+           pFilmRemvP1
+         'Wait: 0.75'
+         Upper Film Cyl Vacuum On
+           i_Write_Value[20]=1
+           Wait: 1.0
+         MoveJ
+           pFilmRemvP2
+         'MoveL'
+         'MoveJ'
+         MoveJ
+           pFilmRemvP23
+         Upper Film Cyl L Up
+           i_Write_Value[16]=1
+           'i_Write_Value[18]=1'
+           Wait: 0.5
+           i_Write_Value[16]=0
+           'i_Write_Value[18]=0'
+           Wait i_Read_Value[16]≟1
+           'Wait i_Read_Value[18]≟1'
+           'Popup: Upper Film Cyl L Up Test'
+         MoveJ
+           pFilmRemvP24
+         MoveJ
+           pFilmRemvP23
+         Upper Film Cyl R Up
+           'i_Write_Value[16]=1'
+           i_Write_Value[18]=1
+           Wait: 0.5
+           'i_Write_Value[16]=0'
+           i_Write_Value[18]=0
+           'Wait i_Read_Value[16]≟1'
+           Wait i_Read_Value[18]≟1
+           'Popup: Upper Film Cyl L Up Test'
+         MoveJ
+           pFilmRemvP26
+         'MoveJ'
+         MoveJ
+           pFilmRemvP27
+         MoveJ
+           pFilmRemvP28
+         MoveL
+           pFilmRemvP29
+         'MoveL'
+         'MoveL'
+         'Upper Film Cyl Up'
+         Popup: Film Remove
+       Case 2
+         Popup: Motion,Film Attaching Test
+         Motion_Film Attach
+           Remove Back Film
+             페이로드 설정: Tool_Film2
+             Upper Film Cyl Down
+               'i_Write_Value[17]=1'
+               i_Write_Value[19]=1
+               Wait: 0.5
+               i_Write_Value[19]=0
+               'Wait i_Read_Value[17]≟1'
+               Wait i_Read_Value[19]≟1
+               'i_Write_Value[17]=0'
+               'Popup: Upper Film Cyl L Up Test'
+             IO,UnderVacumm Off
+               i_Write_Value[21]=0
+               Wait: 0.5
+               Wait i_Read_Value[21]≟0
+             MoveJ
+               Home_pos
+             MoveJ
+               pFilmAppP1
+             MoveJ
+               pFilmAppP2
+             MoveJ
+               pFilmAppP3
+             MoveL
+               pFilmRemvP1
+             Upper Film Cyl Vacuum On
+               Set DO[5]=켜짐
+               Set DO[4]=꺼짐
+               i_Write_Value[20]=1
+               Wait: 1.0
+             MoveL
+               pFilmUp
+             MoveJ
+               pFilmTilt
+               pFilmTilt2
+               pFilmTilt3
+               pFilmTilt4
+             IO,UnderVacumm On
+               i_Write_Value[21]=1
+               Wait: 0.5
+               i_Write_Value[21]=0
+             MoveL
+               pFilmBackP1
+             MoveL
+               'Wait i_Read_Value[21]≟1'
+               Wait: 1.0
+               pFilmBackP2
+               pFilmBackP3
+               pFilmBackP4
+               pFilmBackP5
+               'pFilmBackP6'
+               'Waypoint_2'
+               'Waypoint_3'
+               'Waypoint_4'
+               'Waypoint_5'
+               'pFilmBackPEnd'
+             IO,UnderVacumm Off
+               i_Write_Value[22]=1
+               Wait: 0.5
+               i_Write_Value[22]=0
+               'Wait i_Read_Value[21]≟0'
+             tBackRMSucc≔ True 
+           Go to Attach Film
+             Motion,Cylinder Up
+               i_Write_Value[18]=1
+               Wait: 0.5
+               i_Write_Value[18]=0
+               Wait: 1.1
+             MoveJ
+               pFilmAttP0
+               'pFilmAttP1'
+             MoveJ
+               'pFilmAttP0'
+               pFilmAttP1
+             Motion,TouchDown
+               MoveL
+                 pFilmAttP2
+               Motion,Cylinder Purge
+                 i_Write_Value[40]=1
+                 Wait: 0.5
+                 i_Write_Value[40]=0
+               Force
+                 Wait: 0.5
+                 'MoveL'
+                 Motion,Roadless Right
+                   'Roadless,Right'
+                   i_Write_Value[17]=1
+                   Wait: 0.5
+                   i_Write_Value[17]=0
+                   Wait: 1.8
+                 Upper Film Cyl Vacuum Off
+                   i_Write_Value[20]=0
+                   'Wait i_Read_Value[20]≟0'
+                   Wait: 0.35
+                   'Popup: Upper_Cyl Vacuum Test'
+                   'i_Write_Value[20]=0'
+                   'Wait i_Read_Value[20]≟0'
+                 Motion,Cylinder Up
+                   i_Write_Value[18]=1
+                   Wait: 0.5
+                   i_Write_Value[18]=0
+                   Wait: 0.5
+                 'Popup: Motion,Purge Film'
+                 'Motion,Roadless Left'
+                 'Wait: 0.5'
+               MoveL
+                 'Waypoint_25'
+                 Waypoint_143
+             Motion,RollUp1
+               Force
+                 Wait: 0.5
+                 MoveL
+                   Waypoint_28
+                 'MoveP'
+               MoveL
+                 Waypoint_28
+                 Waypoint_29
+                 Waypoint_144
+                 Waypoint_30
+               'MoveL'
+               Force
+                 Wait: 0.5
+                 MoveL
+                   Waypoint_34
+                   Waypoint_145
+               MoveL
+                 Waypoint_79
+                 Waypoint_80
+                 Waypoint_81
+               Force
+                 Wait: 0.75
+                 Motion,Roadless Left
+                   'Roadless,Left'
+                   i_Write_Value[16]=1
+                   Wait: 0.5
+                   i_Write_Value[16]=0
+                   Wait: 1.8
+                 MoveL
+                   Waypoint_31
+               MoveL
+                 Waypoint_83
+                 Waypoint_146
+                 Waypoint_147
+                 Waypoint_148
+               Force
+                 Wait: 0.5
+                 MoveL
+                   Waypoint_82
+               'MoveL'
+               'MoveL'
+               MoveL
+                 Waypoint_32
+                 'Waypoint_33'
+                 'Waypoint_27'
+               'Force'
+               'MoveL'
+               'Roll 4'
+               'Popup: Step'
+             Motion,Tool Change
+               MoveJ
+                 pAttachW2E1
+                 pAttachW2E2
+                 pAttachW2E3
+             Motion,Applicator1
+               MoveJ
+                 pAttachW3S1
+               MoveL
+                 pAttachW3S2
+               Force
+                 'MoveP'
+                 Wait: 0.3
+                 MoveL
+                   Waypoint_36
+                   Waypoint_105
+               MoveL
+                 pAttachW3E1
+                 pAttachW3E2
+             Motion,Applicator3
+               Set
+               MoveJ
+                 'Waypoint_107'
+                 pAttachW5S1
+               MoveL
+                 pAttachW5S2
+               Force
+                 Wait: 0.35
+                 MoveP
+                   pAttachW5P1
+                   pAttachW5P2
+                   pAttachW5P3
+                   pAttachW5P4
+                   'pAttachW5P5'
+                 'MoveL'
+               MoveL
+                 pAttachW5E1
+                 pAttachW5E2
+             Motion,Applicator4
+               MoveJ
+                 pAttachW6S1
+               MoveL
+                 pAttachW6S2
+               Force
+                 Wait: 0.3
+                 MoveP
+                   pAttachW6P1
+                   pAttachW6P2
+                   pAttachW6P3
+                   Waypoint_133
+                   Waypoint_134
+               MoveL
+                 pAttachW6E1
+                 pAttachW6E2
+             Motion,Applicator5
+               MoveJ
+                 pAttachW7S1
+               MoveL
+                 pAttachW7S2
+               Force
+                 Wait: 0.35
+                 MoveP
+                   pAttachW7P1
+                   pAttachW7P2
+                   pAttachW7P3
+                   Waypoint_149
+               MoveL
+                 pAttachW7E1
+                 pAttachW7E2
+             Motion,Applicator6
+               MoveJ
+                 pAttachW8S1
+               MoveL
+                 pAttachW8S2
+               Force
+                 MoveP
+                   pAttachW8P1
+                   pAttachW8P2
+                   pAttachW8P3
+                   Waypoint_135
+               MoveL
+                 pAttachW8E1
+                 pAttachW8E2
+             Motion,Applicator7
+               MoveJ
+                 pAttachW9S1
+               MoveL
+                 pAttachW9S2
+               Force
+                 MoveP
+                   pAttachW9P1
+                   pAttachW9P2
+                   pAttachW9P3
+                   Waypoint_136
+               MoveL
+                 pAttachW9E1
+                 pAttachW9E2
+             Motion,Applicator8
+               MoveJ
+                 Waypoint_40
+               MoveL
+                 Waypoint_41
+               Force
+                 Wait: 0.35
+                 MoveP
+                   Waypoint_42
+                   Waypoint_43
+                   Waypoint_44
+                   Waypoint_137
+               MoveL
+                 Waypoint_45
+                 Waypoint_46
+             Motion,Applicator9
+               MoveJ
+                 Waypoint_47
+               MoveL
+                 Waypoint_48
+               Force
+                 Wait: 0.5
+                 MoveP
+                   Waypoint_49
+                   Waypoint_50
+                   Waypoint_51
+                   Waypoint_138
+                   'Waypoint_139'
+               MoveL
+                 Waypoint_52
+                 Waypoint_53
+             Motion,Remove CoverFilm
+               Set
+               MoveJ
+                 Waypoint_140
+                 Waypoint_116
+                 Waypoint_108
+               MoveL
+                 Waypoint_109
+               Upper Film Cyl Vacuum On
+                 Set DO[4]=켜짐
+                 Set DO[5]=꺼짐
+                 i_Write_Value[20]=1
+                 Wait: 1.0
+               MoveL
+                 Waypoint_110
+                 Waypoint_111
+                 Waypoint_112
+                 Waypoint_113
+                 Waypoint_114
+                 Waypoint_115
+                 Waypoint_104
+                 'Waypoint_117'
+                 Waypoint_118
+               Upper Film Cyl Vacuum Off
+                 Set DO[4]=꺼짐
+                 Set DO[5]=꺼짐
+                 i_Write_Value[20]=0
+                 Wait: 0.5
+               MoveJ
+                 Home_pos
+         'Popup: Plz, Cylinder Up'
+         'Motion,RollUp2'
+         'Motion,Applicator2'
+         Popup: Motion, Film Attach End
+       Case 3
+         Popup: Motion,Loading Emblm1
+         Motion,PickEmblm1
+           Set
+           페이로드 설정: Tool_Emblm_Sch
+           MoveJ
+             'pWayEmblm1'
+             pEmblm1Up
+           MoveL
+             pEmblm1
+           'Force'
+           IO,schmalz on
+             i_Write_Value[41]=1
+             Wait: 1.0
+             i_Write_Value[41]=0
+           'MoveL'
+           MoveL
+             pEmblm1Up
+           MoveJ
+             Home_pos
+             pWay2RM_w1
+           MoveJ
+             pWay2RM_w2
+           MoveL
+             pVacuumPad1
+           Popup: TurnOn Vacuum
+           MoveJ
+             Waypoint_14
+           MoveL
+             Waypoint_15
+           IO,Under Vacuum Off
+             i_Write_Value[27]=1
+             Wait: 0.5
+             i_Write_Value[27]=0
+           MoveJ
+             pWay2RM_w1
+           MoveJ
+             Waypoint_16
+           MoveJ
+             Waypoint_17
+           MoveL
+             Waypoint_18
+           Force
+             Wait: 1.0
+           IO,schmalz off
+             i_Write_Value[42]=1
+             Wait: 0.5
+             i_Write_Value[42]=0
+           MoveL
+             Waypoint_19
+           MoveJ
+             Waypoint_20
+           MoveL
+             Waypoint_54
+           IO,Remove On
+             i_Write_Value[24]=1
+             Wait: 1.0
+             'i_Write_Value[42]=0'
+           MoveL
+             Waypoint_55
+             Waypoint_56
+             Waypoint_57
+             Waypoint_58
+           'MoveJ'
+           IO,Remove Off
+             i_Write_Value[24]=0
+             'Wait: 0'
+             'i_Write_Value[42]=0'
+           MoveJ
+             pWay2RM_w1
+             Home_pos
+           'IO,UnderVacumm On'
+           Popup: Motion,Attach Emblem1 End
+       Case 4
+         Popup: Motion,Loading Emblm2
+         Motion,PickEmblm2
+           Set
+           페이로드 설정: Tool_Emblm_Sch
+           MoveJ
+             pEmblm2Up
+           MoveL
+             pEmblm2
+           IO,schmalz on
+             i_Write_Value[41]=1
+             Wait: 1.0
+             i_Write_Value[41]=0
+           MoveL
+             pEmblm2Up
+           MoveJ
+             Home_pos
+           MoveJ
+             pWay2RM_w2
+             pWay2RM2_w2
+           MoveL
+             pVacuumpad2
+           Popup: TurnOn Vacuum
+           MoveJ
+             Waypoint_59
+           MoveL
+             Waypoint_60
+           IO,Under Vacuum Off
+             i_Write_Value[27]=1
+             Wait: 0.5
+             i_Write_Value[27]=0
+           MoveJ
+             'pWay2RM_w1'
+             pWay2RM_w2
+           'MoveJ'
+           MoveJ
+             Waypoint_86
+           MoveL
+             Waypoint_62
+             Waypoint_63
+           Force
+             Wait: 1.0
+           IO,schmalz off
+             i_Write_Value[42]=1
+             Wait: 0.5
+             i_Write_Value[42]=0
+           MoveL
+             Waypoint_62
+             Waypoint_64
+             Waypoint_65
+           Force
+             Wait: 1.0
+           'MoveL'
+           'Force'
+           MoveL
+             Waypoint_66
+             Waypoint_87
+           MoveJ
+             Waypoint_88
+             Waypoint_61
+             Waypoint_69
+           MoveL
+             Waypoint_68
+           IO,Remove On
+             i_Write_Value[24]=1
+             Wait: 1.0
+             'i_Write_Value[42]=0'
+           MoveL
+             Waypoint_70
+             Waypoint_71
+             Waypoint_85
+           MoveJ
+             Waypoint_89
+             Waypoint_90
+           IO,Remove Off
+             i_Write_Value[24]=0
+             Wait: 0.5
+             'i_Write_Value[42]=0'
+           MoveJ
+             Waypoint_69
+           MoveL
+             Waypoint_68
+           IO,Remove On
+             i_Write_Value[24]=1
+             Wait: 1.0
+             'i_Write_Value[42]=0'
+           MoveL
+             Waypoint_70
+             Waypoint_71
+             Waypoint_85
+           MoveJ
+             Waypoint_89
+             Waypoint_90
+           IO,Remove Off
+             i_Write_Value[24]=0
+             Wait: 0.5
+             'i_Write_Value[42]=0'
+           MoveJ
+             pWay2RM_w1
+             Home_pos
+           Popup: Motion,Attach Emblem2 End
+       Case 5
+         Popup: Motion,Loading Emblm3
+         Motion,PickEmblm3
+           Set
+           페이로드 설정: Tool_Emblm_Sch
+           MoveJ
+             pEmblm3Up
+           MoveL
+             pEmblm3
+           IO,schmalz on
+             i_Write_Value[41]=1
+             Wait: 1.0
+             i_Write_Value[41]=0
+           MoveL
+             pEmblm3Up
+           MoveJ
+             Home_pos
+             'pWay2RM_w1'
+           MoveJ
+             pWay2RM_w2
+             pWay2RM2_w2
+           MoveL
+             pVacuumpad2
+           Popup: TurnOn Vacuum
+           MoveJ
+             Waypoint_59
+           MoveL
+             Waypoint_11
+             'Waypoint_60'
+           MoveJ
+             pWay2RM_w2
+             'pWay2RM2_w2'
+           MoveJ
+             'pWay2RM_w1'
+             Home_pos
+         Motion,AttachEmblm3
+           Set
+           페이로드 설정: Tool_Emblm_Sch
+           MoveJ
+             Waypoint_6
+             Waypoint_7
+           Vision Set
+             MoveJ
+               Waypoint_8
+             MoveL
+               Waypoint_9
+             Force
+               Wait: 1.2
+             IO,schmalz off
+               i_Write_Value[42]=1
+               Wait: 0.5
+               i_Write_Value[42]=0
+             Force
+               Wait: 2.3
+             MoveL
+               Waypoint_8
+               Waypoint_91
+               Waypoint_92
+             Force
+               Wait: 1.2
+             MoveL
+               Waypoint_91
+               Waypoint_93
+               'Waypoint_94'
+             'Force'
+             'MoveL'
+             MoveJ
+               Waypoint_96
+               Waypoint_97
+               Waypoint_98
+               Waypoint_99
+             MoveL
+               Waypoint_101
+             IO,Remove On
+               i_Write_Value[24]=1
+               Wait: 1.0
+               'i_Write_Value[42]=0'
+             MoveL
+               Waypoint_100
+               Waypoint_102
+               Waypoint_103
+               Waypoint_141
+               Waypoint_142
+             IO,Remove Off
+               i_Write_Value[24]=0
+               'Wait: 0.5'
+               'i_Write_Value[42]=0'
+             MoveJ
+               Home_pos
+           Popup: Motion,Attach Emblem3 End
+       Case 6
+         Popup: Motion,Attach Emblm1
+         Motion,AttachEmblm1
+           Set
+           MoveJ
+             Home_pos
+             'Waypoint_1'
+           MoveJ
+             pAttEmblm1Up
+           MoveL
+             pAttEmblm1
+           Force
+             Wait: 1.0
+           Set DO[4]=켜짐
+           MoveL
+             'pAttEmblm1Up'
+             pAttEmblm1up2
+           MoveJ
+             pRMemblm1_w1
+             pRMemblm1_up
+           MoveL
+             pRmEmblm1
+           IO,UnderVacumm On
+             i_Write_Value[21]=1
+             Wait: 0.5
+           MoveJ
+             pTiltEmblm1_w1
+             pTiltEmblm1_w2
+           MoveL
+             pTiltEmblm1_w3
+             pRMemblm1_up
+           IO,UnderVacumm Off
+             i_Write_Value[21]=0
+             Wait: 0.5
+             'Wait i_Read_Value[21]≟0'
+           MoveJ
+             Waypoint_38
+             'Waypoint_84'
+           Popup: Test, Attach Emblem1 Accomplished.
+       Case 7
+         Popup: Motion,Attach Emblm2
+         'Motion,AttachEmblm2'
+       Case 8
+         Popup: Motion,Attach Emblm3
+         Motion,AttachEmblm3
+           Set
+           MoveJ
+             pEmblm3Up
+             pWaytoEmblm3
+             pSportage_W1
+             pSportage_W2
+             'Waypoint_6'
+             'Waypoint_8'
+             'Waypoint_9'
+           MoveL
+             pSportage_W3
+             pSportage_W4
+           Force
+             Wait: 0.75
+           Wait: 0.5
+           Force
+             MoveL
+               'Waypoint_7'
+               Waypoint_10
+             Wait: 2.3
+           MoveL
+             pSportage_B1
+             Waypoint_12
+             Waypoint_72
+             Waypoint_73
+           Force
+             Wait: 1.5
+           MoveL
+             Waypoint_74
+             Waypoint_75
+             Waypoint_76
+             Waypoint_77
+             Waypoint_78
+           IO,Em3Up Off
+             i_Write_Value[26]=0
+             Wait: 0.75
+           Popup: Motion,Attach Emblem3 End
+       Case 9
+         Popup: Motion,AttachTool_Film
+         Motion,AttachTool_Film
+           Set
+           i_Write_Value[31]=0
+           i_Write_Value[32]=1
+           i_Write_Value[33]=1
+           MoveJ
+             pToolFilmUp
+           MoveL
+             pToolFilm
+           'Wait: 1.0'
+           ACT Clamp
+             i_Write_Value[31]=1
+             i_Write_Value[32]=0
+             Wait: 0.4
+             i_Write_Value[31]=0
+             Wait i_Read_Value[31]≟1
+             'Popup: ACT Clamp'
+           페이로드 설정: Tool_Film
+           MoveL
+             pToolFilmUp
+           i_Write_Value[33]=1
+           i_ToolSlct≔1
+           tRtnHome≔'If you want UR going home'
+           If tRtnHome≟ True 
+             MoveJ
+               Home_pos
+       Case 10
+         Popup: Motion,AttachTool_Emblm
+         Motion,AttachToolEmblm
+           Set
+           i_Write_Value[31]=0
+           i_Write_Value[33]=1
+           i_Write_Value[32]=1
+           Wait: 0.5
+           'Wait i_Read_Value[32]≟1'
+           MoveJ
+             pToolEmblmUp
+           MoveL
+             pToolEmblm
+           'Wait: 1.0'
+           ACT Clamp
+             i_Write_Value[31]=1
+             i_Write_Value[32]=0
+             Wait: 0.5
+             i_Write_Value[31]=0
+             Wait i_Read_Value[31]≟1
+             'Popup: ACT Clamp'
+           페이로드 설정: Tool_Emblm_Sch
+           MoveL
+             pToolEmblmUp
+           i_ToolSlct≔2
+           i_Write_Value[33]=0
+           tRtnHome≔'If you want UR going home'
+           If tRtnHome≟ True 
+             MoveJ
+               Home_pos
+       Case 11
+         Popup: Motion,DetachTool_Film
+         Motion,DetachTool_Film
+           Set
+           i_Write_Value[31]=0
+           i_Write_Value[32]=0
+           MoveJ
+             pToolFilmUp
+           MoveL
+             pToolFilm
+           Popup: Detach Quick Coupler and Cable set
+           ACT Unclamp
+             i_Write_Value[31]=0
+             i_Write_Value[32]=1
+             i_Write_Value[33]=1
+             Wait: 0.5
+             Wait i_Read_Value[32]≟1
+             'Popup: ACT Unclamp'
+           Wait: 0.5
+           페이로드 설정: ToolUnclamp
+           MoveL
+             pToolFilmUp
+           i_Write_Value[32]=0
+           i_Write_Value[33]=0
+           i_ToolSlct≔0
+           tRtnHome≔'If you want UR going home'
+           If tRtnHome≟ True 
+             MoveJ
+               Home_pos
+       Case 12
+         Popup: Motion,DetachTool_Emblm
+         Motion,DetachToolEmblm
+           Set
+           i_Write_Value[31]=0
+           i_Write_Value[32]=0
+           i_Write_Value[33]=0
+           Wait: 0.25
+           MoveJ
+             pToolEmblmUp
+           MoveL
+             pToolEmblm
+           ACT Unclamp
+             i_Write_Value[31]=0
+             i_Write_Value[32]=1
+             i_Write_Value[33]=1
+             Wait: 0.5
+             Wait i_Read_Value[32]≟1
+             'Popup: ACT Unclamp'
+           Wait: 0.5
+           페이로드 설정: ToolUnclamp
+           MoveL
+             pToolEmblmUp
+           i_Write_Value[32]=0
+           i_Write_Value[33]=0
+           i_ToolSlct≔0
+           tRtnHome≔'If you want UR going home'
+           If tRtnHome≟ True 
+             MoveJ
+               Home_pos
+       Case 13
+         Remove Back Film
+           페이로드 설정: Tool_Film2
+           Upper Film Cyl Down
+             'i_Write_Value[17]=1'
+             i_Write_Value[19]=1
+             Wait: 0.5
+             i_Write_Value[19]=0
+             'Wait i_Read_Value[17]≟1'
+             Wait i_Read_Value[19]≟1
+             'i_Write_Value[17]=0'
+             'Popup: Upper Film Cyl L Up Test'
+           IO,UnderVacumm Off
+             i_Write_Value[21]=0
+             Wait: 0.5
+             Wait i_Read_Value[21]≟0
+           MoveJ
+             Home_pos
+           MoveJ
+             pFilmAppP1
+           MoveJ
+             pFilmAppP2
+           MoveJ
+             pFilmAppP3
+           MoveL
+             pFilmRemvP1
+           Upper Film Cyl Vacuum On
+             Set DO[5]=켜짐
+             Set DO[4]=꺼짐
+             i_Write_Value[20]=1
+             Wait: 0.75
+           MoveL
+             pFilmUp
+           MoveJ
+             pFilmTilt
+             pFilmTilt2
+             pFilmTilt3
+             pFilmTilt4
+           IO,UnderVacumm On
+             i_Write_Value[21]=1
+             Wait: 0.5
+             i_Write_Value[21]=0
+           MoveL
+             pFilmBackP1
+           MoveL
+             'Wait i_Read_Value[21]≟1'
+             Wait: 1.0
+             pFilmBackP2
+             pFilmBackP3
+             pFilmBackP4
+             pFilmBackP5
+             'pFilmBackP6'
+             'Waypoint_2'
+             'Waypoint_3'
+             'Waypoint_4'
+             'Waypoint_5'
+             'pFilmBackPEnd'
+           IO,UnderVacumm Off
+             i_Write_Value[22]=1
+             Wait: 0.5
+             i_Write_Value[22]=0
+             'Wait i_Read_Value[21]≟0'
+           tBackRMSucc≔ True 
+         'Popup: Pick The Back Cover'
+         'Popup: Remove Film Manual'
+   subIOTest
+     var_3≔i_Read_Value[26]
+     cnt_j1≔16
+     Loop cnt_j1<34
+       i_Write_Value[cnt_j1]=0
+       cnt_j1=cnt_j1+1
+     tIO_num≔'Select_IO'
+     Switch tIO_num
+       Case 1
+         Upper Film Cyl L Down
+           i_Write_Value[17]=1
+           Wait i_Read_Value[17]≟1
+           Popup: Upper Film Cyl L Down Test
+           i_Write_Value[17]=0
+       Case 2
+         Upper Film Cyl R Down
+           i_Write_Value[19]=1
+           Wait i_Read_Value[19]≟1
+           Popup: Upper_Cyl R Down Test
+           i_Write_Value[19]=0
+       Case 3
+         Upper Film Cyl L Up
+           i_Write_Value[16]=1
+           Wait i_Read_Value[16]≟1
+           Popup: Upper Film Cyl L Up Test
+           i_Write_Value[16]=0
+       Case 4
+         Upper Film Cyl R Up
+           i_Write_Value[18]=1
+           Wait i_Read_Value[18]≟1
+           Popup: Upper Film Cyl R Up Test
+           i_Write_Value[18]=0
+       Case 5
+         Upper Film Cyl Vacuum 1s
+           i_Write_Value[20]=1
+           Wait i_Read_Value[20]≟1
+           Popup: Upper_Cyl Vacuum Test
+           Wait: 1.0
+           i_Write_Value[20]=0
+           Wait i_Read_Value[20]≟0
+       Case 6
+         Lower Film Off
+           i_Write_Value[22]=1
+           Wait i_Read_Value[22]≟1
+           Popup: Lower Film Off
+           i_Write_Value[22]=0
+       Case 7
+         ACT Clamp
+           i_Write_Value[32]=0
+           i_Write_Value[31]=1
+           Wait: 0.5
+           i_Write_Value[31]=0
+           Wait i_Read_Value[31]≟1
+           Popup: ACT Clamp
+       Case 8
+         ACT Unclamp
+           i_Write_Value[31]=0
+           i_Write_Value[32]=1
+           i_Write_Value[33]=1
+           Wait: 5.0
+           i_Write_Value[32]=0
+           Wait i_Read_Value[32]≟1
+           Popup: ACT Unclamp
+           i_Write_Value[33]=0
+       Case 9
+         Upper Emblem Vacuum 1s
+           i_Write_Value[24]=1
+           'Wait i_Read_Value[24]≟1'
+           Wait: 1.2
+           i_Write_Value[24]=0
+           Popup: Upper Emblem Vac Test
+           'Wait i_Read_Value[24]≟0'
+       Case 10
+         Upper Schmalz1 Vacuum 3s
+           i_Write_Value[41]=1
+           Wait: 0.5
+           i_Write_Value[41]=0
+           Wait: 3.0
+           i_Write_Value[42]=1
+           Wait: 0.5
+           i_Write_Value[42]=0
+           Popup: Upper Schmalz1 Vacuum 3s
+       Case 11
+         Upper Schmalz2 Vacuum 3s
+           i_Write_Value[43]=1
+           Wait: 0.5
+           i_Write_Value[43]=0
+           Wait: 3.0
+           i_Write_Value[44]=1
+           Wait: 0.5
+           i_Write_Value[44]=0
+           Popup: Upper Schmalz2 Vacuum 3s
+       Case 12
+         Lower Emblem Vacuum 3s
+           i_Write_Value[30]=1
+           Wait: 0.5
+           i_Write_Value[30]=0
+           Wait: 3.0
+           i_Write_Value[27]=1
+           'Wait i_Read_Value[27]≟1'
+           Wait: 0.5
+           i_Write_Value[27]=0
+           Popup: Lower Emblem Vacuum 3s
+       'Case 13'
+       'Case 14'
+   sub_chg_emblem
+     'Wait: 0.1'
+     i_ID_Home=0
+     If i_ToolSlct≟2
+       Motion,DetachToolEmblm
+         Set
+         i_Write_Value[31]=0
+         i_Write_Value[32]=0
+         i_Write_Value[33]=0
+         Wait: 0.25
+         MoveJ
+           pToolEmblmUp
+         MoveL
+           pToolEmblm
+         ACT Unclamp
+           i_Write_Value[31]=0
+           i_Write_Value[32]=1
+           i_Write_Value[33]=1
+           Wait: 0.5
+           Wait i_Read_Value[32]≟1
+           'Popup: ACT Unclamp'
+         Wait: 0.5
+         페이로드 설정: ToolUnclamp
+         MoveL
+           pToolEmblmUp
+         i_Write_Value[32]=0
+         i_Write_Value[33]=0
+         i_ToolSlct≔0
+         MoveJ
+           Home_pos
+         'tRtnHome≔'If you want UR going home''
+         'If tRtnHome≟ True '
+     ElseIf i_ToolSlct≟0
+       Motion,AttachToolEmblm
+         Set
+         i_Write_Value[31]=0
+         i_Write_Value[33]=1
+         i_Write_Value[32]=1
+         Wait: 0.5
+         'Wait i_Read_Value[32]≟1'
+         MoveJ
+           pToolEmblmUp
+         MoveL
+           pToolEmblm
+         'Wait: 1.0'
+         ACT Clamp
+           i_Write_Value[31]=1
+           i_Write_Value[32]=0
+           Wait: 0.5
+           i_Write_Value[31]=0
+           Wait i_Read_Value[31]≟1
+           'Popup: ACT Clamp'
+         페이로드 설정: Tool_Emblm_Sch
+         MoveL
+           pToolEmblmUp
+         i_ToolSlct≔2
+         i_Write_Value[33]=0
+         MoveJ
+           Home_pos
+         'tRtnHome≔'If you want UR going home''
+         'If tRtnHome≟ True '
+     i_ID_Home=1
+     Return Cmplt IO 4
+       i_Write_Value[15]=1
+       Wait: 0.5
+       i_Write_Value[15]=0
+   sub_chg_film
+     'Wait: 0.1'
+     i_ID_Home=0
+     If i_ToolSlct≟1
+       Motion,DetachTool_Film
+         Set
+         i_Write_Value[31]=0
+         i_Write_Value[32]=0
+         MoveJ
+           pToolFilmUp
+         MoveL
+           pToolFilm
+         Popup: Detach Quick Coupler and Cable set
+         ACT Unclamp
+           i_Write_Value[31]=0
+           i_Write_Value[32]=1
+           i_Write_Value[33]=1
+           Wait: 0.5
+           Wait i_Read_Value[32]≟1
+           'Popup: ACT Unclamp'
+         Wait: 0.5
+         페이로드 설정: ToolUnclamp
+         MoveL
+           pToolFilmUp
+         i_Write_Value[32]=0
+         i_Write_Value[33]=0
+         i_ToolSlct≔0
+         MoveJ
+           Home_pos
+         'tRtnHome≔'If you want UR going home''
+         'If tRtnHome≟ True '
+     ElseIf i_ToolSlct≟0
+       Motion,AttachTool_Film
+         Set
+         i_Write_Value[31]=0
+         i_Write_Value[32]=1
+         i_Write_Value[33]=1
+         MoveJ
+           pToolFilmUp
+         MoveL
+           pToolFilm
+         'Wait: 1.0'
+         ACT Clamp
+           i_Write_Value[31]=1
+           i_Write_Value[32]=0
+           Wait: 0.4
+           i_Write_Value[31]=0
+           Wait i_Read_Value[31]≟1
+           'Popup: ACT Clamp'
+         페이로드 설정: Tool_Film
+         Popup: Attach Quick Coupler and Cable set
+         MoveL
+           pToolFilmUp
+         i_Write_Value[33]=1
+         i_ToolSlct≔1
+         MoveJ
+           Home_pos
+         'tRtnHome≔'If you want UR going home''
+         'If tRtnHome≟ True '
+     i_ID_Home=1
+     Return Cmplt IO 3
+       i_Write_Value[13]=1
+       Wait: 0.5
+       i_Write_Value[13]=0
+   sub_attach_emblem
+     Wait: 0.05
+     i_ID_Home=0
+     'Wait: 2.0'
+     If i_ToolSlct≟2
+       Wait tGovern_Emblem≠0
+       Switch tGovern_Emblem
+         Case 1
+           Motion,PickEmblm1
+             Set
+             페이로드 설정: Tool_Emblm_Sch
+             MoveJ
+               'pWayEmblm1'
+               pEmblm1Up
+             MoveL
+               pEmblm1
+             'Force'
+             IO,schmalz on
+               i_Write_Value[41]=1
+               Wait: 1.0
+               i_Write_Value[41]=0
+             'MoveL'
+             MoveL
+               pEmblm1Up
+             MoveJ
+               Home_pos
+               pWay2RM_w1
+             MoveJ
+               pWay2RM_w2
+             MoveL
+               pVacuumPad1
+             'Popup: TurnOn Vacuum'
+             IO_Under Vac On
+               i_Write_Value[30]=1
+               Wait: 0.5
+               i_Write_Value[30]=0
+               Wait: 1.0
+             MoveJ
+               Waypoint_14
+             MoveL
+               Waypoint_15
+             IO,Under Vacuum Off
+               i_Write_Value[27]=1
+               Wait: 0.5
+               i_Write_Value[27]=0
+             MoveJ
+               pWay2RM_w1
+             MoveJ
+               Waypoint_16
+             MoveJ
+               Waypoint_17
+             MoveL
+               Waypoint_18
+             Force
+               Wait: 1.0
+             IO,schmalz off
+               i_Write_Value[42]=1
+               Wait: 0.5
+               i_Write_Value[42]=0
+             MoveL
+               Waypoint_19
+             MoveJ
+               Waypoint_20
+             MoveL
+               Waypoint_54
+             IO,Remove On
+               i_Write_Value[24]=1
+               Wait: 1.0
+               'i_Write_Value[42]=0'
+             MoveL
+               Waypoint_55
+               Waypoint_56
+               Waypoint_57
+               Waypoint_58
+             'MoveJ'
+             IO,Remove Off
+               i_Write_Value[24]=0
+               'Wait: 0'
+               'i_Write_Value[42]=0'
+             MoveJ
+               pWay2RM_w1
+               Home_pos
+             'IO,UnderVacumm On'
+             'Popup: Motion,Attach Emblem1 End'
+         Case 2
+           Motion,PickEmblm2
+             Set
+             페이로드 설정: Tool_Emblm_Sch
+             MoveJ
+               pEmblm2Up
+             MoveL
+               pEmblm2
+             'IO,schmalz on'
+             IO,schmalz2 on
+               i_Write_Value[43]=1
+               Wait: 0.5
+               i_Write_Value[43]=0
+               Wait: 0.5
+             MoveL
+               pEmblm2Up
+             MoveJ
+               Home_pos
+             MoveJ
+               pWay2RM_w2
+               pWay2RM2_w2
+             MoveL
+               pVacuumpad2
+             'Popup: TurnOn Vacuum'
+             IO_Under Vac On
+               i_Write_Value[30]=1
+               Wait: 0.5
+               i_Write_Value[30]=0
+               Wait: 1.0
+             MoveJ
+               Waypoint_59
+             MoveL
+               Waypoint_60
+             IO,Under Vacuum Off
+               i_Write_Value[27]=1
+               Wait: 0.5
+               i_Write_Value[27]=0
+             MoveJ
+               'pWay2RM_w1'
+               pWay2RM_w2
+             'MoveJ'
+             MoveJ
+               Waypoint_86
+             MoveL
+               Waypoint_62
+               Waypoint_63
+             Force
+               Wait: 1.0
+             IO,schmalz2 off
+               i_Write_Value[44]=1
+               Wait: 0.5
+               i_Write_Value[44]=0
+             MoveL
+               Waypoint_62
+               Waypoint_64
+               Waypoint_65
+             Force
+               Wait: 1.0
+             'MoveL'
+             'Force'
+             MoveL
+               Waypoint_66
+               Waypoint_87
+             MoveJ
+               Waypoint_88
+               Waypoint_61
+               Waypoint_69
+             MoveL
+               Waypoint_68
+             IO,Remove On
+               i_Write_Value[24]=1
+               Wait: 1.0
+               'i_Write_Value[42]=0'
+             MoveL
+               Waypoint_70
+               Waypoint_71
+               Waypoint_85
+             MoveJ
+               Waypoint_89
+               Waypoint_90
+             IO,Remove Off
+               i_Write_Value[24]=0
+               Wait: 0.5
+               'i_Write_Value[42]=0'
+             MoveJ
+               Waypoint_69
+             MoveL
+               Waypoint_68
+             IO,Remove On
+               i_Write_Value[24]=1
+               Wait: 1.0
+               'i_Write_Value[42]=0'
+             MoveL
+               Waypoint_70
+               Waypoint_71
+               Waypoint_85
+             MoveJ
+               Waypoint_89
+               Waypoint_90
+             IO,Remove Off
+               i_Write_Value[24]=0
+               Wait: 0.5
+               'i_Write_Value[42]=0'
+             MoveJ
+               pWay2RM_w1
+               Home_pos
+             'Popup: Motion,Attach Emblem2 End'
+         Case 3
+           Motion,PickEmblm3
+             Set
+             페이로드 설정: Tool_Emblm_Sch
+             MoveJ
+               pEmblm3Up
+             MoveL
+               pEmblm3
+             IO,schmalz2 on
+               i_Write_Value[43]=1
+               Wait: 0.5
+               i_Write_Value[43]=0
+               Wait: 0.5
+             MoveL
+               pEmblm3Up
+             MoveJ
+               Home_pos
+               'pWay2RM_w1'
+             MoveJ
+               pWay2RM_w2
+               pWay2RM2_w2
+             MoveL
+               pVacuumpad2
+             'Popup: TurnOn Vacuum'
+             IO_Under Vac On
+               i_Write_Value[30]=1
+               Wait: 0.5
+               i_Write_Value[30]=0
+               Wait: 1.0
+             MoveJ
+               Waypoint_59
+             MoveL
+               Waypoint_11
+               'Waypoint_60'
+             IO_Under Vac Off
+               i_Write_Value[27]=1
+               Wait: 0.5
+               i_Write_Value[27]=0
+             MoveJ
+               pWay2RM_w2
+               'pWay2RM2_w2'
+             MoveJ
+               'pWay2RM_w1'
+               Home_pos
+             Motion,AttachEmblm3
+               Set
+               페이로드 설정: Tool_Emblm_Sch
+               MoveJ
+                 Waypoint_6
+                 Waypoint_7
+               Vision Set
+                 MoveJ
+                   Waypoint_8
+                 MoveL
+                   Waypoint_9
+                 Force
+                   Wait: 1.2
+                 IO,schmalz2 off
+                   i_Write_Value[44]=1
+                   Wait: 0.5
+                   i_Write_Value[44]=0
+                 Force
+                   Wait: 2.3
+                 MoveL
+                   Waypoint_8
+                   Waypoint_91
+                   Waypoint_92
+                 Force
+                   Wait: 1.2
+                 MoveL
+                   Waypoint_91
+                   Waypoint_93
+                   'Waypoint_94'
+                 'Force'
+                 'MoveL'
+                 MoveJ
+                   Waypoint_96
+                   Waypoint_97
+                   Waypoint_98
+                   Waypoint_99
+                 MoveL
+                   Waypoint_101
+                 IO,Remove On
+                   i_Write_Value[24]=1
+                   Wait: 1.0
+                   'i_Write_Value[42]=0'
+                 MoveL
+                   Waypoint_100
+                   Waypoint_102
+                   Waypoint_103
+                   Waypoint_141
+                   Waypoint_142
+                 IO,Remove Off
+                   i_Write_Value[24]=0
+                   'Wait: 0.5'
+                   'i_Write_Value[42]=0'
+               MoveJ
+                 Home_pos
+         Case 4
+           Motion,PickEmblm1
+             Set
+             페이로드 설정: Tool_Emblm_Sch
+             MoveJ
+               'pWayEmblm1'
+               pEmblm1Up
+             MoveL
+               pEmblm1
+             'Force'
+             IO,schmalz on
+               i_Write_Value[41]=1
+               Wait: 1.0
+               i_Write_Value[41]=0
+             'MoveL'
+             MoveL
+               pEmblm1Up
+             MoveJ
+               Home_pos
+               pWay2RM_w1
+             MoveJ
+               pWay2RM_w2
+             MoveL
+               pVacuumPad1
+             IO_Under Vac On
+               i_Write_Value[30]=1
+               Wait: 0.5
+               i_Write_Value[30]=0
+               Wait: 1.0
+             'Popup: TurnOn Vacuum'
+             MoveJ
+               Waypoint_14
+             MoveL
+               Waypoint_15
+             IO,Under Vacuum Off
+               i_Write_Value[27]=1
+               Wait: 0.5
+               i_Write_Value[27]=0
+             MoveJ
+               pWay2RM_w1
+             MoveJ
+               Waypoint_16
+             MoveJ
+               Waypoint_17
+             MoveL
+               Waypoint_18
+             Force
+               Wait: 1.0
+             IO,schmalz off
+               i_Write_Value[42]=1
+               Wait: 0.5
+               i_Write_Value[42]=0
+             MoveL
+               Waypoint_19
+             MoveJ
+               Waypoint_20
+             MoveL
+               Waypoint_54
+             IO,Remove On
+               i_Write_Value[24]=1
+               Wait: 1.0
+               'i_Write_Value[42]=0'
+             MoveL
+               Waypoint_55
+               Waypoint_56
+               Waypoint_57
+               Waypoint_58
+             'MoveJ'
+             IO,Remove Off
+               i_Write_Value[24]=0
+               'Wait: 0'
+               'i_Write_Value[42]=0'
+             MoveJ
+               pWay2RM_w1
+               Home_pos
+             'IO,UnderVacumm On'
+             'Popup: Motion,Attach Emblem1 End'
+           Motion,PickEmblm2
+             Set
+             페이로드 설정: Tool_Emblm_Sch
+             MoveJ
+               pEmblm2Up
+             MoveL
+               pEmblm2
+             'IO,schmalz on'
+             IO,schmalz2 on
+               i_Write_Value[43]=1
+               Wait: 0.5
+               i_Write_Value[43]=0
+               Wait: 0.5
+             MoveL
+               pEmblm2Up
+             MoveJ
+               Home_pos
+             MoveJ
+               pWay2RM_w2
+               pWay2RM2_w2
+             MoveL
+               pVacuumpad2
+             'Popup: TurnOn Vacuum'
+             IO_Under Vac On
+               i_Write_Value[30]=1
+               Wait: 0.5
+               i_Write_Value[30]=0
+               Wait: 1.0
+             MoveJ
+               Waypoint_59
+             MoveL
+               Waypoint_60
+             IO,Under Vacuum Off
+               i_Write_Value[27]=1
+               Wait: 0.5
+               i_Write_Value[27]=0
+             MoveJ
+               'pWay2RM_w1'
+               pWay2RM_w2
+             'MoveJ'
+             MoveJ
+               Waypoint_86
+             MoveL
+               Waypoint_62
+               Waypoint_63
+             Force
+               Wait: 1.0
+             IO,schmalz2 off
+               i_Write_Value[44]=1
+               Wait: 0.5
+               i_Write_Value[44]=0
+             MoveL
+               Waypoint_62
+               Waypoint_64
+               Waypoint_65
+             Force
+               Wait: 1.0
+             'MoveL'
+             'Force'
+             MoveL
+               Waypoint_66
+               Waypoint_87
+             MoveJ
+               Waypoint_88
+               Waypoint_61
+               Waypoint_69
+             MoveL
+               Waypoint_68
+             IO,Remove On
+               i_Write_Value[24]=1
+               Wait: 1.0
+               'i_Write_Value[42]=0'
+             MoveL
+               Waypoint_70
+               Waypoint_71
+               Waypoint_85
+             MoveJ
+               Waypoint_89
+               Waypoint_90
+             IO,Remove Off
+               i_Write_Value[24]=0
+               Wait: 0.5
+               'i_Write_Value[42]=0'
+             MoveJ
+               Waypoint_69
+             MoveL
+               Waypoint_68
+             IO,Remove On
+               i_Write_Value[24]=1
+               Wait: 1.0
+               'i_Write_Value[42]=0'
+             MoveL
+               Waypoint_70
+               Waypoint_71
+               Waypoint_85
+             MoveJ
+               Waypoint_89
+               Waypoint_90
+             IO,Remove Off
+               i_Write_Value[24]=0
+               Wait: 0.5
+               'i_Write_Value[42]=0'
+             MoveJ
+               pWay2RM_w1
+               Home_pos
+             'Popup: Motion,Attach Emblem2 End'
+         Case 5
+           Motion,PickEmblm2
+             Set
+             페이로드 설정: Tool_Emblm_Sch
+             MoveJ
+               pEmblm2Up
+             MoveL
+               pEmblm2
+             'IO,schmalz on'
+             IO,schmalz2 on
+               i_Write_Value[43]=1
+               Wait: 0.5
+               i_Write_Value[43]=0
+               Wait: 0.5
+             MoveL
+               pEmblm2Up
+             MoveJ
+               Home_pos
+             MoveJ
+               pWay2RM_w2
+               pWay2RM2_w2
+             MoveL
+               pVacuumpad2
+             'Popup: TurnOn Vacuum'
+             IO_Under Vac On
+               i_Write_Value[30]=1
+               Wait: 0.5
+               i_Write_Value[30]=0
+               Wait: 1.0
+             MoveJ
+               Waypoint_59
+             MoveL
+               Waypoint_60
+             IO,Under Vacuum Off
+               i_Write_Value[27]=1
+               Wait: 0.5
+               i_Write_Value[27]=0
+             MoveJ
+               'pWay2RM_w1'
+               pWay2RM_w2
+             'MoveJ'
+             MoveJ
+               Waypoint_86
+             MoveL
+               Waypoint_62
+               Waypoint_63
+             Force
+               Wait: 1.0
+             IO,schmalz2 off
+               i_Write_Value[44]=1
+               Wait: 0.5
+               i_Write_Value[44]=0
+             MoveL
+               Waypoint_62
+               Waypoint_64
+               Waypoint_65
+             Force
+               Wait: 1.0
+             'MoveL'
+             'Force'
+             MoveL
+               Waypoint_66
+               Waypoint_87
+             MoveJ
+               Waypoint_88
+               Waypoint_61
+               Waypoint_69
+             MoveL
+               Waypoint_68
+             IO,Remove On
+               i_Write_Value[24]=1
+               Wait: 1.0
+               'i_Write_Value[42]=0'
+             MoveL
+               Waypoint_70
+               Waypoint_71
+               Waypoint_85
+             MoveJ
+               Waypoint_89
+               Waypoint_90
+             IO,Remove Off
+               i_Write_Value[24]=0
+               Wait: 0.5
+               'i_Write_Value[42]=0'
+             MoveJ
+               Waypoint_69
+             MoveL
+               Waypoint_68
+             IO,Remove On
+               i_Write_Value[24]=1
+               Wait: 1.0
+               'i_Write_Value[42]=0'
+             MoveL
+               Waypoint_70
+               Waypoint_71
+               Waypoint_85
+             MoveJ
+               Waypoint_89
+               Waypoint_90
+             IO,Remove Off
+               i_Write_Value[24]=0
+               Wait: 0.5
+               'i_Write_Value[42]=0'
+             MoveJ
+               pWay2RM_w1
+               Home_pos
+             'Popup: Motion,Attach Emblem2 End'
+           Motion,PickEmblm3
+             Set
+             페이로드 설정: Tool_Emblm_Sch
+             MoveJ
+               pEmblm3Up
+             MoveL
+               pEmblm3
+             IO,schmalz2 on
+               i_Write_Value[43]=1
+               Wait: 0.5
+               i_Write_Value[43]=0
+               Wait: 0.5
+             MoveL
+               pEmblm3Up
+             MoveJ
+               Home_pos
+               'pWay2RM_w1'
+             MoveJ
+               pWay2RM_w2
+               pWay2RM2_w2
+             MoveL
+               pVacuumpad2
+             'Popup: TurnOn Vacuum'
+             IO_Under Vac On
+               i_Write_Value[30]=1
+               Wait: 0.5
+               i_Write_Value[30]=0
+               Wait: 1.0
+             MoveJ
+               Waypoint_59
+             MoveL
+               Waypoint_11
+               'Waypoint_60'
+             IO_Under Vac Off
+               i_Write_Value[27]=1
+               Wait: 0.5
+               i_Write_Value[27]=0
+             MoveJ
+               pWay2RM_w2
+               'pWay2RM2_w2'
+             MoveJ
+               'pWay2RM_w1'
+               Home_pos
+             Motion,AttachEmblm3
+               Set
+               페이로드 설정: Tool_Emblm_Sch
+               MoveJ
+                 Waypoint_6
+                 Waypoint_7
+               Vision Set
+                 MoveJ
+                   Waypoint_8
+                 MoveL
+                   Waypoint_9
+                 Force
+                   Wait: 1.2
+                 IO,schmalz2 off
+                   i_Write_Value[44]=1
+                   Wait: 0.5
+                   i_Write_Value[44]=0
+                 Force
+                   Wait: 2.3
+                 MoveL
+                   Waypoint_8
+                   Waypoint_91
+                   Waypoint_92
+                 Force
+                   Wait: 1.2
+                 MoveL
+                   Waypoint_91
+                   Waypoint_93
+                   'Waypoint_94'
+                 'Force'
+                 'MoveL'
+                 MoveJ
+                   Waypoint_96
+                   Waypoint_97
+                   Waypoint_98
+                   Waypoint_99
+                 MoveL
+                   Waypoint_101
+                 IO,Remove On
+                   i_Write_Value[24]=1
+                   Wait: 1.0
+                   'i_Write_Value[42]=0'
+                 MoveL
+                   Waypoint_100
+                   Waypoint_102
+                   Waypoint_103
+                   Waypoint_141
+                   Waypoint_142
+                 IO,Remove Off
+                   i_Write_Value[24]=0
+                   'Wait: 0.5'
+                   'i_Write_Value[42]=0'
+               MoveJ
+                 Home_pos
+         Case 6
+           Motion,PickEmblm1
+             Set
+             페이로드 설정: Tool_Emblm_Sch
+             MoveJ
+               'pWayEmblm1'
+               pEmblm1Up
+             MoveL
+               pEmblm1
+             'Force'
+             IO,schmalz on
+               i_Write_Value[41]=1
+               Wait: 1.0
+               i_Write_Value[41]=0
+             'MoveL'
+             MoveL
+               pEmblm1Up
+             MoveJ
+               Home_pos
+               pWay2RM_w1
+             MoveJ
+               pWay2RM_w2
+             MoveL
+               pVacuumPad1
+             'Popup: TurnOn Vacuum'
+             IO_Under Vac On
+               i_Write_Value[30]=1
+               Wait: 0.5
+               i_Write_Value[30]=0
+               Wait: 1.0
+             MoveJ
+               Waypoint_14
+             MoveL
+               Waypoint_15
+             IO,Under Vacuum Off
+               i_Write_Value[27]=1
+               Wait: 0.5
+               i_Write_Value[27]=0
+             MoveJ
+               pWay2RM_w1
+             MoveJ
+               Waypoint_16
+             MoveJ
+               Waypoint_17
+             MoveL
+               Waypoint_18
+             Force
+               Wait: 1.0
+             IO,schmalz off
+               i_Write_Value[42]=1
+               Wait: 0.5
+               i_Write_Value[42]=0
+             MoveL
+               Waypoint_19
+             MoveJ
+               Waypoint_20
+             MoveL
+               Waypoint_54
+             IO,Remove On
+               i_Write_Value[24]=1
+               Wait: 1.0
+               'i_Write_Value[42]=0'
+             MoveL
+               Waypoint_55
+               Waypoint_56
+               Waypoint_57
+               Waypoint_58
+             'MoveJ'
+             IO,Remove Off
+               i_Write_Value[24]=0
+               'Wait: 0'
+               'i_Write_Value[42]=0'
+             MoveJ
+               pWay2RM_w1
+               Home_pos
+             'IO,UnderVacumm On'
+             'Popup: Motion,Attach Emblem1 End'
+           Motion,PickEmblm3
+             Set
+             페이로드 설정: Tool_Emblm_Sch
+             MoveJ
+               pEmblm3Up
+             MoveL
+               pEmblm3
+             IO,schmalz2 on
+               i_Write_Value[43]=1
+               Wait: 0.5
+               i_Write_Value[43]=0
+               Wait: 0.5
+             MoveL
+               pEmblm3Up
+             MoveJ
+               Home_pos
+               'pWay2RM_w1'
+             MoveJ
+               pWay2RM_w2
+               pWay2RM2_w2
+             MoveL
+               pVacuumpad2
+             'Popup: TurnOn Vacuum'
+             IO_Under Vac On
+               i_Write_Value[30]=1
+               Wait: 0.5
+               i_Write_Value[30]=0
+               Wait: 1.0
+             MoveJ
+               Waypoint_59
+             MoveL
+               Waypoint_11
+               'Waypoint_60'
+             IO_Under Vac Off
+               i_Write_Value[27]=1
+               Wait: 0.5
+               i_Write_Value[27]=0
+             MoveJ
+               pWay2RM_w2
+               'pWay2RM2_w2'
+             MoveJ
+               'pWay2RM_w1'
+               Home_pos
+             Motion,AttachEmblm3
+               Set
+               페이로드 설정: Tool_Emblm_Sch
+               MoveJ
+                 Waypoint_6
+                 Waypoint_7
+               Vision Set
+                 MoveJ
+                   Waypoint_8
+                 MoveL
+                   Waypoint_9
+                 Force
+                   Wait: 1.2
+                 IO,schmalz2 off
+                   i_Write_Value[44]=1
+                   Wait: 0.5
+                   i_Write_Value[44]=0
+                 Force
+                   Wait: 2.3
+                 MoveL
+                   Waypoint_8
+                   Waypoint_91
+                   Waypoint_92
+                 Force
+                   Wait: 1.2
+                 MoveL
+                   Waypoint_91
+                   Waypoint_93
+                   'Waypoint_94'
+                 'Force'
+                 'MoveL'
+                 MoveJ
+                   Waypoint_96
+                   Waypoint_97
+                   Waypoint_98
+                   Waypoint_99
+                 MoveL
+                   Waypoint_101
+                 IO,Remove On
+                   i_Write_Value[24]=1
+                   Wait: 1.0
+                   'i_Write_Value[42]=0'
+                 MoveL
+                   Waypoint_100
+                   Waypoint_102
+                   Waypoint_103
+                   Waypoint_141
+                   Waypoint_142
+                 IO,Remove Off
+                   i_Write_Value[24]=0
+                   'Wait: 0.5'
+                   'i_Write_Value[42]=0'
+               MoveJ
+                 Home_pos
+         Case 7
+           Motion,PickEmblm1
+             Set
+             페이로드 설정: Tool_Emblm_Sch
+             MoveJ
+               'pWayEmblm1'
+               pEmblm1Up
+             MoveL
+               pEmblm1
+             'Force'
+             IO,schmalz on
+               i_Write_Value[41]=1
+               Wait: 1.0
+               i_Write_Value[41]=0
+             'MoveL'
+             MoveL
+               pEmblm1Up
+             MoveJ
+               Home_pos
+               pWay2RM_w1
+             MoveJ
+               pWay2RM_w2
+             MoveL
+               pVacuumPad1
+             'Popup: TurnOn Vacuum'
+             IO_Under Vac On
+               i_Write_Value[30]=1
+               Wait: 0.5
+               i_Write_Value[30]=0
+               Wait: 1.0
+             MoveJ
+               Waypoint_14
+             MoveL
+               Waypoint_15
+             IO,Under Vacuum Off
+               i_Write_Value[27]=1
+               Wait: 0.5
+               i_Write_Value[27]=0
+             MoveJ
+               pWay2RM_w1
+             MoveJ
+               Waypoint_16
+             MoveJ
+               Waypoint_17
+             MoveL
+               Waypoint_18
+             Force
+               Wait: 1.0
+             IO,schmalz off
+               i_Write_Value[42]=1
+               Wait: 0.5
+               i_Write_Value[42]=0
+             MoveL
+               Waypoint_19
+             MoveJ
+               Waypoint_20
+             MoveL
+               Waypoint_54
+             IO,Remove On
+               i_Write_Value[24]=1
+               Wait: 1.0
+               'i_Write_Value[42]=0'
+             MoveL
+               Waypoint_55
+               Waypoint_56
+               Waypoint_57
+               Waypoint_58
+             'MoveJ'
+             IO,Remove Off
+               i_Write_Value[24]=0
+               'Wait: 0'
+               'i_Write_Value[42]=0'
+             MoveJ
+               pWay2RM_w1
+               Home_pos
+             'IO,UnderVacumm On'
+             'Popup: Motion,Attach Emblem1 End'
+           Motion,PickEmblm2
+             Set
+             페이로드 설정: Tool_Emblm_Sch
+             MoveJ
+               pEmblm2Up
+             MoveL
+               pEmblm2
+             'IO,schmalz on'
+             IO,schmalz2 on
+               i_Write_Value[43]=1
+               Wait: 0.5
+               i_Write_Value[43]=0
+               Wait: 0.5
+             MoveL
+               pEmblm2Up
+             MoveJ
+               Home_pos
+             MoveJ
+               pWay2RM_w2
+               pWay2RM2_w2
+             MoveL
+               pVacuumpad2
+             'Popup: TurnOn Vacuum'
+             IO_Under Vac On
+               i_Write_Value[30]=1
+               Wait: 0.5
+               i_Write_Value[30]=0
+               Wait: 1.0
+             MoveJ
+               Waypoint_59
+             MoveL
+               Waypoint_60
+             IO,Under Vacuum Off
+               i_Write_Value[27]=1
+               Wait: 0.5
+               i_Write_Value[27]=0
+             MoveJ
+               'pWay2RM_w1'
+               pWay2RM_w2
+             'MoveJ'
+             MoveJ
+               Waypoint_86
+             MoveL
+               Waypoint_62
+               Waypoint_63
+             Force
+               Wait: 1.0
+             IO,schmalz2 off
+               i_Write_Value[44]=1
+               Wait: 0.5
+               i_Write_Value[44]=0
+             MoveL
+               Waypoint_62
+               Waypoint_64
+               Waypoint_65
+             Force
+               Wait: 1.0
+             'MoveL'
+             'Force'
+             MoveL
+               Waypoint_66
+               Waypoint_87
+             MoveJ
+               Waypoint_88
+               Waypoint_61
+               Waypoint_69
+             MoveL
+               Waypoint_68
+             IO,Remove On
+               i_Write_Value[24]=1
+               Wait: 1.0
+               'i_Write_Value[42]=0'
+             MoveL
+               Waypoint_70
+               Waypoint_71
+               Waypoint_85
+             MoveJ
+               Waypoint_89
+               Waypoint_90
+             IO,Remove Off
+               i_Write_Value[24]=0
+               Wait: 0.5
+               'i_Write_Value[42]=0'
+             MoveJ
+               Waypoint_69
+             MoveL
+               Waypoint_68
+             IO,Remove On
+               i_Write_Value[24]=1
+               Wait: 1.0
+               'i_Write_Value[42]=0'
+             MoveL
+               Waypoint_70
+               Waypoint_71
+               Waypoint_85
+             MoveJ
+               Waypoint_89
+               Waypoint_90
+             IO,Remove Off
+               i_Write_Value[24]=0
+               Wait: 0.5
+               'i_Write_Value[42]=0'
+             MoveJ
+               pWay2RM_w1
+               Home_pos
+             'Popup: Motion,Attach Emblem2 End'
+           Motion,PickEmblm3
+             Set
+             페이로드 설정: Tool_Emblm_Sch
+             MoveJ
+               pEmblm3Up
+             MoveL
+               pEmblm3
+             IO,schmalz2 on
+               i_Write_Value[43]=1
+               Wait: 0.5
+               i_Write_Value[43]=0
+               Wait: 0.5
+             MoveL
+               pEmblm3Up
+             MoveJ
+               Home_pos
+               'pWay2RM_w1'
+             MoveJ
+               pWay2RM_w2
+               pWay2RM2_w2
+             MoveL
+               pVacuumpad2
+             'Popup: TurnOn Vacuum'
+             IO_Under Vac On
+               i_Write_Value[30]=1
+               Wait: 0.5
+               i_Write_Value[30]=0
+               Wait: 1.0
+             MoveJ
+               Waypoint_59
+             MoveL
+               Waypoint_11
+               'Waypoint_60'
+             IO_Under Vac Off
+               i_Write_Value[27]=1
+               Wait: 0.5
+               i_Write_Value[27]=0
+             MoveJ
+               pWay2RM_w2
+               'pWay2RM2_w2'
+             MoveJ
+               'pWay2RM_w1'
+               Home_pos
+             Motion,AttachEmblm3
+               Set
+               페이로드 설정: Tool_Emblm_Sch
+               MoveJ
+                 Waypoint_6
+                 Waypoint_7
+               Vision Set
+                 MoveJ
+                   Waypoint_8
+                 MoveL
+                   Waypoint_9
+                 Force
+                   Wait: 1.2
+                 IO,schmalz2 off
+                   i_Write_Value[44]=1
+                   Wait: 0.5
+                   i_Write_Value[44]=0
+                 Force
+                   Wait: 2.3
+                 MoveL
+                   Waypoint_8
+                   Waypoint_91
+                   Waypoint_92
+                 Force
+                   Wait: 1.2
+                 MoveL
+                   Waypoint_91
+                   Waypoint_93
+                   'Waypoint_94'
+                 'Force'
+                 'MoveL'
+                 MoveJ
+                   Waypoint_96
+                   Waypoint_97
+                   Waypoint_98
+                   Waypoint_99
+                 MoveL
+                   Waypoint_101
+                 IO,Remove On
+                   i_Write_Value[24]=1
+                   Wait: 1.0
+                   'i_Write_Value[42]=0'
+                 MoveL
+                   Waypoint_100
+                   Waypoint_102
+                   Waypoint_103
+                   Waypoint_141
+                   Waypoint_142
+                 IO,Remove Off
+                   i_Write_Value[24]=0
+                   'Wait: 0.5'
+                   'i_Write_Value[42]=0'
+               MoveJ
+                 Home_pos
+     i_ID_Home=1
+     Return Cmplt IO 2
+       i_Write_Value[12]=1
+       Wait: 0.5
+       i_Write_Value[12]=0
+     'Wait tGovern_Emblem≠0'
+   sub_attach_flim
+     'Wait: 0.05'
+     i_ID_Home=0
+     If i_ToolSlct≟1
+       Motion_Film Attach
+         Remove Back Film
+           페이로드 설정: Tool_Film2
+           Upper Film Cyl Down
+             'i_Write_Value[17]=1'
+             i_Write_Value[19]=1
+             Wait: 0.5
+             i_Write_Value[19]=0
+             'Wait i_Read_Value[17]≟1'
+             Wait i_Read_Value[19]≟1
+             'i_Write_Value[17]=0'
+             'Popup: Upper Film Cyl L Up Test'
+           IO,UnderVacumm Off
+             i_Write_Value[21]=0
+             Wait: 0.5
+             Wait i_Read_Value[21]≟0
+           MoveJ
+             Home_pos
+           MoveJ
+             pFilmAppP1
+           'MoveJ'
+           MoveJ
+             pFilmAppP3
+           MoveL
+             pFilmRemvP1
+           Upper Film Cyl Vacuum On
+             Set DO[5]=켜짐
+             Set DO[4]=꺼짐
+             i_Write_Value[20]=1
+             Wait: 1.0
+           MoveL
+             pFilmUp
+           MoveJ
+             pFilmTilt
+             pFilmTilt2
+             pFilmTilt3
+             pFilmTilt4
+           IO,UnderVacumm On
+             i_Write_Value[21]=1
+             Wait: 0.5
+             i_Write_Value[21]=0
+           MoveL
+             pFilmBackP1
+           MoveL
+             'Wait i_Read_Value[21]≟1'
+             Wait: 1.0
+             pFilmBackP2
+             pFilmBackP3
+             pFilmBackP4
+             pFilmBackP5
+             'pFilmBackP6'
+             'Waypoint_2'
+             'Waypoint_3'
+             'Waypoint_4'
+             'Waypoint_5'
+             'pFilmBackPEnd'
+           IO,UnderVacumm Off
+             i_Write_Value[22]=1
+             Wait: 0.5
+             i_Write_Value[22]=0
+             'Wait i_Read_Value[21]≟0'
+           tBackRMSucc≔ True 
+         Go to Attach Film
+           Motion,Cylinder Up
+             i_Write_Value[18]=1
+             Wait: 0.5
+             i_Write_Value[18]=0
+             Wait: 1.1
+           Set
+           MoveJ
+             pFilmAttP0
+             'pFilmAttP1'
+           MoveJ
+             'pFilmAttP0'
+             pFilmAttP1
+           Motion,TouchDown
+             MoveL
+               pFilmAttP2
+             Motion,Cylinder Purge
+               i_Write_Value[40]=1
+               Wait: 0.5
+               i_Write_Value[40]=0
+             Force
+               Wait: 0.5
+               'MoveL'
+               Motion,Roadless Right
+                 'Roadless,Right'
+                 i_Write_Value[17]=1
+                 Wait: 0.5
+                 i_Write_Value[17]=0
+                 Wait: 1.8
+               Upper Film Cyl Vacuum Off
+                 i_Write_Value[20]=0
+                 'Wait i_Read_Value[20]≟0'
+                 Wait: 0.35
+                 'Popup: Upper_Cyl Vacuum Test'
+                 'i_Write_Value[20]=0'
+                 'Wait i_Read_Value[20]≟0'
+               Motion,Cylinder Up
+                 i_Write_Value[18]=1
+                 Wait: 0.5
+                 i_Write_Value[18]=0
+                 Wait: 0.5
+               'Popup: Motion,Purge Film'
+               'Motion,Roadless Left'
+               'Wait: 0.5'
+             MoveL
+               'Waypoint_25'
+               Waypoint_143
+           Motion,RollUp1
+             Force
+               Wait: 0.5
+               MoveL
+                 Waypoint_28
+               'MoveP'
+             MoveL
+               Waypoint_28
+               Waypoint_29
+               Waypoint_144
+               Waypoint_30
+             'MoveL'
+             Force
+               Wait: 0.5
+               MoveL
+                 Waypoint_34
+                 Waypoint_145
+             MoveL
+               Waypoint_79
+               Waypoint_80
+               Waypoint_81
+             Force
+               Wait: 0.5
+               Motion,Roadless Left
+                 'Roadless,Left'
+                 i_Write_Value[16]=1
+                 Wait: 0.5
+                 i_Write_Value[16]=0
+                 Wait: 1.8
+               MoveL
+                 Waypoint_31
+             MoveL
+               Waypoint_83
+               Waypoint_146
+               Waypoint_147
+               Waypoint_148
+             Force
+               Wait: 0.5
+               MoveL
+                 Waypoint_82
+             'MoveL'
+             'MoveL'
+             MoveL
+               Waypoint_32
+               'Waypoint_33'
+               'Waypoint_27'
+             'Force'
+             'MoveL'
+             'Roll 4'
+             'Popup: Step'
+           Motion,Tool Change
+             MoveJ
+               pAttachW2E1
+               pAttachW2E2
+               pAttachW2E3
+           Motion,Applicator1
+             Set
+             MoveJ
+               pAttachW3S1
+             MoveL
+               pAttachW3S2
+             Force
+               'MoveP'
+               Wait: 0.3
+               MoveL
+                 Waypoint_36
+                 Waypoint_105
+             MoveL
+               pAttachW3E1
+               pAttachW3E2
+           Motion,Applicator3
+             'Set'
+             MoveJ
+               'Waypoint_107'
+               pAttachW5S1
+             MoveL
+               pAttachW5S2
+             Force
+               Wait: 0.35
+               MoveP
+                 pAttachW5P1
+                 pAttachW5P2
+                 pAttachW5P3
+                 pAttachW5P4
+                 pAttachW5P5
+                 Waypoint_150
+               'MoveL'
+             MoveL
+               pAttachW5E1
+               pAttachW5E2
+           Motion,Applicator4
+             MoveJ
+               pAttachW6S1
+             MoveL
+               pAttachW6S2
+             Force
+               Wait: 0.3
+               MoveP
+                 pAttachW6P1
+                 pAttachW6P2
+                 pAttachW6P3
+                 Waypoint_133
+                 'Waypoint_134'
+             MoveL
+               pAttachW6E1
+               pAttachW6E2
+           Motion,Applicator5
+             MoveJ
+               pAttachW7S1
+             MoveL
+               pAttachW7S2
+             Force
+               Wait: 0.35
+               MoveP
+                 pAttachW7P1
+                 pAttachW7P2
+                 pAttachW7P3
+                 Waypoint_149
+             MoveL
+               pAttachW7E1
+               pAttachW7E2
+           Motion,Applicator6
+             MoveJ
+               pAttachW8S1
+             MoveL
+               pAttachW8S2
+             Force
+               MoveP
+                 pAttachW8P1
+                 pAttachW8P2
+                 pAttachW8P3
+                 Waypoint_135
+             MoveL
+               pAttachW8E1
+               pAttachW8E2
+           Motion,Applicator7
+             MoveJ
+               pAttachW9S1
+             MoveL
+               pAttachW9S2
+             Force
+               MoveP
+                 pAttachW9P1
+                 pAttachW9P2
+                 pAttachW9P3
+                 'Waypoint_136'
+             MoveL
+               pAttachW9E1
+               pAttachW9E2
+           Motion,Applicator8
+             MoveJ
+               Waypoint_40
+             MoveL
+               Waypoint_41
+             Force
+               Wait: 0.35
+               MoveP
+                 Waypoint_42
+                 Waypoint_43
+                 Waypoint_44
+                 Waypoint_137
+             MoveL
+               Waypoint_45
+               Waypoint_46
+           'Motion,Applicator9'
+           Motion,Remove CoverFilm
+             Set
+             MoveJ
+               Waypoint_140
+               Waypoint_116
+               Waypoint_108
+             MoveL
+               Waypoint_109
+             Upper Film Cyl Vacuum On
+               Set DO[4]=켜짐
+               Set DO[5]=꺼짐
+               i_Write_Value[20]=1
+               Wait: 1.0
+             MoveL
+               Waypoint_110
+               Waypoint_111
+               Waypoint_112
+               Waypoint_113
+               Waypoint_114
+               Waypoint_115
+               Waypoint_104
+               'Waypoint_117'
+               Waypoint_118
+             Upper Film Cyl Vacuum Off
+               Set DO[4]=꺼짐
+               Set DO[5]=꺼짐
+               i_Write_Value[20]=0
+               Wait: 0.5
+             MoveJ
+               Home_pos
+     i_ID_Home=1
+     Return Cmplt IO 1
+       i_Write_Value[11]=1
+       Wait: 0.5
+       i_Write_Value[11]=0
+   Thread_1
+     Wait: 0.1
+     tRead_Int≔socket_read_binary_integer(25)
+     tSize_Int≔size(tRead_Int)
+     If tSize_Int≥25
+       cnt_i≔1
+       Loop (cnt_i < tSize_Int) and (cnt_i < 26)
+         out_index≔(cnt_i-1)*2
+         tF≔1.0/tDivision
+         tF2≔1.0/tDiv2
+         tHi≔floor(tRead_Int[cnt_i]*tF)
+         tLow≔tRead_Int[cnt_i]%tDivision
+         tHiHi≔((tHi%tDiv2)*tDiv2)+floor(tHi*tF2)
+         tLoLo≔((tLow%tDiv2)*tDiv2)+floor(tLow*tF2)
+         i_Read_Value[out_index+1]=tLoLo
+         i_Read_Value[out_index+0]=tHiHi
+         cnt_i=cnt_i+1
+   Thread_2
+     Wait: 0.2
+     tSize_Int2≔size(i_Write_Value)
+     tWrite_Int≔[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+     tF2≔1.0/tDiv2
+     cnt_i2≔0
+     Loop cnt_i2<(tSize_Int2/2)
+       in_index≔cnt_i2*2
+       tHi2≔i_Write_Value[in_index+1]%tDiv2*tDiv2+floor(i_Write_Value[in_index+1]*tF2)
+       tLow2≔(i_Write_Value[in_index+0]%tDiv2*tDiv2+floor(i_Write_Value[in_index+0]*tF2))*tDivision
+       'tHi2≔i_Write_Value[in_index+1]*tDivision'
+       'tLow2≔i_Write_Value[in_index+0]'
+       tWrite_Int[cnt_i2]=tHi2+tLow2
+       cnt_i2=cnt_i2+1
+     cnt_i3≔0
+     Loop cnt_i3<(tSize_Int2/2)
+       socket_send_int(tWrite_Int[cnt_i3])
+       cnt_i3=cnt_i3+1
+   Thread_3
+     Wait: 0.01
+     Governer
+       'Main_Prg selector'
+       If i_Read_Value[11]≟1
+         tGovern=1
+       ElseIf i_Read_Value[12]≟1
+         tGovern=2
+       ElseIf i_Read_Value[13]≟1
+         tGovern=3
+       ElseIf i_Read_Value[14]≟1
+         tGovern=4
+       ElseIf tIOTest≟ True 
+         tGovern=5
+       ElseIf tMotionTest≟ True 
+         tGovern=6
+       Else
+         tGovern=0
+     Govern_Emblem
+       'Emblem Selector'
+       Emblem_Selector=[i_Read_Value[34],i_Read_Value[35],i_Read_Value[36]]
+       If i_Read_Value[34]≟1 and i_Read_Value[35]≟0 and i_Read_Value[36]≟0
+         tGovern_Emblem=1
+       ElseIf i_Read_Value[34]≟1 and i_Read_Value[35]≟1 and i_Read_Value[36]≟1
+         tGovern_Emblem=7
+       ElseIf i_Read_Value[34]≟1 and i_Read_Value[35]≟1 and i_Read_Value[36]≟0
+         tGovern_Emblem=4
+       ElseIf i_Read_Value[34]≟0 and i_Read_Value[35]≟1 and i_Read_Value[36]≟1
+         tGovern_Emblem=5
+       ElseIf i_Read_Value[34]≟1 and i_Read_Value[35]≟0 and i_Read_Value[36]≟1
+         tGovern_Emblem=6
+       ElseIf i_Read_Value[35]≟1 and i_Read_Value[34]≟0 and i_Read_Value[36]≟0
+         tGovern_Emblem=2
+       ElseIf i_Read_Value[36]≟1 and i_Read_Value[34]≟0 and i_Read_Value[35]≟0
+         tGovern_Emblem=3
+       Else
+         tGovern_Emblem=0
+     Under_film_off
+       If tUnderFilmOff≟ True 
+         i_Write_Value[22]=1
+         Wait i_Read_Value[22]≟1
+         i_Write_Value[22]=0
+         tUnderFilmOff≔ False 
+   Thread_4
+     Wait: 0.1
+     If i_ID_Home≟1
+       i_Write_Value[8]=1
+     Else
+       i_Write_Value[8]=0

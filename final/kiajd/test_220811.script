@@ -1,0 +1,1250 @@
+def test_220811():
+  set_tool_communication(True, 1000000, 2, 1, 1.5, 3.5)
+  set_tool_output_mode(0)
+  set_tool_digital_output_mode(0, 1)
+  set_tool_digital_output_mode(1, 1)
+  set_tool_voltage(24)
+  set_standard_analog_input_domain(0, 1)
+  set_standard_analog_input_domain(1, 1)
+  set_tool_analog_input_domain(0, 1)
+  set_tool_analog_input_domain(1, 1)
+  set_analog_outputdomain(0, 0)
+  set_analog_outputdomain(1, 0)
+  set_input_actions_to_default()
+  set_safety_mode_transition_hardness(1)
+  step_count_dbc27354_27a9_4e5f_84d9_cf0a969741b9 = 0.0
+  thread Step_Counter_Thread_d58b0cf2_984d_4732_aff2_24bc110cd678():
+    while (True):
+      step_count_dbc27354_27a9_4e5f_84d9_cf0a969741b9 = step_count_dbc27354_27a9_4e5f_84d9_cf0a969741b9 + 1.0
+      sync()
+    end
+  end
+  run Step_Counter_Thread_d58b0cf2_984d_4732_aff2_24bc110cd678()
+  set_target_payload(9.000000, [-0.031000, 0.006000, 0.185000], [0.059943, 0.059943, 0.059943, 0.000000, 0.000000, 0.000000])
+  set_tcp(p[0.0475,0.14354,0.2752,-0.7853981633974483,0.0,0.0])
+  set_gravity([0.0, 0.0, 9.82])
+  global i_ToolSlct=2
+  global i_cnt_pad_2=2
+  global i_cnt_pad_1=0
+  global i_ID_Home=1
+  global i_Write_Value=[1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  global i_Read_Value=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+  global cal_w1=p[-0.0345, 0.11536, -0.07582, 0.42684, 0.11572, 1.60271]
+  global cal_w2=p[-0.0006, 0.09703, 0.0164, 0.42692, 0.1156, 1.60255]
+  global i_NQ5_R_Fixed=p[0,0,0,0,0,0]
+  global i_NQ5_L_Fixed=p[0,0,0,0,0,0]
+  global NQ5_Left_Fixer=p[0.0,0.0,0.0,0.0,0.0,0.0]
+  global NQ5_Rear_Door=p[0.006179653832627349,-0.7643818491576229,0.7846022330738123,2.8303556972935302E-5,2.221372710685019,2.2214438377141446]
+  global NQ5_Right_Fixer=p[0.0,0.0,0.0,0.0,0.0,0.0]
+  global SK3_RR_Dr=p[0.07617438659210757,0.9709268483152842,0.4898507289321624,1.5704491815605128,0.011137689090264077,-0.011099188347989937]
+  # begin: URCap Installation Node
+  #   Source: OnRobot, 5.15.0, OnRobot A/S
+  #   Type: OnRobot 설정
+  # end: URCap Installation Node
+  # begin: URCap Installation Node
+  #   Source: Pickit - Robot vision made easy, 2.1.2.1, Pickit
+  #   Type: Pickit
+  # Copyright (c) 2018, Pick-it NV.
+  # All rights reserved.
+  
+  # NOTE: These variables are created at runtime, and are hence only visible from
+  # the 'Variables' tab when a program is running.
+  # These variables are not visible from the 'Variable' drop-down of Polyscope's
+  # expression editor.
+  
+  # Definitions: Internal variables.
+  global pickit_ip = "192.168.0.25"
+  global pickit_port = 5001
+  global pickit_product = ""
+  global pickit_reachable = False
+  global pickit_roffset = 0.02
+  global pickit_setup = ""
+  pickit_pre_pick_offset = p[0,0,-0.15,0,0,0]
+  global pickit_break_ = False  # For breaking out of the pick and place template.
+  
+  # Definitions: New 2.x output global variable names.
+  global PickitPick = p[0,0,0,0,0,0]
+  global PickitPrePick = p[0,0,0,0,0,0]
+  global PickitPostPick = p[0,0,0,0,0,0]
+  global PickitObjDim = [0, 0, 0]
+  global PickitObjAge = 0
+  global PickitObjType = 0
+  global PickitPickId = 0
+  global PickitPickRefId = 0
+  global PickitPickOff = p[0, 0, 0, 0, 0, 0]
+  global PickitCal = p[0, 0, 0, 0, 0, 0]
+  global PickitCalErr = p[0, 0, 0, 0, 0, 0]
+  global PickitCalErrPos = 0
+  global PickitCalErrAng = 0
+  
+  # Definitions: Legacy 1.x output global variable names.
+  global pickit_pose = PickitPick
+  global pickit_pre_pose = PickitPrePick
+  global pickit_dim = PickitObjDim
+  global pickit_obj_age = PickitObjAge
+  global pickit_type = PickitObjType
+  
+  
+  # Template constants
+  NEW_DETECTION_IN_PROGRESS = 0
+  PICKABLE_OBJECT_NEW_DETECTION = 1
+  PICKABLE_OBJECT_NO_NEW_DETECTION = 2
+  NO_PICKABLE_OBJECT_NEW_DETECTION = 3
+  
+  MAX_UNREACHABLE_RETRIES = 1
+  # Copyright (c) 2018, Pick-it NV.
+  # All rights reserved.
+  
+  # 'Enum' for commands
+  PICKIT_FCN_ROBOT_MODE_ENABLED = 0
+  PICKIT_FCN_SELECT = 1
+  PICKIT_FCN_FIND_OBJECTS = 2
+  PICKIT_FCN_GET_NEXT_OBJECT = 3
+  PICKIT_FCN_GET_RESULT = 4
+  PICKIT_FCN_FIND_CALIB_PLATE = 5
+  PICKIT_FCN_SAVE_SNAPSHOT = 6
+  PICKIT_FCN_BUILD_BACKGROUND = 7
+  PICKIT_FCN_FIND_OBJECTS_WITH_RETRIES = 8
+  PICKIT_FCN_GET_PICK_POINT_DATA = 9
+  PICKIT_FCN_SET_ROBOT_MODE = 10
+  PICKIT_FCN_CAPTURE_IMAGE = 11
+  PICKIT_FCN_PROCESS_IMAGE = 12
+  PICKIT_FCN_GET_POST_PICK = 13
+  PICKIT_FCN_CONFIGURE_CALIBRATION = 14
+  PICKIT_FCN_CALCULATE_CALIBRATION = 15
+  PICKIT_FCN_VALIDATE_CALIBRATION = 16
+  PICKIT_FCN_SET_CYLINDER_DIM = 17
+  PICKIT_FCN_SAVE_SETUP = 18
+  PICKIT_FCN_SAVE_PRODUCT = 19
+  PICKIT_FCN_SHUTDOWN = 20
+  
+  # Helper commands
+  PICKIT_FCN_HELPER_START = 20
+  PICKIT_FCN_OBJ_FOUND = 21
+  PICKIT_FCN_OBJ_REACHABLE = 22
+  PICKIT_FCN_NO_IMAGE_CAPTURED = 23
+  PICKIT_FCN_REMAINING_OBJ = 24
+  PICKIT_FCN_EMPTY_ROI = 25
+  PICKIT_FCN_NO_OBJ_FOUND = 26
+  PICKIT_FCN_NO_OBJ_REACHABLE = 27
+  
+  # Timeouts [s]
+  # They are used to control how much to wait for a response from Pickit
+  PICKIT_TIMEOUT_SHORT = 4.0
+  PICKIT_TIMEOUT_LONG = 20.0
+  PICKIT_TIMEOUT_FIND_CALIB_PLATE = 25.0
+  PICKIT_TIMEOUT_GET_RESULT = PICKIT_TIMEOUT_LONG
+  PICKIT_TIMEOUT_STEP = 0.1
+  
+  # 'Enum' for FSM status
+  PICKIT_FSM_INIT = 0
+  PICKIT_FSM_ENABLED = 1
+  PICKIT_FSM_FINDING_OBJECTS = 2
+  
+  mult=10000
+  PICKIT_ROBOT_TYPE = 1
+  PICKIT_IF_VERSION = 11
+  
+  ###################
+  ### Pickit data ###
+  pickit_dim_ = [0,0,0]
+  pickit_fsm_state_ = PICKIT_FSM_INIT
+  pickit_obj_age_ = 0
+  pickit_obj_pose_ = p[0,0,0,0,0,0]
+  pickit_robot_event_pose_ = p[0,0,0,0,0,0]
+  pickit_remaining_obj_ = 0
+  pickit_socket_name_ = "pickit"
+  pickit_type_ = 0
+  pickit_pick_id_ = 0
+  pickit_pick_ref_id_ = 0
+  pickit_pick_off_ = p[0,0,0,0,0,0]
+  PickitPostPick = p[0,0,0,0,0,0]
+  pickit_calib_helper_tf_ = p[0,0,0,0,0,0]
+  
+  # Status variables; 'detection' shall be used for long running commands.
+  # Long commands require calling 'Get Result': 'Get next object' and 'Find object(s)';
+  # 'pickit_object_found' helper will also use 'detection' status variable.
+  # The remaining commands are associated to 'pickit_status_'.
+  pickit_status_ = 0
+  pickit_status_detection_ = 0
+  
+  ### Pickit object types ###
+  PICKIT_TYPE_SQUARE = 21
+  PICKIT_TYPE_RECTANGLE = 22
+  PICKIT_TYPE_CIRCLE = 23
+  PICKIT_TYPE_ELLIPSE = 24
+  PICKIT_TYPE_CYLINDER = 32
+  PICKIT_TYPE_SPHERE = 33
+  PICKIT_TYPE_POINT_CLOUD = 35
+  PICKIT_TYPE_BLOB = 50
+  
+  
+  ### Pickit response constants ###
+  ### These constants are possible values set by Pickit's response ###
+  
+  WAITING_FOR_PICKIT_RESPONSE = -1
+  
+  PICKIT_MODE_RUNNING = 0
+  PICKIT_MODE_IDLE = 1
+  
+  PICKIT_SET_ROBOT_MODE_OK = 3
+  PICKIT_SET_ROBOT_MODE_FAILED = 4
+  PICKIT_SHUTDOWN_OK = 5
+  PICKIT_SHUTDOWN_FAILED = 6
+  
+  PICKIT_FIND_CALIB_PLATE_OK = 10
+  PICKIT_FIND_CALIB_PLATE_FAILED = 11
+  PICKIT_CONFIGURE_CALIBRATION_RESPONSE_OK = 12
+  PICKIT_CONFIGURE_CALIBRATION_RESPONSE_FAILED = 13
+  PICKIT_COMPUTE_CALIBRATION_RESPONSE_OK = 14
+  PICKIT_COMPUTE_CALIBRATION_RESPONSE_FAILED = 15
+  PICKIT_VALIDATE_CALIBRATION_RESPONSE_OK = 16
+  PICKIT_VALIDATE_CALIBRATION_RESPONSE_FAILED = 17
+  
+  PICKIT_MIN_DETECTION_RESPONSE = 20
+  PICKIT_OBJECT_FOUND = 20
+  PICKIT_NO_OBJECTS = 21
+  PICKIT_NO_IMAGE_CAPTURED = 22
+  PICKIT_EMPTY_ROI = 23
+  PICKIT_NO_VALID_OBJECTS = 24
+  PICKIT_NO_PICKABLE_OBJECTS = 25
+  PICKIT_IMAGE_CAPTURED = 26
+  PICKIT_MAX_DETECTION_RESPONSE = 29
+  
+  PICKIT_CONFIG_OK = 40
+  PICKIT_CONFIG_FAILED = 41
+  PICKIT_SAVE_SNAPSHOT_OK = 50
+  PICKIT_SAVE_SNAPSHOT_FAILED = 51
+  PICKIT_BUILD_BKG_CLOUD_OK = 60
+  PICKIT_BUILD_BKG_CLOUD_FAILED = 61
+  PICKIT_GET_PICK_POINT_DATA_RESPONSE_OK = 70
+  PICKIT_GET_PICK_POINT_DATA_RESPONSE_FAILED = 71
+  PICKIT_GET_POST_PICK_RESPONSE_OK = 80
+  PICKIT_GET_POST_PICK_RESPONSE_FAILED = 81
+  
+  PICKIT_COMM_ERROR = 1000
+  
+  
+  ### Robot Commands constants ###
+  ### These constants are possible values to be sent as a command to Pickit ###
+  
+  RC_PICKIT_NO_COMMAND = -1
+  RC_PICKIT_CHECK_MODE = 0
+  RC_PICKIT_SET_ROBOT_MODE = 1
+  RC_PICKIT_SHUTDOWN = 2
+  RC_PICKIT_FIND_CALIB_PLATE = 10
+  RC_PICKIT_CONFIGURE_CALIBRATION = 11
+  RC_PICKIT_COMPUTE_CALIBRATION = 12
+  RC_PICKIT_VALIDATE_CALIBRATION = 13
+  RC_PICKIT_LOOK_FOR_OBJ = 20
+  RC_PICKIT_LOOK_FOR_OBJ_WITH_RETRIES = 21
+  RC_PICKIT_CAPTURE_IMAGE = 22
+  RC_PICKIT_PROCESS_IMAGE = 23
+  RC_PICKIT_NEXT_OBJ = 30
+  RC_PICKIT_CONFIGURE = 40
+  RC_PICKIT_SET_CYLINDER_DIM = 41
+  RC_PICKIT_SAVE_ACTIVE_SETUP = 42
+  RC_PICKIT_SAVE_ACTIVE_PRODUCT = 43
+  RC_PICKIT_SAVE_SNAPSHOT = 50
+  RC_PICKIT_BUILD_BKG_CLOUD = 60
+  RC_PICKIT_GET_PICK_POINT_DATA = 70
+  RC_PICKIT_SEND_ROBOT_EVENT = 80
+  RC_PICKIT_GET_POST_PICK = 90
+  
+  # Maximum allowed number of consecutive calls to a Pickit helper without
+  # calling Pickit commands in between.
+  # Used for detecting potential infinite loops in the user program.
+  MAX_PICKIT_FCN_HELPER_CALLS = 50
+  
+  MAX_SOCKET_OPEN_RETRIES = 3
+  
+  ### Robot command field ###
+  pickit_r_command_ = RC_PICKIT_NO_COMMAND
+  
+  ### Configuration fields ###
+  pickit_r_payload_0_ = 0
+  pickit_r_payload_1_ = 0
+  
+  pickit_helper_function_calls_ = 0
+  
+  ### Public functions ###
+  
+  def pickit_socket_open() :
+      pickit_remaining_obj_ = 0
+      pickit_status_  = WAITING_FOR_PICKIT_RESPONSE
+      local socket_open_trials = 0
+      local socket_is_open = False
+  
+      while socket_open_trials < MAX_SOCKET_OPEN_RETRIES and not socket_is_open:
+        socket_open_trials = socket_open_trials + 1
+        textmsg("Attempting socket connection to Pickit; trial number: ", socket_open_trials)
+        socket_is_open = socket_open(pickit_ip, pickit_port, pickit_socket_name_)
+      end
+  
+      if not socket_is_open:
+        msg = "Could not establish connection to the Pickit system. Check if the IP and port are the same as on the Pickit web interface."
+        popup(msg, title="Pickit", error=True, blocking=True)
+        halt
+      else:
+        textmsg("Pickit socket opened!")
+      end
+  end
+  
+  def pickit_find_calib_plate() :
+      pickit_fsm_process(PICKIT_FCN_FIND_CALIB_PLATE)
+  
+      pickit_status_ = WAITING_FOR_PICKIT_RESPONSE
+      pickit_r_command_ = RC_PICKIT_FIND_CALIB_PLATE
+      pickit_wait_for_response(PICKIT_TIMEOUT_FIND_CALIB_PLATE)
+  
+      if (pickit_status_ != PICKIT_FIND_CALIB_PLATE_OK):
+        popup("Calibration plate was NOT localized correctly or the pose is too similar to a previously collected pose.", title="Pickit", warning=True, blocking=True)
+        return False
+      else:
+        return True
+      end
+  end
+  
+  def pickit_configure_calib(method=3, camera_mount=0, flange_T_calib_plate=pickit_calib_helper_tf_) :
+      pickit_fsm_process(PICKIT_FCN_CONFIGURE_CALIBRATION)
+  
+      pickit_r_payload_0_ = method
+      pickit_r_payload_1_ = camera_mount
+      pickit_calib_helper_tf_ = flange_T_calib_plate
+      pickit_status_ = WAITING_FOR_PICKIT_RESPONSE
+      pickit_r_command_ = RC_PICKIT_CONFIGURE_CALIBRATION
+      pickit_wait_for_response(PICKIT_TIMEOUT_SHORT)
+  
+      if (pickit_status_ != PICKIT_CONFIGURE_CALIBRATION_RESPONSE_OK):
+        return False
+      else:
+        return True
+      end
+  end
+  
+  def pickit_compute_calib() :
+      pickit_fsm_process(PICKIT_FCN_CALCULATE_CALIBRATION)
+  
+      pickit_status_ = WAITING_FOR_PICKIT_RESPONSE
+      pickit_r_command_ = RC_PICKIT_COMPUTE_CALIBRATION
+      pickit_wait_for_response(PICKIT_TIMEOUT_SHORT)
+  
+      if (pickit_status_ != PICKIT_COMPUTE_CALIBRATION_RESPONSE_OK):
+        return False
+      else:
+        return True
+      end
+  end
+  
+  def pickit_validate_calib(distance_tol_mm, angle_tol_deg):
+      pickit_fsm_process(PICKIT_FCN_VALIDATE_CALIBRATION)
+  
+      pickit_r_payload_0_ = floor(mult / 1000 * distance_tol_mm)
+      pickit_r_payload_1_ = floor(mult * angle_tol_deg)
+      pickit_status_ = WAITING_FOR_PICKIT_RESPONSE
+      pickit_r_command_ = RC_PICKIT_VALIDATE_CALIBRATION
+      pickit_wait_for_response(PICKIT_TIMEOUT_FIND_CALIB_PLATE)
+  
+      local call_ok = (pickit_status_ == PICKIT_VALIDATE_CALIBRATION_RESPONSE_OK)
+      local success = False
+      if call_ok:
+        success = (PickitCalErrPos < distance_tol_mm and PickitCalErrAng < angle_tol_deg)
+      end
+  
+      return success
+  end
+  
+  def pickit_look_for_object() :
+      pickit_status_detection_ = WAITING_FOR_PICKIT_RESPONSE
+      pickit_r_command_ = RC_PICKIT_LOOK_FOR_OBJ
+  end
+  
+  def pickit_look_for_object_with_retries(max_retries) :
+      pickit_status_detection_ = WAITING_FOR_PICKIT_RESPONSE
+      pickit_r_payload_0_ = max_retries
+      pickit_r_command_ = RC_PICKIT_LOOK_FOR_OBJ_WITH_RETRIES
+  end
+  
+  def pickit_capture_image() :
+      pickit_fsm_process(PICKIT_FCN_CAPTURE_IMAGE)
+  
+      # NOTE: We use the detection status, as the output of this command affects
+      # detection output variables. The pickit_process_image() function checks
+      # if image capture failed before starting to process, which is set by this
+      # function (or one of the look_for_objects variants).
+      pickit_status_detection_ = WAITING_FOR_PICKIT_RESPONSE
+      pickit_r_command_ = RC_PICKIT_CAPTURE_IMAGE
+      pickit_wait_for_response(PICKIT_TIMEOUT_LONG)
+  
+      if pickit_status_detection_ == PICKIT_IMAGE_CAPTURED:
+        return True
+      else:
+        textmsg("Pickit failed to capture a camera image.")
+        return False
+      end
+  end
+  
+  def pickit_process_image() :
+      pickit_fsm_process(PICKIT_FCN_PROCESS_IMAGE)
+      # Don't process image if the last detection command failed to capture an
+      # image.
+      if pickit_status_detection_ != PICKIT_NO_IMAGE_CAPTURED:
+        PICKIT_TIMEOUT_GET_RESULT = PICKIT_TIMEOUT_LONG
+        pickit_status_detection_ = WAITING_FOR_PICKIT_RESPONSE
+        pickit_r_command_ = RC_PICKIT_PROCESS_IMAGE
+      end
+  end
+  
+  def pickit_next_object() :
+      pickit_status_detection_ = WAITING_FOR_PICKIT_RESPONSE
+      pickit_r_command_ = RC_PICKIT_NEXT_OBJ
+  end
+  
+  def pickit_remaining_objects() :
+      pickit_fsm_process(PICKIT_FCN_REMAINING_OBJ)
+      return pickit_remaining_obj_
+  end
+  
+  def pickit_is_robot_mode() :
+      pickit_fsm_process(PICKIT_FCN_ROBOT_MODE_ENABLED)
+  
+      pickit_status_ = WAITING_FOR_PICKIT_RESPONSE
+      pickit_r_command_ = RC_PICKIT_CHECK_MODE
+      pickit_wait_for_response(PICKIT_TIMEOUT_SHORT)
+  
+      if (pickit_status_ != PICKIT_MODE_RUNNING):
+        return False
+      end
+      return True
+  end
+  
+  def pickit_set_robot_mode(enabled):
+      pickit_fsm_process(PICKIT_FCN_SET_ROBOT_MODE)
+  
+      pickit_status_ = WAITING_FOR_PICKIT_RESPONSE
+      if (enabled):
+          pickit_r_payload_0_ = 1
+      else:
+          pickit_r_payload_0_ = 0
+      end
+      pickit_r_command_ = RC_PICKIT_SET_ROBOT_MODE
+      pickit_wait_for_response(PICKIT_TIMEOUT_SHORT)
+  
+      if (pickit_status_ == PICKIT_SET_ROBOT_MODE_OK):
+          return True
+      else:
+          return False
+      end
+  end
+  
+  def pickit_is_running() :
+      pickit_fsm_process(PICKIT_FCN_ROBOT_MODE_ENABLED)
+  
+      if not pickit_is_robot_mode():
+          popup("<html><p>Pickit is not in Robot Mode!<br>Click <b>Continue</b> to enable Robot Mode.</p></html>", title="Pickit", warning=True, blocking=True)
+          if not pickit_set_robot_mode(True):
+              popup("<html><p>Can't enable Robot Mode!<br>Program execution will <b>stop</b>.<br>Check the Pickit web interface to learn more.</p></html>", title="Pickit", error=True, blocking=True)
+              halt
+          end
+      end
+  end
+  
+  def pickit_has_response() :
+      # Both status variables have to be different than "waiting for response";
+      # either a long-running or a short-running command could have been triggered.
+      return pickit_status_ != WAITING_FOR_PICKIT_RESPONSE and pickit_status_detection_ != WAITING_FOR_PICKIT_RESPONSE
+  end
+  
+  def pickit_is_detection_response(response_code) :
+      return response_code >= PICKIT_MIN_DETECTION_RESPONSE and response_code <= PICKIT_MAX_DETECTION_RESPONSE
+  end
+  
+  def pickit_pick_point_data() :
+      pickit_fsm_process(PICKIT_FCN_GET_PICK_POINT_DATA)
+      pickit_status_ = WAITING_FOR_PICKIT_RESPONSE
+      pickit_r_command_ = RC_PICKIT_GET_PICK_POINT_DATA
+      pickit_wait_for_response(PICKIT_TIMEOUT_SHORT)
+  
+      if (pickit_status_ == PICKIT_GET_PICK_POINT_DATA_RESPONSE_OK):
+        return True
+      else:
+        popup("Failed to request pick offset.", title="Pickit", error=True, blocking=True)
+        return False
+      end
+  end
+  
+  # Note: this function should be called after pickit_get_result since
+  # PickitPostPick gets set here.
+  def pickit_get_post_pick():
+      pickit_fsm_process(PICKIT_FCN_GET_POST_PICK)
+      pickit_status_ = WAITING_FOR_PICKIT_RESPONSE
+      pickit_r_command_ = RC_PICKIT_GET_POST_PICK
+      pickit_wait_for_response(PICKIT_TIMEOUT_SHORT)
+  
+      if (pickit_status_ == PICKIT_GET_POST_PICK_RESPONSE_OK):
+        return True
+      else:
+        popup("Failed to request post-pick pose.", title="Pickit", error=True, blocking=True)
+        return False
+      end
+  end
+  
+  # Returns true if Pickit found valid detections.
+  def pickit_object_found() :
+      pickit_fsm_process(PICKIT_FCN_OBJ_FOUND)
+      return pickit_status_detection_ == PICKIT_OBJECT_FOUND
+  end
+  
+  # Return true if the ROI is not empty, but Pickit could not find the requested
+  # object.
+  # Note that this is not the same as calling 'not pickit_object_found()'
+  # There are other reasons that can lead to not having valid detections, like
+  # detections being unreachable, or a failure to capture a camera image.
+  def pickit_no_object_found():
+      pickit_fsm_process(PICKIT_FCN_NO_OBJ_FOUND)
+      return pickit_status_detection_ == PICKIT_NO_OBJECTS
+  end
+  
+  # Return true if Pickit found an object, but is unreachable.
+  # Note that this is not the same as calling 'not pickit_object_reachable()'
+  def pickit_no_object_reachable():
+      pickit_fsm_process(PICKIT_FCN_NO_OBJ_REACHABLE)
+      return pickit_object_found() and not pickit_object_reachable()
+  end
+  
+  # Return true if Pickit faield to capture a camera image. This is typically the
+  # case when a (physical) hardware disconnection takes place.
+  def pickit_no_image_captured() :
+      pickit_fsm_process(PICKIT_FCN_NO_IMAGE_CAPTURED)
+      return pickit_status_detection_ == PICKIT_NO_IMAGE_CAPTURED
+  end
+  
+  # Return true if Pickit found no detections due to the ROI being empty.
+  def pickit_empty_roi() :
+      pickit_fsm_process(PICKIT_FCN_EMPTY_ROI)
+      return pickit_status_detection_ == PICKIT_EMPTY_ROI
+  end
+  
+  def pickit_configure(setup,product) :
+  
+      pickit_configure_request(setup, product)
+  
+      if (pickit_configure_result() != True):
+        popup("Pickit did NOT configure correctly.", title="Pickit", error=True, blocking=True)
+        halt
+      end
+      return True
+  end
+  
+  def pickit_configure_request(setup,product) :
+      pickit_fsm_process(PICKIT_FCN_SELECT)
+  
+      pickit_r_payload_0_ = setup
+      pickit_r_payload_1_ = product
+      pickit_status_ = WAITING_FOR_PICKIT_RESPONSE
+      pickit_r_command_ = RC_PICKIT_CONFIGURE
+  
+      # Wait enough time for the command to be sent to Pickit.
+      sleep(0.05)
+  end
+  
+  def pickit_configure_result() :
+  
+      # NOTE: Using long timeout, as switching from M to M-HD camera can take +10s.
+      pickit_wait_for_response(PICKIT_TIMEOUT_LONG)
+  
+      if (pickit_status_ != PICKIT_CONFIG_OK):
+        return False
+      end
+  
+      return True
+  end
+  
+  def pickit_socket_close() :
+      socket_close( pickit_socket_name_ )
+  end
+  
+  def pickit_save_snapshot(folder_id=0) :
+      pickit_fsm_process(PICKIT_FCN_SAVE_SNAPSHOT)
+  
+      pickit_r_payload_0_ = folder_id
+      pickit_status_ = WAITING_FOR_PICKIT_RESPONSE
+      pickit_r_command_ = RC_PICKIT_SAVE_SNAPSHOT
+      pickit_wait_for_response(PICKIT_TIMEOUT_LONG)
+  
+      if (pickit_status_ != PICKIT_SAVE_SNAPSHOT_OK):
+        textmsg("Pickit snapshot failed to save.")
+        return False
+      end
+      return True
+  end
+  
+  def pickit_build_background() :
+      pickit_fsm_process(PICKIT_FCN_BUILD_BACKGROUND)
+  
+      pickit_status_ = WAITING_FOR_PICKIT_RESPONSE
+      pickit_r_command_ = RC_PICKIT_BUILD_BKG_CLOUD
+      pickit_wait_for_response(PICKIT_TIMEOUT_SHORT)
+  
+      if (pickit_status_ != PICKIT_BUILD_BKG_CLOUD_OK):
+        textmsg("Pickit did NOT build the background correctly.")
+        return False
+      end
+      return True
+  end
+  
+  def pickit_save_setup() :
+      pickit_fsm_process(PICKIT_FCN_SAVE_SETUP)
+  
+      pickit_status_  = WAITING_FOR_PICKIT_RESPONSE
+      pickit_r_command_ = RC_PICKIT_SAVE_ACTIVE_SETUP
+  
+      pickit_wait_for_response(PICKIT_TIMEOUT_SHORT)
+  
+      if (pickit_status_ != PICKIT_CONFIG_OK):
+        textmsg("Failed to save the active Pickit setup file.")
+        return False
+      end
+  
+      return True
+  end
+  
+  def pickit_shutdown() :
+      pickit_fsm_process(PICKIT_FCN_SHUTDOWN)
+  
+      pickit_status_  = WAITING_FOR_PICKIT_RESPONSE
+      pickit_r_command_ = RC_PICKIT_SHUTDOWN
+  
+      pickit_wait_for_response(PICKIT_TIMEOUT_SHORT)
+  
+      if (pickit_status_ != PICKIT_SHUTDOWN_OK):
+        textmsg("Failed to request Pickit to shutdown.")
+        return False
+      end
+  
+      return True
+  end
+  
+  def pickit_save_product() :
+      pickit_fsm_process(PICKIT_FCN_SAVE_PRODUCT)
+  
+      pickit_status_  = WAITING_FOR_PICKIT_RESPONSE
+      pickit_r_command_ = RC_PICKIT_SAVE_ACTIVE_PRODUCT
+  
+      pickit_wait_for_response(PICKIT_TIMEOUT_SHORT)
+  
+      if (pickit_status_ != PICKIT_CONFIG_OK):
+        textmsg("Failed to save the active Pickit product file.")
+        return False
+      end
+  
+      return True
+  end
+  
+  def pickit_set_cylinder_dim(length_mm, diameter_mm) :
+      pickit_fsm_process(PICKIT_FCN_SET_CYLINDER_DIM)
+  
+      pickit_status_  = WAITING_FOR_PICKIT_RESPONSE
+      pickit_r_payload_0_ = length_mm / 1000.0 * mult
+      pickit_r_payload_1_ = diameter_mm / 1000.0 * mult
+      pickit_r_command_ = RC_PICKIT_SET_CYLINDER_DIM
+  
+      pickit_wait_for_response(PICKIT_TIMEOUT_LONG)
+  
+      if (pickit_status_ != PICKIT_CONFIG_OK):
+        textmsg("Failed to set cylinder dimensions for a Pickit model.")
+        return False
+      end
+  
+      return True
+  end
+  
+  def pickit_send_robot_event(event_code, payload = 0, pose = p[0, 0, 0, 0, 0, 0]) :
+  
+    pickit_r_command_ = RC_PICKIT_SEND_ROBOT_EVENT
+  
+    pickit_r_payload_0_ = event_code
+    pickit_r_payload_1_ = payload
+    pickit_robot_event_pose_ = pose
+  
+    # This function only assigns values that will go in the package to Pickit, but does not
+    # actually send the package. A different function sends the package periodically (for
+    # CB-series it's every 0.01 seconds, for e-series every 0.002 seconds). We need to wait
+    # (sleep) at least one cycle, or it can happen that another command overwrites these
+    # values, before the package is sent.
+    sleep(0.05)
+  
+    return True
+  end
+  
+  def pickit_wait_for_response(timeout):
+      local timeout_steps = ceil(timeout / PICKIT_TIMEOUT_STEP)
+      local step_count = 0
+      while (step_count < timeout_steps):
+        if pickit_has_response():
+          return True
+        end
+        sleep(PICKIT_TIMEOUT_STEP)
+        step_count = step_count + 1
+      end
+  
+      popup("Program execution timed out waiting for Pickit's response. Please check your connection and try again.", title="Pickit", error=True, blocking=True)
+      halt
+  end
+  
+  def pickit_update_global_variables() :
+      # Populate new global variable names used in URCap 2.x.
+      PickitObjDim = pickit_dim_
+      PickitObjAge = pickit_obj_age_
+      PickitObjType = pickit_type_
+  
+      # Populate legacy global variable names used in URCap 1.x.
+      pickit_pose = PickitPick
+      pickit_pre_pose = PickitPrePick
+      pickit_dim = PickitObjDim
+      pickit_obj_age = PickitObjAge
+      pickit_type = PickitObjType
+  
+      # Pick point data (ID, ref ID, offset) needs to be fetched via a separate
+      # Pickit call, as some of the communicated variables are shared with the
+      # main detection results. There's a small time overhead in doing this.
+      pickit_pick_point_data()
+  
+      PickitPickId = pickit_pick_id_
+      PickitPickRefId = pickit_pick_ref_id_
+      PickitPickOff = pickit_pick_off_
+  end
+  
+  def pickit_break():
+      pickit_break_ = True
+  end
+  
+  def pickit_break_called():
+      return pickit_break_ == True
+  end
+  
+  def pickit_fsm_process(command) :
+  
+      if command > PICKIT_FCN_HELPER_START:
+        pickit_helper_function_calls_ = pickit_helper_function_calls_ + 1
+      else:
+        pickit_helper_function_calls_ = 0
+      end
+  
+      if pickit_helper_function_calls_ > MAX_PICKIT_FCN_HELPER_CALLS:
+        popup("Helper methods (pickit_object_found, pickit_object_reachable, pickit_no_image_captured and/or pickit_empty_roi) were called more than 10 times in a row. This typically indicates either missing Pickit commands (e.g. Find object(s) + Get result) in one of the 'if/else' branches of the detection loop, or that 'Check expression continuously' option is checked in a Loop block.", title="Pickit", error=True, blocking=True)
+        halt
+      end
+  
+      local next_state = PICKIT_FSM_ENABLED
+  
+      if pickit_fsm_state_ == PICKIT_FSM_INIT:
+  
+        if command == PICKIT_FCN_ROBOT_MODE_ENABLED:
+          next_state = PICKIT_FSM_ENABLED
+        elif command == PICKIT_FCN_FIND_CALIB_PLATE:
+          next_state = PICKIT_FSM_INIT
+        else:
+          popup("Confirmation that Pickit is in robot mode is needed.<br>Call 'Check if robot mode enabled' before any Pickit command.", title="Pickit", error=True, blocking=True)
+          halt
+        end
+  
+      elif pickit_fsm_state_ == PICKIT_FSM_ENABLED:
+  
+        if command == PICKIT_FCN_FIND_OBJECTS or
+           command == PICKIT_FCN_FIND_OBJECTS_WITH_RETRIES or
+           command == PICKIT_FCN_PROCESS_IMAGE or
+           command == PICKIT_FCN_GET_NEXT_OBJECT:
+          next_state = PICKIT_FSM_FINDING_OBJECTS
+        elif command == PICKIT_FCN_GET_RESULT:
+          popup("Pickit detection was not triggered before this program line. Please call 'Find object(s)' or 'Get next object' before 'Get result'", title="ERROR", error=True, blocking=True)
+          halt
+        else:
+          next_state = PICKIT_FSM_ENABLED
+        end
+  
+      elif pickit_fsm_state_ == PICKIT_FSM_FINDING_OBJECTS:
+  
+        if command == PICKIT_FCN_GET_RESULT:
+          next_state = PICKIT_FSM_ENABLED
+        else:
+          popup("Pickit detection in progress. Please call 'Get result' after 'Find object(s)' or 'Get next object'", title="Pickit", error=True, blocking=True)
+          halt
+        end
+      end
+  
+      pickit_fsm_state_ = next_state
+  end
+  pickit_socket_open()
+  # Copyright (c) 2018, Pick-it NV.
+  # All rights reserved.
+  
+  ####### Internal functions. Do not call directly. ###########
+  def recv_pickit_data() :
+      local pickit_data = socket_read_binary_integer(16, pickit_socket_name_)
+      if pickit_data[0] > 0 and pickit_data[0] <= 15:
+          enter_critical
+          pickit_status_ = PICKIT_COMM_ERROR
+          pickit_status_detection_ = PICKIT_COMM_ERROR
+          exit_critical
+      elif pickit_data[0] == 16:
+          parse_data(pickit_data)
+      end
+  end
+  
+  def parse_data(pickit_data):
+      if pickit_data[15] != PICKIT_ROBOT_TYPE:
+         popup("Pickit is not configured to communicate with a UR robot.", title="Pickit")
+      end
+      if pickit_data[16] != PICKIT_IF_VERSION:
+         popup("The Pickit interface version does not match the version of this program.", title="Pickit")
+      end
+  
+      enter_critical
+  
+      # pickit_data[14] contains the status of the response
+      local response = pickit_data[14]
+  
+      if pickit_is_detection_response(response):
+         pickit_obj_pose_ = p[pickit_data[1]/mult, pickit_data[2]/mult, pickit_data[3]/mult, pickit_data[4]/mult, pickit_data[5]/mult, pickit_data[6]/mult]
+         pickit_obj_age_ = pickit_data[8]/mult
+         pickit_type_ = pickit_data[9]
+         pickit_dim_[0] = pickit_data[10]/mult
+         pickit_dim_[1] = pickit_data[11]/mult
+         pickit_dim_[2] = pickit_data[12]/mult
+         pickit_remaining_obj_ = pickit_data[13]
+         pickit_status_detection_ = response
+      elif response == PICKIT_GET_PICK_POINT_DATA_RESPONSE_OK:
+         pickit_pick_off_ = p[pickit_data[1]/mult, pickit_data[2]/mult, pickit_data[3]/mult, pickit_data[4]/mult, pickit_data[5]/mult, pickit_data[6]/mult]
+         rot_x_ = p[0,0,0,PI,0,0]
+         # We have to correct the offset since we flip around the X-axis on the robot side.
+         pickit_pick_off_ = pose_trans(pose_trans(rot_x_, pose_inv(pickit_pick_off_)), rot_x_)
+         pickit_pick_ref_id_ = pickit_data[8]
+         pickit_pick_id_ = pickit_data[9]
+         pickit_status_ = response
+      elif response == PICKIT_GET_POST_PICK_RESPONSE_OK:
+         PickitPostPick = p[pickit_data[1]/mult, pickit_data[2]/mult, pickit_data[3]/mult, pickit_data[4]/mult, pickit_data[5]/mult, pickit_data[6]/mult]
+         PickitPostPick = pose_trans(PickitPostPick, p[0,0,0,PI,0,0])
+         pickit_status_ = response
+      elif response == PICKIT_COMPUTE_CALIBRATION_RESPONSE_OK:
+         PickitCal = p[pickit_data[1]/mult, pickit_data[2]/mult, pickit_data[3]/mult, pickit_data[4]/mult, pickit_data[5]/mult, pickit_data[6]/mult]
+         PickitCalErrPos = pickit_data[8]/mult*1000
+         PickitCalErrAng = pickit_data[9]/mult
+         pickit_status_ = response
+      elif response == PICKIT_VALIDATE_CALIBRATION_RESPONSE_OK:
+         PickitCalErr = p[pickit_data[1]/mult, pickit_data[2]/mult, pickit_data[3]/mult, pickit_data[4]/mult, pickit_data[5]/mult, pickit_data[6]/mult]
+         PickitCalErrPos = pickit_data[8]/mult*1000
+         PickitCalErrAng = pickit_data[9]/mult
+         pickit_status_ = response
+      else:
+         pickit_status_ = response
+      end
+  
+      exit_critical
+  end
+  
+  def get_end_effector_pose():
+      local ee_to_tcp = p[read_port_register(420)/1000,read_port_register(421)/1000,read_port_register(422)/1000,read_port_register(423)/1000,read_port_register(424)/1000,read_port_register(425)/1000]
+      local base_to_tcp = get_actual_tcp_pose()
+      local base_to_ee = pose_trans(base_to_tcp, pose_inv(ee_to_tcp))
+      return base_to_ee
+  end
+  
+  def send_robot_data() :
+      p_actual_pose = p[0,0,0,0,0,0]
+  
+      if pickit_r_command_ == RC_PICKIT_SEND_ROBOT_EVENT:
+          p_actual_pose = pickit_robot_event_pose_
+      elif pickit_r_command_ == RC_PICKIT_CONFIGURE_CALIBRATION:
+          p_actual_pose = pickit_calib_helper_tf_
+      else:
+          p_actual_pose = get_end_effector_pose()
+      end
+  
+      enter_critical
+      socket_send_int(floor(mult*p_actual_pose[0]), pickit_socket_name_)
+      socket_send_int(floor(mult*p_actual_pose[1]), pickit_socket_name_)
+      socket_send_int(floor(mult*p_actual_pose[2]), pickit_socket_name_)
+      socket_send_int(floor(mult*p_actual_pose[3]), pickit_socket_name_)
+      socket_send_int(floor(mult*p_actual_pose[4]), pickit_socket_name_)
+      socket_send_int(floor(mult*p_actual_pose[5]), pickit_socket_name_)
+      socket_send_int(floor(mult*0.0), pickit_socket_name_)
+      socket_send_int(pickit_r_command_, pickit_socket_name_)
+      socket_send_int(pickit_r_payload_0_, pickit_socket_name_)
+      socket_send_int(pickit_r_payload_1_, pickit_socket_name_)
+      socket_send_int(PICKIT_ROBOT_TYPE, pickit_socket_name_)
+      socket_send_int(PICKIT_IF_VERSION, pickit_socket_name_)
+      pickit_r_command_ = RC_PICKIT_NO_COMMAND
+      exit_critical
+      sync()
+  end
+  
+  ######## Threads ##########
+  local pickit_send_cnt = 0
+  thread robotData():
+      while True:
+          if ( pickit_send_cnt % 3 == 0 ):
+              send_robot_data()
+          else:
+              sync()
+          end
+          pickit_send_cnt = pickit_send_cnt + 1
+      end
+  end
+  
+  run_robotData = run robotData()
+  
+  thread pickitData():
+      while True:
+          recv_pickit_data()
+          sync()
+      end
+  end
+  
+  run_pickitData = run pickitData()
+  # Copyright (c) 2018, Pick-it NV.
+  # All rights reserved.
+  
+  ################################## DOCUMENTATION ##################################
+  
+  ####
+  # CONVENTION for naming of transformations:
+  # p_A = A_T_B * p_B with
+  # p_A: the 3d coordinates of a point expressed wrt. frame A.
+  # A_T_B: the transformation expressing frame B wrt. frame A.
+  
+  #### CASE 1: No automatic object to tool teaching ####
+  
+  # OBJECT_TO_TOOL (the transformation expressing the tool frame wrt. the object frame)
+  # The Z-axis of the object frame typically points 'upwards', while
+  # the Z-axis of the UR end-effector points 'downwards'. In that case,
+  # the object_to_tool transformation does a rotation around the x-axis of PI radians.
+  
+  # TOOL_TO_EE (the transformation expressing the end-effector frame wrt. the tool frame)
+  # Finally, the TCP configuration, which defines the tool tip to end-effector
+  # transformation has to be. This is typically done via the robot user interface
+  # on the Installation tab. In that case, keep tool_to_ee to p[0,0,0,0,0,0].
+  # For advanced users: only if the TCP configuration is NOT done via the robot user interface
+  # on the Installation tab, tool_to_ee can be manually overwritten in the robot program.
+  
+  #### CASE 2: The object to tool teaching program is used ####
+  
+  # OBJECT_TO_EE (the transformation expressing the end-effector frame wrt. the object frame)
+  # With the Robot_tool_teaching program, the object_to_ee transformation can
+  # be thaught at once. The latter program stores the object_to_ee transformation
+  # into an installation variable.
+  
+  #################################### VARIABLES ####################################
+  PI = 3.14159265359
+  tool_to_ee=p[0,0,0,0,0,0]
+  
+  #################################### FUNCTIONS ####################################
+  
+  # @param use_object_to_ee_installation_variable:
+  #      states if the Robot_tool_teaching program was
+  #      used to set the Installation variable object_to_ee.
+  def pickit_get_pose(use_object_to_ee_installation_variable) :
+      local base_to_object = pickit_obj_pose_
+      if not use_object_to_ee_installation_variable :
+        local object_to_tool = p[0,0,0,PI,0,0]
+        local object_to_ee = pose_trans(object_to_tool, tool_to_ee)
+      end
+      local base_to_goal = pose_trans(base_to_object, object_to_ee)
+      return base_to_goal
+  end
+  # Copyright (c) 2018, Pick-it NV.
+  # All rights reserved.
+  
+  # In the following notation of PICKIT_OFFSET_RELATIVE_Frame1_AX_Frame2, the naming means that
+  # the pre-pick pose height/z-value is relative to Frame1, but the pose is translated along
+  # the z-axis of Frame2, with Frame1/2 either OBJECT or ROBOT.
+  # Cases 0 and 1 are currently exposed in the interface as "Pre-pick offset wrt. object" and
+  # "Pre-pick offset wrt. robot", respectively.
+  PICKIT_OFFSET_RELATIVE_OBJECT_AX_OBJ = 0
+  PICKIT_OFFSET_RELATIVE_ROBOT_AX_OBJ = 1
+  PICKIT_OFFSET_RELATIVE_OBJECT_AX_ROB = 2
+  PICKIT_OFFSET_RELATIVE_ROBOT_AX_ROB = 3
+  
+  # Gets the intersection between the Z axis of a given pose
+  # and a plane at z = base_offset in the robot base frame.
+  # The returned value is a modified pose with the same rotation,
+  # and the translation corresponding to the intersection point.
+  def get_plane_intersection(obj_pose, base_offset):
+      local x0 = obj_pose[0]
+      local y0 = obj_pose[1]
+      local z0 = obj_pose[2]
+  
+      local u = obj_pose[3]
+      local v = obj_pose[4]
+      local w = obj_pose[5]
+  
+      # Unwrap axis-angle to unit vector / angle representation.
+      local theta = sqrt(u*u + v*v + w*w)
+  
+      if theta != 0:
+          u = u/theta
+          v = v/theta
+          w = w/theta
+      end
+  
+      # Rotate vector (0,0,1) by the given axis/angle to build a line
+      # represented by the rotated vector and the translation part of
+      # the pose as it's starting point
+      local xp = u*w*(1-cos(theta))+v*sin(theta)
+      local yp = v*w*(1-cos(theta))-u*sin(theta)
+      local zp = w*w*(1-cos(theta))+cos(theta)
+  
+      # Solve line parameter for intersection at z = base_offset
+      local tp = (base_offset-z0)/zp
+  
+      local x1 = x0+tp*xp
+      local y1 = y0+tp*yp
+      local z1 = z0+tp*zp
+  
+      return p[x1,y1,z1,obj_pose[3],obj_pose[4],obj_pose[5]]
+  end
+  
+  def pickit_select(setup_name, product_name, setup_id, product_id):
+      pickit_setup = setup_name
+      pickit_product = product_name
+      return pickit_configure(setup_id, product_id)
+  end
+  
+  def pickit_find_object():
+      pickit_fsm_process(PICKIT_FCN_FIND_OBJECTS)
+  
+      PICKIT_TIMEOUT_GET_RESULT = PICKIT_TIMEOUT_LONG
+      pickit_look_for_object()
+      sleep(0.1)
+  end
+  
+  def pickit_find_object_with_retries(max_retries=5):
+      pickit_fsm_process(PICKIT_FCN_FIND_OBJECTS_WITH_RETRIES)
+      PICKIT_TIMEOUT_GET_RESULT = PICKIT_TIMEOUT_LONG * max_retries
+      pickit_look_for_object_with_retries(max_retries)
+      sleep(0.1)
+  end
+  
+  def pickit_get_next_object():
+      pickit_fsm_process(PICKIT_FCN_GET_NEXT_OBJECT)
+  
+      PICKIT_TIMEOUT_GET_RESULT = PICKIT_TIMEOUT_SHORT
+      if pickit_remaining_obj_ > 0:
+          pickit_next_object()
+      else:
+          pickit_status_detection_ = PICKIT_NO_OBJECTS
+      end
+  
+      sleep(0.1)
+  end
+  
+    # This form of collecting results is only aware of the pre-pick pose
+    # specification. It also takes care of updating output global variables.
+    # It exists for legacy reasons, to remain compatible with URCap 1.x.
+    def pickit_get_result(pickit_pre_pick_strategy, pickit_pre_pick_offset_z):
+      pickit_get_result_v2(pickit_pre_pick_strategy, pickit_pre_pick_offset_z,
+                           pickit_pre_pick_strategy, pickit_pre_pick_offset_z)
+  
+      if pickit_object_found():
+        pickit_update_global_variables()
+      end
+    end
+  
+    # This form of collecting results is aware of separate specifications for the
+    # pre-pick and post-pick poses.
+    # It is only supported since URCap version 2.0.
+    # Note that in contrast with URCap version 1.x pickit_get_result(), this
+    # form doesn't take care of updating the output global variables.
+    # Note that URScript doesn't support function overloading, hence the '_v2'
+    # suffix.
+    def pickit_get_result_v2(pickit_pre_pick_strategy, pickit_pre_pick_offset_z,
+                             pickit_pst_pick_strategy, pickit_pst_pick_offset_z):
+        pickit_fsm_process(PICKIT_FCN_GET_RESULT)
+  
+        pickit_wait_for_response(PICKIT_TIMEOUT_GET_RESULT)
+  
+        if pickit_object_found():
+          PickitPick = pickit_get_pose( False )
+  
+          # We call is_within_safety_limits on modified versions of the pick,
+          # pre-pick and post-pick poses, which are offset by a small amount in
+          # the direction away from the vector connecting them, making the check
+          # more conservative.
+          # This is a simple but empirically effective way to prevent protective
+          # stops due to unreachable waypoints occurring close to the robot
+          # workspace boundaries.
+          local conservative_pick_pose = PickitPick
+          local conservative_pre_pose = PickitPick
+          local conservative_pst_pose = PickitPick
+  
+          # Pre-pick.
+          if pickit_pre_pick_strategy == PICKIT_OFFSET_RELATIVE_OBJECT_AX_OBJ:
+            if pickit_pre_pick_offset_z < 0:
+              popup("Pre-pick offset has to be greater than 0 when using the object as the reference",
+                    title="Pickit", warning=True, blocking=True)
+            end
+            pickit_pre_pick_offset = p[0,0,-pickit_pre_pick_offset_z,0,0,0]
+            PickitPrePick = pose_trans(PickitPick, pickit_pre_pick_offset)
+  
+            conservative_pick_pose = pose_trans(PickitPick, p[0, 0, pickit_roffset, 0, 0, 0])
+            conservative_pre_pose = pose_trans(PickitPrePick, p[0, 0, -pickit_roffset, 0, 0, 0])
+          elif pickit_pre_pick_strategy == PICKIT_OFFSET_RELATIVE_OBJECT_AX_ROB:
+            PickitPrePick = PickitPick
+            PickitPrePick[2] = PickitPrePick[2] + pickit_pre_pick_offset_z
+            if PickitPrePick[2] < PickitPick[2]:
+              popup("Pre-pick pose [z] is lower than pick-pose [z]. Please set  the pre-pick offset to a higher value.",
+                    title="Pickit", warning=True, blocking=True)
+            end
+  
+            conservative_pick_pose[2] = conservative_pick_pose[2] - pickit_roffset
+            conservative_pre_pose = PickitPrePick
+            conservative_pre_pose[2] = PickitPrePick[2] + pickit_roffset
+          elif pickit_pre_pick_strategy == PICKIT_OFFSET_RELATIVE_ROBOT_AX_OBJ:
+            PickitPrePick = get_plane_intersection(PickitPick, pickit_pre_pick_offset_z)
+  
+            conservative_pick_pose = pose_trans(PickitPick, p[0, 0, pickit_roffset, 0, 0, 0])
+            conservative_pre_pose = pose_trans(PickitPrePick, p[0, 0, -pickit_roffset, 0, 0, 0])
+          elif pickit_pre_pick_strategy == PICKIT_OFFSET_RELATIVE_ROBOT_AX_ROB:
+            PickitPrePick = PickitPick
+            PickitPrePick[2] = pickit_pre_pick_offset_z
+  
+            conservative_pick_pose[2] = PickitPick[2] - pickit_roffset
+            conservative_pre_pose = PickitPrePick
+            conservative_pre_pose[2] = PickitPrePick[2] + pickit_roffset
+          end
+  
+          # Post-pick.
+          if pickit_pst_pick_strategy == PICKIT_OFFSET_RELATIVE_OBJECT_AX_OBJ:
+            if pickit_pst_pick_offset_z < 0:
+              popup("Post-pick offset has to be greater than 0 when using the object as the reference",
+                    title="Pickit", warning=True, blocking=True)
+            end
+            pickit_pst_pick_offset = p[0,0,-pickit_pst_pick_offset_z,0,0,0]
+            PickitPostPick = pose_trans(PickitPick, pickit_pst_pick_offset)
+            conservative_pst_pose = pose_trans(PickitPostPick, p[0, 0, -pickit_roffset, 0, 0, 0])
+          elif pickit_pst_pick_strategy == PICKIT_OFFSET_RELATIVE_OBJECT_AX_ROB:
+            PickitPostPick = PickitPick
+            PickitPostPick[2] = PickitPostPick[2] + pickit_pst_pick_offset_z
+            if PickitPostPick[2] < PickitPick[2]:
+              popup("Post-pick pose [z] is lower than pick-pose [z]. Please set the post-pick offset to a higher value.",
+                    title="Pickit", warning=True, blocking=True)
+            end
+            conservative_pst_pose[2] = PickitPostPick[2] + pickit_roffset
+          elif pickit_pst_pick_strategy == PICKIT_OFFSET_RELATIVE_ROBOT_AX_OBJ:
+            PickitPostPick = get_plane_intersection(PickitPick, pickit_pst_pick_offset_z)
+            conservative_pst_pose = pose_trans(PickitPostPick, p[0, 0, -pickit_roffset, 0, 0, 0])
+          elif pickit_pst_pick_strategy == PICKIT_OFFSET_RELATIVE_ROBOT_AX_ROB:
+            PickitPostPick = PickitPick
+            PickitPostPick[2] = pickit_pst_pick_offset_z
+            conservative_pst_pose = PickitPostPick
+            conservative_pst_pose[2] = PickitPostPick[2] + pickit_roffset
+          end
+  
+          if not (is_within_safety_limits(PickitPick) and
+                  is_within_safety_limits(PickitPrePick) and
+                  is_within_safety_limits(PickitPostPick) and
+                  is_within_safety_limits(conservative_pick_pose) and
+                  is_within_safety_limits(conservative_pre_pose) and
+                  is_within_safety_limits(conservative_pst_pose)):
+            pickit_reachable = False
+          else:
+            pickit_reachable = True
+          end
+  
+        # No object found, so we set the reachability flag to false for consistency.
+        else:
+          pickit_reachable = False
+        end
+  
+    end
+  
+  
+  def pickit_object_reachable() :
+      pickit_fsm_process(PICKIT_FCN_OBJ_REACHABLE)
+      return pickit_reachable
+  end
+  # end: URCap Installation Node
+  global Detect_Right_p=p[-.502549489150, .082460642858, .922376484373, -2.976535231906, -.868855254461, -.052748269691]
+  global Detect_Right_q=[-0.49966413179506475, -1.8145433864989222, 1.3392370382892054, -1.0999738436988373, -1.6262701193438929, 0.5053994655609131]
+  global Detect_Left_p=p[.505879151654, -.066776102089, .850152859946, 3.037163925983, .708409356343, -.021191709369]
+  global Detect_Left_q=[-3.615521017705099, -1.862523695031637, 1.5102890173541468, -1.2230925422957917, -1.6000002066241663, 3.7821969985961914]
+  global way_up_p=p[-.243119049120, -.691000319042, .839507347135, 2.060281015282, .102393942860, .110008382780]
+  global way_up_q=[0.6164838075637817, -1.6197482548155726, 0.9313057104693812, -0.9969577950290223, -1.298723045979635, 2.090775728225708]
+  global way_touch_p=p[-.231029241447, -.778354158425, .792481878262, 2.060239262429, .102427704501, .109768179685]
+  global way_touch_q=[0.7501369714736938, -1.5682276052287598, 0.9928110281573694, -1.1461770695498963, -1.3166349569903772, 2.2277488708496094]
+  $ 1 "BeforeStart"
+  $ 2 "If  False "
+  if (  False  ):
+    $ 3 "MoveJ"
+    $ 4 "Detect_Right" "breakAfter"
+    movej(Detect_Right_q, a=1.3962634015954636, v=1.0471975511965976)
+    $ 5 "MoveJ"
+    $ 6 "Detect_Left" "breakAfter"
+    movej(Detect_Left_q, a=1.3962634015954636, v=1.0471975511965976)
+    $ 7 "MoveJ"
+    $ 8 "way_up" "breakAfter"
+    set_tcp(p[0.0475,0.14354,0.2752,-0.7853981633974483,0.0,0.0])
+    movej(get_inverse_kin(way_up_p, qnear=way_up_q), a=1.3962634015954636, v=1.0471975511965976)
+    $ 9 "MoveJ"
+    $ 10 "way_touch" "breakAfter"
+    set_tcp(p[0.0475,0.14354,0.2752,-0.7853981633974483,0.0,0.0])
+    movej(get_inverse_kin(way_touch_p, qnear=way_touch_q), a=1.3962634015954636, v=1.0471975511965976)
+  end
+  $ 11 "Scan_First≔'First scan??'"
+  global Scan_First=request_boolean_from_primary_client("First scan??")
+  while (True):
+    $ 12 "로봇 프로그램"
+    # begin: URCap Program Node
+    #   Source: Pickit - Robot vision made easy, 2.1.2.1, Pickit
+    #   Type: Pickit: commands
+    $ 13 "Check if robot mode enabled"
+    pickit_is_running()
+    # end: URCap Program Node
+    # begin: URCap Program Node
+    #   Source: Pickit - Robot vision made easy, 2.1.2.1, Pickit
+    #   Type: Pickit: commands
+    $ 14 "Select(KIA_TRUNK_22..., KIA_TRUNK_22...)"
+    pickit_select("KIA_TRUNK_220812", "KIA_TRUNK_220812", 119, 121)
+    # end: URCap Program Node
+    $ 15 "MoveJ"
+    $ 16 "Detect_Right" "breakAfter"
+    movej(Detect_Right_q, a=1.3962634015954636, v=1.0471975511965976)
+    # begin: URCap Program Node
+    #   Source: Pickit - Robot vision made easy, 2.1.2.1, Pickit
+    #   Type: Pickit: commands
+    $ 17 "Find object(s)"
+    pickit_find_object()
+    # end: URCap Program Node
+    # begin: URCap Program Node
+    #   Source: Pickit - Robot vision made easy, 2.1.2.1, Pickit
+    #   Type: Pickit: commands
+    $ 18 "Get result(Pre-pick offset wrt object: 100)"
+    pickit_get_result(0, 0.1)
+    # end: URCap Program Node
+    $ 19 "wp1≔way_up"
+    global wp1=way_up_p
+    $ 20 "wp2≔way_touch"
+    global wp2=way_touch_p
+    $ 21 "If Scan_First"
+    if (Scan_First):
+      $ 22 "cal_w1≔pose_trans(pose_inv(PickitPick), wp1)"
+      global cal_w1= pose_trans ( pose_inv (PickitPick), wp1)
+      $ 23 "cal_w2≔pose_trans(pose_inv(PickitPick), wp2)"
+      global cal_w2= pose_trans ( pose_inv (PickitPick), wp2)
+    end
+    $ 24 "Point1≔pose_trans(PickitPick, cal_w1)"
+    global Point1= pose_trans (PickitPick, cal_w1)
+    $ 25 "Point2≔pose_trans(PickitPick, cal_w2)"
+    global Point2= pose_trans (PickitPick, cal_w2)
+    $ 26 "MoveJ"
+    $ 27 "Point1" "breakAfter"
+    set_tcp(p[0.0475,0.14354,0.2752,-0.7853981633974483,0.0,0.0])
+    movej(Point1, a=1.3962634015954636, v=1.0471975511965976, r=0.05)
+    $ 28 "MoveL"
+    $ 29 "Point2" "breakAfter"
+    set_tcp(p[0.0475,0.14354,0.2752,-0.7853981633974483,0.0,0.0])
+    movel(Point2, a=1.2, v=0.15)
+    $ 30 "Halt"
+    halt
+  end
+end

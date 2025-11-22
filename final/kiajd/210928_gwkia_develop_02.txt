@@ -1,0 +1,47 @@
+ Program
+   BeforeStart
+     socket_close()
+     ip_address≔"192.168.0.101"
+     'socket_open(ip_address,1000)'
+     'var_1≔size(i_Read_Value)'
+     'var_2≔size(i_Write_Value)'
+     comm_open≔socket_open(ip_address,1000)
+     Loop comm_open≟ False 
+       comm_open≔socket_open(ip_address,1000)
+     tDivision≔65536
+     tDiv2≔256
+   Robot Program
+     Wait: 1.0
+     i_Write_Value[5]=1
+     'i_Write_Value[1]=0'
+     'var_3≔i_Read_Value[36]'
+   Thread_1
+     Wait: 0.1
+     tRead_Int≔socket_read_binary_integer(25)
+     tSize_Int≔size(tRead_Int)
+     If tSize_Int≥25
+       cnt_i≔1
+       Loop (cnt_i < tSize_Int) and (cnt_i < 26)
+         out_index≔(cnt_i-1)*2
+         tF≔1.0/tDivision
+         tF2≔1.0/tDiv2
+         tHi≔floor(tRead_Int[cnt_i]*tF)
+         tLow≔tRead_Int[cnt_i]%tDivision
+         tHiHi≔((tHi%tDiv2)*tDiv2)+floor(tHi*tF2)
+         tLoLo≔((tLow%tDiv2)*tDiv2)+floor(tLow*tF2)
+         i_Read_Value[out_index+1]=tLoLo
+         i_Read_Value[out_index+0]=tHiHi
+         cnt_i=cnt_i+1
+   Thread_2
+     Wait: 1.0
+     tSize_Int2≔size(i_Write_Value)
+     tWrite_Int≔[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+     tF2≔1.0/tDiv2
+     cnt_i2≔0
+     Loop cnt_i2<(tSize_Int2/2)
+       in_index≔cnt_i2*2
+       tHi2≔(i_Write_Value[in_index+1]%tDiv2*tDiv2+floor(i_Write_Value[in_index+1]*tF2))*tDivision
+       tLow2≔i_Write_Value[in_index+0]%tDiv2*tDiv2+floor(i_Write_Value[in_index+0]*tF2)
+       tWrite_Int[cnt_i2]=tHi2+tLow2
+       cnt_i2=cnt_i2+1
+     socket_send_int(tWrite_Int)

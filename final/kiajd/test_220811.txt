@@ -1,0 +1,31 @@
+ 프로그램
+   BeforeStart
+     If  False 
+       MoveJ
+         Detect_Right
+       MoveJ
+         Detect_Left
+       MoveJ
+         way_up
+       MoveJ
+         way_touch
+     Scan_First≔'First scan??'
+   로봇 프로그램
+     Check if robot mode enabled
+     Select(KIA_TRUNK_22..., KIA_TRUNK_22...)
+     MoveJ
+       Detect_Right
+     Find object(s)
+     Get result(Pre-pick offset wrt object: 100)
+     wp1≔way_up
+     wp2≔way_touch
+     If Scan_First
+       cal_w1≔pose_trans(pose_inv(PickitPick), wp1)
+       cal_w2≔pose_trans(pose_inv(PickitPick), wp2)
+     Point1≔pose_trans(PickitPick, cal_w1)
+     Point2≔pose_trans(PickitPick, cal_w2)
+     MoveJ
+       Point1
+     MoveL
+       Point2
+     Halt

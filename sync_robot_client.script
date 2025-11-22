@@ -1,0 +1,1139 @@
+def sync_robot_client():
+  global _hidden_verificationVariable=0
+  set_tcp(p[0.0,0.0,0.19,0.0,0.0,0.0])
+  set_gravity([0.0, 0.0, 9.82])
+  set_standard_analog_input_domain(0, 1)
+  set_standard_analog_input_domain(1, 1)
+  set_tool_analog_input_domain(0, 1)
+  set_tool_analog_input_domain(1, 1)
+  set_analog_outputdomain(0, 0)
+  set_analog_outputdomain(1, 0)
+  set_input_actions_to_default()
+  set_target_payload(0.830000, [0.000000, -0.003000, 0.051000], [0.001128, 0.001128, 0.001128, 0.000000, 0.000000, 0.000000])
+  set_tool_communication(False, 115200, 0, 1, 1.5, 3.5)
+  set_tool_output_mode(0)
+  set_tool_digital_output_mode(0, 1)
+  set_tool_digital_output_mode(1, 1)
+  set_tool_voltage(0)
+  set_safety_mode_transition_hardness(1)
+  global u54252u51064u53944_1=p[0.100828086142851,-0.13229795239679626,0.6960984297361976,-5.8931012961484346E-5,-6.846522940790855E-5,2.0153566460370992E-5]
+  # begin: URCap Installation Node
+  #   Source: myUR URCap, 1.4.0, Universal Robots
+  #   Type: myUR
+  myurRPC = rpc_factory("xmlrpc","http://127.0.0.1:40474")
+  # end: URCap Installation Node
+  # begin: URCap Installation Node
+  #   Source: rc_visard_urcap, 2.1.7, Roboception GmbH
+  #   Type: Roboception rc_visard
+  rc_communication_daemon = rpc_factory("xmlrpc", "http://127.0.0.1:49285/RPC2")
+  def rc_check_daemon_return_status(status):
+  if (status == -900):
+    popup("Sensor with given ip is not defined. Are you sure you have added the sensor?", "Daemon failure", False, True, blocking=True)
+    halt
+  elif (status == -901):
+    popup("Communication error", "Daemon failure", False, True, blocking=True)
+    halt
+  elif (status == -902):
+    popup("Sensor already in use.", "Daemon failure", False, True, blocking=True)
+  elif (status == -903):
+    popup("Invalid input", "Daemon failure", False, True, blocking=True)
+    halt
+  elif (status == -905):
+    popup("Invalid plane estimation method", "Daemon failure", False, True, blocking=True)
+    halt
+  elif (status == -905):
+    popup("Invalid pose frame argument. Acceptable values are: camera and external", "Daemon failure", False, True, blocking=True)
+    halt
+  elif (status == -906):
+    popup("Invalid offset", "Daemon failure", False, True, blocking=True)
+    halt
+  end
+  end
+  def rc_set_parameter(sensor_ip, node_name, parameter_name, parameter_value):
+  if (rc_communication_daemon.set_parameter(sensor_ip, node_name, parameter_name, parameter_value) == False):
+    popup("Parameter setting failure", "Parameter failure", False, False, blocking=True)
+    end
+    end
+    def rc_save_parameters(sensor_ip, node_name):
+    if (rc_communication_daemon.save_parameters(sensor_ip, node_name)):
+      popup("Parameter saving failure", "Parameter failure", False, False, blocking=True)
+      end
+      end
+      def rc_reset_parameters(sensor_ip, node_name):
+      if (rc_communication_daemon.reset_parameters(sensor_ip, node_name)):
+        popup("Parameter reseting failure", "Parameter failure", False, False, blocking=True)
+        end
+        end
+        def rc_get_tcp_pose_rpy():
+        local rc_tcp_pose = get_actual_tcp_pose()
+        local rc_tcp_rpy = rotvec2rpy([rc_tcp_pose[3],rc_tcp_pose[4],rc_tcp_pose[5]])
+        rc_tcp_pose[3]=rc_tcp_rpy[0]
+        rc_tcp_pose[4]=rc_tcp_rpy[1]
+        rc_tcp_pose[5]=rc_tcp_rpy[2]
+        return rc_tcp_pose
+      end
+      def rc_robot_pose_rpy2angle(rc_robot_p_angle):
+      local rc_tcp_angle = rpy2rotvec([rc_robot_p_angle[3],rc_robot_p_angle[4],rc_robot_p_angle[5]])
+      rc_robot_p_angle[3]=rc_tcp_angle[0]
+      rc_robot_p_angle[4]=rc_tcp_angle[1]
+      rc_robot_p_angle[5]=rc_tcp_angle[2]
+      return rc_robot_p_angle
+    end
+    def rc_turn_on_projector(sensor_ip):
+    rc_set_parameter(sensor_ip, "rc_iocontrol", "out1_mode", "ExposureAlternateActive")
+    end
+    def rc_turn_off_projector(sensor_ip):
+    rc_set_parameter(sensor_ip,"rc_iocontrol", "out1_mode", "Low")
+    end
+    def rc_check_ip_computation_status(sensor_ip):
+    local rc_ip_stat = rc_communication_daemon.get_ip_grasp_computation_status(sensor_ip)
+    rc_check_pick_computation_status(rc_ip_stat)
+  end
+  def rc_is_ip_ready(sensor_ip):
+  local timeout = 0
+  local rc_ip_ready = rc_communication_daemon.is_ip_ready(sensor_ip)
+  while (rc_ip_ready != True):
+    sleep(0.1)
+    rc_ip_ready = rc_communication_daemon.is_ip_ready(sensor_ip)
+    timeout = timeout + 1
+    if (timeout > 150):
+      popup("Grasp computation not ready in 15 seconds. Have you started get_grasp service?", "Grasp failure", False, False, blocking=True)
+      halt
+      end
+      end
+      rc_check_ip_computation_status(sensor_ip)
+    end
+    def rc_get_ip_grasp(sensor_ip):
+    rc_is_ip_ready(sensor_ip)
+    local rc_pose_varialbe = rc_communication_daemon.get_ip_grasp(sensor_ip)
+    return rc_robot_pose_rpy2angle(rc_pose_varialbe)
+    end
+    def rc_get_ip_offset(sensor_ip):
+    rc_is_ip_ready(sensor_ip)
+    return rc_communication_daemon.get_ip_pre_grasp_offset(sensor_ip)
+    end
+    def rc_get_bp_offset(sensor_ip):
+    rc_is_ip_ready(sensor_ip)
+    return rc_communication_daemon.get_bp_pre_grasp_offset(sensor_ip)
+    end
+    def rc_get_ip_lc_pose(sensor_ip):
+    rc_is_ip_ready(sensor_ip)
+    local rc_pose_varialbe = rc_communication_daemon.get_ip_lc_pose(sensor_ip)
+    return rc_robot_pose_rpy2angle(rc_pose_varialbe)
+    end
+    def rc_trigger_compute_ip(sensor_ip, suc_size, load_carrier_id,region_of_interest_id, pose_frame):
+    local flange_pose=p[0,0,0,0,0,0]
+    local rc_success = rc_communication_daemon.trigger_ip_compute_grasps_thread(sensor_ip, suc_size, load_carrier_id,region_of_interest_id, pose_frame, flange_pose, "-1", [], [])
+    if (rc_success != 0):
+      if (rc_success == -900):
+        popup("Sensor with given ip is not defined. Are you sure you have added the sensor?", "Grasp computation failure", False, True, blocking=True)
+        halt
+      elif (rc_success == -902):
+        popup("Sensor already in use.", "Grasp computation failure", False, True, blocking=True)
+      elif (rc_success == -903):
+        popup("Suction surface size should be an array of two elements.", "Grasp computation failure", False, True, blocking=True)
+        halt
+      elif (rc_success == -905):
+        popup("Invalid pose frame argument. Acceptable values are: camera and external", "Grasp computation failure", False, True, blocking=True)
+        halt
+      elif (rc_success == -906):
+        popup("Invalid offset", "Grasp computation failure", False, True, blocking=True)
+        halt
+      else:
+        popup("Grasp computation has failed for unknown reason.", "Grasp computation failure", False, True, blocking=True)
+        halt
+      end
+    end
+  end
+  def rc_trigger_ip_col(sensor_ip, suc_size, load_carrier_id,region_of_interest_id, gripper_id, offset, pose_frame):
+  local flange_pose=p[0,0,0,0,0,0]
+  local rc_success = rc_communication_daemon.trigger_ip_compute_grasps_thread(sensor_ip, suc_size, load_carrier_id,region_of_interest_id, pose_frame, flange_pose, gripper_id, offset, [])
+  if (rc_success != 0):
+    if (rc_success == -900):
+      popup("Sensor with given ip is not defined. Are you sure you have added the sensor?", "Grasp computation failure", False, True, blocking=True)
+      halt
+    elif (rc_success == -902):
+      popup("Sensor already in use.", "Grasp computation failure", False, True, blocking=True)
+    elif (rc_success == -903):
+      popup("Suction surface size should be an array of two elements.", "Grasp computation failure", False, True, blocking=True)
+      halt
+    elif (rc_success == -905):
+      popup("Invalid pose frame argument. Acceptable values are: camera and external", "Grasp computation failure", False, True, blocking=True)
+      halt
+    elif (rc_success == -906):
+      popup("Invalid offset", "Grasp computation failure", False, True, blocking=True)
+      halt
+    else:
+      popup("Grasp computation has failed for unknown reason.", "Grasp computation failure", False, True, blocking=True)
+      halt
+    end
+  end
+  end
+  def rc_trigger_ip_col_item(sensor_ip, suc_size, load_carrier_id,region_of_interest_id, gripper_id, offset, item_size, pose_frame):
+  local flange_pose=p[0,0,0,0,0,0]
+  local rc_success = rc_communication_daemon.trigger_ip_compute_grasps_thread(sensor_ip, suc_size, load_carrier_id,region_of_interest_id, pose_frame, flange_pose, gripper_id, offset, item_size)
+  if (rc_success != 0):
+    if (rc_success == -900):
+      popup("Sensor with given ip is not defined. Are you sure you have added the sensor?", "Grasp computation failure", False, True, blocking=True)
+      halt
+    elif (rc_success == -902):
+      popup("Sensor already in use.", "Grasp computation failure", False, True, blocking=True)
+    elif (rc_success == -903):
+      popup("Suction surface size should be an array of two elements.", "Grasp computation failure", False, True, blocking=True)
+      halt
+    elif (rc_success == -905):
+      popup("Invalid pose frame argument. Acceptable values are: camera and external", "Grasp computation failure", False, True, blocking=True)
+      halt
+    elif (rc_success == -906):
+      popup("Invalid offset", "Grasp computation failure", False, True, blocking=True)
+      halt
+    else:
+      popup("Grasp computation has failed for unknown reason.", "Grasp computation failure", False, True, blocking=True)
+      halt
+    end
+  end
+  end
+  def rc_check_shared_error_codes(status):
+  rc_check_daemon_return_status(status)
+  if (status == -1):
+    popup("An invalid argument was provided. Check return status in 'Try out' section", "Grasp computation failure", False, True, blocking=True)
+  elif (status == -2):
+    popup("Internal error. Check if Hand-eye is available and heck return status in 'Try out' section.", "Grasp computation failure", False, True, blocking=True)
+  elif (status == -3):
+    popup("Data acquisition took longer than the maximum allowed time of 1.5 seconds", "Grasp computation failure", False, True, blocking=True)
+  elif (status == -4):
+    popup("Sensor timeout", "Grasp computation failure", False, True, blocking=True)
+  elif (status == -8):
+    popup("Request not applicable. Check return status in 'Try out' section.", "Grasp computation failure", False, True, blocking=True)
+  elif (status == -7):
+    popup("IO error", "Grasp computation failure", False, True, blocking=True)
+  elif (status == -9):
+    popup("Invalid license", "Grasp computation failure", False, True, blocking=True)
+  end
+  end
+  def rc_check_pick_computation_status(status):
+  if (status < 0):
+    rc_check_shared_error_codes(status)
+    if (status == -301):
+      popup("More than one item model provided to the compute_grasps service, but only one is supported", "Grasp computation failure", False, True, blocking=True)
+    elif (status == -302):
+      popup("More than one load carrier provided to the detect_load_carriers service, but only one is supported", "Grasp computation failure", False, True, blocking=True)
+    else:
+      popup("Grasp computation has failed. Program will be terminated.", "Grasp computation failure", False, True, blocking=True)
+    end
+    halt
+  end
+  end
+  def rc_check_bp_computation_status(sensor_ip):
+  local rc_bp_stat = rc_communication_daemon.get_bp_computation_status(sensor_ip)
+  rc_check_pick_computation_status(rc_bp_stat)
+  end
+  def rc_is_bp_ready(sensor_ip):
+  local timeout = 0
+  local rc_bp_ready = rc_communication_daemon.is_bp_ready(sensor_ip)
+  while (rc_bp_ready != True):
+    sleep(0.1)
+    rc_bp_ready = rc_communication_daemon.is_bp_ready(sensor_ip)
+    timeout = timeout + 1
+    if (timeout > 150):
+      popup("Grasp computation not ready in 15 seconds. Have you started boxpick computation?", "Grasp failure", False, False, blocking=True)
+      halt
+    end
+  end
+  end
+  def rc_is_bp_item_available(sensor_ip):
+  rc_is_bp_ready(sensor_ip)
+  rc_check_bp_computation_status(sensor_ip)
+  rc_grasp_available = rc_communication_daemon.is_bp_item_available(sensor_ip)
+  return rc_grasp_available
+  end
+  def rc_trigger_compute_bp(sensor_ip, rectangle_size_m, load_carrier_id, region_of_interest_id, gripper_id, offset, pose_frame):
+  local flange_pose=p[0,0,0,0,0,0]
+  local rc_success = rc_communication_daemon.trigger_bp_compute_grasps_thread(sensor_ip, rectangle_size_m, load_carrier_id,region_of_interest_id, pose_frame, flange_pose, gripper_id, offset)
+  if (rc_success != 0):
+    if (rc_success == -900):
+      popup("Sensor with given ip is not defined. Are you sure you have added the sensor?", "Grasp computation failure", False, True, blocking=True)
+      halt
+    elif (rc_success == -902):
+      popup("Sensor already in use.", "Grasp computation failure", False, True, blocking=True)
+    elif (rc_success == -903):
+      popup("Rectangle_size should be an array of four elements.", "Grasp computation failure", False, True, blocking=True)
+      halt
+    elif (rc_success == -905):
+      popup("Invalid pose frame argument. Acceptable values are: camera and external", "Grasp computation failure", False, True, blocking=True)
+      halt
+    elif (rc_success == -906):
+      popup("Invalid offset", "Grasp computation failure", False, True, blocking=True)
+      halt
+    else:
+      popup("Grasp computation has failed for unknown reason.", "Grasp computation failure", False, True, blocking=True)
+      halt
+    end
+  end
+  end
+  def rc_trigger_bp_item(sensor_ip, rectangle_size_m, load_carrier_id, region_of_interest_id, gripper_id, offset, pose_frame):
+  local flange_pose=p[0,0,0,0,0,0]
+  rc_success = rc_communication_daemon.trigger_bp_detect_items_thread(sensor_ip, rectangle_size_m, load_carrier_id,region_of_interest_id, pose_frame, flange_pose, gripper_id, offset)
+  if (rc_success != 0):
+    if (rc_success == -900):
+      popup("Sensor with given ip is not defined. Are you sure you have added the sensor?", "Grasp computation failure", False, True, blocking=True)
+      halt
+    elif (rc_success == -902):
+      popup("Sensor already in use.", "Grasp computation failure", False, True, blocking=True)
+    elif (rc_success == -903):
+      popup("Rectangle_size should be an array of four elements.", "Grasp computation failure", False, True, blocking=True)
+      halt
+    elif (rc_success == -905):
+      popup("Invalid pose frame argument. Acceptable values are: camera and external", "Grasp computation failure", False, True, blocking=True)
+      halt
+    elif (rc_success == -906):
+      popup("Invalid offset", "Grasp computation failure", False, True, blocking=True)
+      halt
+    else:
+      popup("Grasp computation has failed for unknown reason.", "Grasp computation failure", False, True, blocking=True)
+      halt
+    end
+  end
+  end
+  def rc_get_item_grasp(sensor_ip):
+  if (rc_is_bp_item_available(sensor_ip)):
+    local rc_pose_varialbe = rc_communication_daemon.get_bp_item_grasp(sensor_ip)
+    return rc_robot_pose_rpy2angle(rc_pose_varialbe)
+  else:
+    return p[0,0,0,0,0,0]
+    end
+    end
+    def rc_get_item_size(sensor_ip):
+    if (rc_is_bp_item_available(sensor_ip)):
+      return rc_communication_daemon.get_bp_item_size(sensor_ip)
+    else:
+      return [0,0]
+      end
+      end
+      def rc_get_bp_lc_pose(sensor_ip):
+      rc_is_bp_ready(sensor_ip)
+      local rc_pose_varialbe = rc_communication_daemon.get_bp_lc_pose(sensor_ip)
+      return rc_robot_pose_rpy2angle(rc_pose_varialbe)
+    end
+    def rc_check_silhouette_computation_status(status):
+    if (status < 0):
+      rc_check_shared_error_codes(status)
+      if (status == -100):
+        popup("Internal error", "Grasp computation failure", False, True, blocking=True)
+      elif (status == -101):
+        popup("Plane detection failed", "Grasp computation failure", False, True, blocking=True)
+      elif (status == -102):
+        popup("Hand eye calibration changed", "Grasp computation failure", False, True, blocking=True)
+      elif (status == -103):
+        popup("Error during tag pose estimation", "Grasp computation failure", False, True, blocking=True)
+      elif (status == -104):
+        popup("Plane tilt too strong", "Grasp computation failure", False, True, blocking=True)
+      else:
+        popup("Grasp computation has failed. Program will be terminated.", "Grasp computation failure", False, True, blocking=True)
+      end
+      halt
+    end
+  end
+  def rc_is_silhouette_ready(sensor_ip):
+  local timeout = 0
+  local rc_silhouette_ready = rc_communication_daemon.is_silhouette_ready(sensor_ip)
+  while (rc_silhouette_ready != True):
+    sleep(0.1)
+    rc_silhouette_ready = rc_communication_daemon.is_silhouette_ready(sensor_ip)
+    timeout = timeout + 1
+    if (timeout > 150):
+      popup("Grasp computation not ready in 15 seconds. Have you started get_grasp service?", "Grasp failure", False, False, blocking=True)
+      halt
+      end
+      end
+    end
+    def rc_is_silhouette_pose_available(sensor_ip):
+    rc_is_silhouette_ready(sensor_ip)
+    local rc_silhouette_ready = rc_communication_daemon.is_silhouette_ready(sensor_ip)
+    rc_success = rc_communication_daemon.get_silhouette_computation_status(sensor_ip)
+    rc_check_silhouette_computation_status(rc_success)
+    rc_grasp_available = rc_communication_daemon.is_silhouette_pose_available(sensor_ip)
+    return rc_grasp_available
+  end
+  def rc_get_sil_lc_pose(sensor_ip):
+  rc_is_silhouette_ready(sensor_ip)
+  return rc_communication_daemon.get_silhouette_lc_pose(sensor_ip)
+  end
+  def rc_get_sil_grasp_id(sensor_ip):
+  rc_is_silhouette_ready(sensor_ip)
+  rc_status = rc_communication_daemon.get_silhouette_computation_status(sensor_ip)
+  rc_check_silhouette_computation_status(rc_status)
+  return rc_communication_daemon.get_silhouette_grasp_id(sensor_ip)
+  end
+  def rc_get_sil_offset(sensor_ip):
+  return rc_communication_daemon.get_silhouette_pre_grasp_offset(sensor_ip)
+  end
+  def rc_get_sil_pose(sensor_ip):
+  if (rc_is_silhouette_pose_available(sensor_ip)):
+    local rc_pose_varialbe = rc_communication_daemon.get_silhouette_pose(sensor_ip)
+    return rc_robot_pose_rpy2angle(rc_pose_varialbe)
+  else:
+    return p[0,0,0,0,0,0]
+    end
+    end
+    def rc_get_sil_grasp(sensor_ip):
+    rc_is_silhouette_ready(sensor_ip)
+    rc_status = rc_communication_daemon.get_silhouette_computation_status(sensor_ip)
+    rc_check_silhouette_computation_status(rc_status)
+    local rc_pose_varialbe = rc_communication_daemon.get_silhouette_grasp(sensor_ip)
+    return rc_robot_pose_rpy2angle(rc_pose_varialbe)
+    end
+    def rc_trigger_compute_sil_collision(sensor_ip, object_id, region_of_interest_id, load_carrier_id, offset, gripper_id, pre_grasp_offset, pose_frame):
+    local flange_pose=p[0,0,0,0,0,0]
+    local rc_success = rc_communication_daemon.trigger_silhouette_compute_grasps_thread_collision(sensor_ip, object_id, region_of_interest_id, load_carrier_id, offset, pose_frame, flange_pose, gripper_id, pre_grasp_offset)
+    rc_check_silhouette_computation_status(rc_success)
+  end
+  def rc_trigger_compute_sil(sensor_ip, object_id , roi_id, offset, pose_frame):
+  local flange_pose=p[0,0,0,0,0,0]
+  local rc_success = rc_communication_daemon.trigger_silhouette_compute_grasps_thread(sensor_ip, object_id , roi_id, offset, pose_frame, flange_pose)
+  rc_check_silhouette_computation_status(rc_success)
+  end
+  def rc_silhouette_calibrate(sensor_ip, plane_est, roi_id, offset, pose_frame):
+  local flange_pose=p[0,0,0,0,0,0]
+  local rc_success = rc_communication_daemon.silhouette_calibrate(sensor_ip, plane_est, roi_id, offset, pose_frame, flange_pose)
+  rc_check_silhouette_computation_status(rc_success)
+  end
+  def rc_set_preferred_orientation_silhouette(sensor_ip, tcp_pose, pose_frame):
+  local rc_status = rc_communication_daemon.set_preferred_orientation(sensor_ip, "rc_silhouettematch", tcp_pose, pose_frame)
+  if (rc_status < 0):
+    rc_check_daemon_return_status(rc_status)
+    if (rc_status == -100):
+      popup("Internal error.", "Silhouette failure", False, True, blocking=True)
+    else:
+      popup("Setting preferred orientation failed. Program will be terminated.", "Silhouette failure", False, True, blocking=True)
+    end
+    halt
+  end
+  end
+  def rc_check_tag_computation_status(status):
+  if (status < 0):
+    rc_check_shared_error_codes(status)
+    if (status == -101):
+      popup("Internal error", "Tag computation failure", False, True, blocking=True)
+    elif (status == -102):
+      popup("There was a backwards jump of system time", "Tag computation failure", False, True, blocking=True)
+    elif (status == -200):
+      popup("A fatal internal error occurred", "Tag computation failure", False, True, blocking=True)
+    end
+    halt
+  end
+  end
+  def rc_check_tag_trigger_status(status):
+  if (status != 0):
+    rc_check_daemon_return_status(status)
+    if (status == -101):
+      popup("Error during t.", "Pose computation failure", False, True, blocking=True)
+    else:
+      popup("Pose computation has failed for unknown reason.", "Pose computation failure", False, True, blocking=True)
+    end
+    halt
+  end
+  end
+  def rc_is_at_pose_available(sensor_ip):
+  local timeout = 0
+  local rc_at_ready = rc_communication_daemon.is_at_ready(sensor_ip)
+  while (rc_at_ready != True):
+    sleep(0.1)
+    rc_at_ready = rc_communication_daemon.is_at_ready(sensor_ip)
+    timeout = timeout + 1
+    if (timeout >  100):
+      popup("Detection not ready in 10 seconds. Have you started detect service?", "Grasp failure", False, False, blocking=True)
+      halt
+      end
+      end
+      local status = rc_communication_daemon.get_at_pose_computation_status(sensor_ip)
+      rc_check_tag_computation_status(status)
+      return rc_communication_daemon.is_at_pose_available(sensor_ip)
+    end
+    def rc_is_qr_pose_available(sensor_ip):
+    local timeout = 0
+    local rc_qr_ready = rc_communication_daemon.is_qr_ready(sensor_ip)
+    while (rc_qr_ready != True):
+      sleep(0.1)
+      rc_qr_ready = rc_communication_daemon.is_qr_ready(sensor_ip)
+      timeout = timeout + 1
+      if (timeout > 100):
+        popup("Detection not ready in 10 seconds. Have you started detect service?", "Grasp failure", False, False, blocking=True)
+        halt
+        end
+        end
+        local status = rc_communication_daemon.get_qr_pose_computation_status(sensor_ip)
+        rc_check_tag_computation_status(status)
+        return rc_communication_daemon.is_qr_pose_available(sensor_ip)
+      end
+      def rc_assign_at_pose(sensor_ip):
+      if (rc_is_at_pose_available(sensor_ip)):
+        local rc_pose_varialbe = rc_communication_daemon.get_at_pose(sensor_ip)
+        return rc_robot_pose_rpy2angle(rc_pose_varialbe)
+      else:
+        return p[0,0,0,0,0,0]
+        end
+        end
+        def rc_trigger_detect_at(sensor_ip, tag_id, tag_size):
+        local flange_pose=p[0,0,0,0,0,0]
+        local rc_success = rc_communication_daemon.trigger_at_compute_poses_thread(sensor_ip, tag_id, tag_size, "external", flange_pose)
+        rc_check_tag_trigger_status(rc_success)
+      end
+      def rc_assign_qr_pose(sensor_ip):
+      if (rc_is_qr_pose_available(sensor_ip)):
+        local rc_pose_varialbe = rc_communication_daemon.get_qr_pose(sensor_ip)
+        return rc_robot_pose_rpy2angle(rc_pose_varialbe)
+      else:
+        return p[0,0,0,0,0,0]
+        end
+        end
+        def rc_trigger_detect_qr(sensor_ip, tag_id, tag_size):
+        local flange_pose=p[0,0,0,0,0,0]
+        local rc_success = rc_communication_daemon.trigger_qr_compute_poses_thread(sensor_ip, tag_id, tag_size, "external", flange_pose)
+        rc_check_tag_trigger_status(rc_success)
+      end
+      def rc_check_cad_computation_status(sensor_ip):
+      local status = rc_communication_daemon.get_cad_computation_status(sensor_ip)
+      if (status < 0):
+        rc_check_shared_error_codes(status)
+        halt
+      end
+    end
+    def rc_is_cad_ready(sensor_ip):
+    local timeout = 0
+    local rc_cad_ready = rc_communication_daemon.is_cad_ready(sensor_ip)
+    while (rc_cad_ready != True):
+      sleep(0.1)
+      rc_cad_ready = rc_communication_daemon.is_cad_ready(sensor_ip)
+      timeout = timeout + 1
+      if (timeout > 150):
+        popup("Detection not ready in 15 seconds. Have you started detect service?", "Detection failure", False, False, blocking=True)
+        halt
+        end
+        end
+      end
+      def rc_is_cad_grasp_available(sensor_ip):
+      rc_is_cad_ready(sensor_ip)
+      rc_check_cad_computation_status(sensor_ip)
+      return rc_communication_daemon.is_cad_grasp_available(sensor_ip)
+    end
+    def rc_is_cad_match_available(sensor_ip):
+    rc_is_cad_ready(sensor_ip)
+    rc_check_cad_computation_status(sensor_ip)
+    return rc_communication_daemon.is_cad_match_available(sensor_ip)
+  end
+  def rc_get_cad_object(sensor_ip):
+  if (rc_is_cad_match_available(sensor_ip)):
+    local rc_pose_varialbe = rc_communication_daemon.get_cad_match_pose(sensor_ip)
+    return rc_robot_pose_rpy2angle(rc_pose_varialbe)
+  else:
+    return p[0,0,0,0,0,0]
+    end
+    end
+    def rc_get_cad_grasp_id(sensor_ip):
+    rc_is_cad_ready(sensor_ip)
+    return rc_communication_daemon.get_cad_grasp_id(sensor_ip)
+    end
+    def rc_get_cad_grasp(sensor_ip):
+    if (rc_is_cad_grasp_available(sensor_ip)):
+      local rc_pose_varialbe = rc_communication_daemon.get_cad_grasp(sensor_ip)
+      return rc_robot_pose_rpy2angle(rc_pose_varialbe)
+    else:
+      return p[0,0,0,0,0,0]
+      end
+      end
+      def rc_get_cad_offset(sensor_ip):
+      return rc_communication_daemon.get_cad_pre_grasp_offset(sensor_ip)
+      end
+      def rc_get_cad_lc_pose(sensor_ip):
+      rc_is_cad_ready(sensor_ip)
+      local rc_pose_varialbe = rc_communication_daemon.get_cad_lc_pose(sensor_ip)
+      return rc_robot_pose_rpy2angle(rc_pose_varialbe)
+    end
+    def rc_trigger_detect_cad(sensor_ip, object_id, load_carrier_id,region_of_interest_id, gripper_id, offset, pose_frame):
+    local flange_pose=p[0,0,0,0,0,0]
+    local rc_success = rc_communication_daemon.trigger_cad_detect_thread(sensor_ip, object_id, load_carrier_id,region_of_interest_id, pose_frame, flange_pose, gripper_id, offset)
+    if (rc_success != 0):
+      if (rc_success == -900):
+        popup("Sensor with given ip is not defined. Are you sure you have added the sensor?", "Grasp computation failure", False, True, blocking=True)
+        halt
+      elif (rc_success == -902):
+        popup("Sensor already in use.", "Grasp computation failure", False, True, blocking=True)
+      elif (rc_success == -903):
+        popup("Input error", "Grasp computation failure", False, True, blocking=True)
+        halt
+      elif (rc_success == -905):
+        popup("Invalid pose frame argument. Acceptable values are: camera and external", "Grasp computation failure", False, True, blocking=True)
+        halt
+      elif (rc_success == -906):
+        popup("Invalid offset", "Grasp computation failure", False, True, blocking=True)
+        halt
+      else:
+        popup("Grasp computation has failed for unknown reason.", "Grasp computation failure", False, True, blocking=True)
+        halt
+      end
+    end
+  end
+  def rc_set_preferred_orientation_cad(sensor_ip, tcp_pose, pose_frame):
+  local rc_status = rc_communication_daemon.set_preferred_orientation(sensor_ip, "rc_cadmatch", tcp_pose, pose_frame)
+  if (rc_status < 0):
+    rc_check_shared_error_codes(rc_status)
+    popup("Setting preferred orientation failed. Program will be terminated.", "CadMatch failure", False, True, blocking=True)
+    halt
+  end
+  end
+  # end: URCap Installation Node
+  # begin: URCap Installation Node
+  #   Source: RG - On Robot, 1.10.1, OnRobot A/S
+  #   Type: RG 구성
+  set_tool_output_mode(0)
+  set_tool_digital_output_mode(0,1)
+  set_tool_digital_output_mode(1,1)
+  global measure_width=0
+  global grip_detected=False
+  global lost_grip=False
+  global zsysx=0
+  global zsysy=0
+  global zsysz=0.06935
+  global zsysm=0.7415
+  global zmasx=0
+  global zmasy=-0
+  global zmasz=0.18659
+  global zslax=0
+  global zslay=0
+  global zslaz=0
+  global zmasm=0
+  global zslam=0
+  global zslatcp=p[0,0,0,0,0,0]
+  global zmastcp=p[0,0,0.18659,0,-0,-3.14159]
+  thread lost_grip_thread():
+  while True:
+  set_tool_voltage(24)
+  	if True ==get_digital_in(9):
+  		sleep(0.024)
+  		if True == grip_detected:
+  			if False == get_digital_in(8):
+  				grip_detected=False
+  				lost_grip=True
+  			end
+  		end
+  	set_tool_analog_input_domain(0, 1)
+  	set_tool_analog_input_domain(1, 1)
+  	zscale = (get_analog_in(2)-0.026)/2.5900013
+  	zangle = zscale*1.57079633+-0.08726646
+  	zwidth = 5.0+110*sin(zangle)
+  	global measure_width = (floor(zwidth*10))/10-9.2
+  	end
+  	sync()
+  end
+  end
+  lg_thr = run lost_grip_thread()
+  def RG2(target_width=110, target_force=40, payload=0.0, set_payload=False, depth_compensation=False, slave=False):
+  	set_tcp(p[0,0,0.18659,0,-0,-3.14159])
+  	grip_detected=False
+  	if slave:
+  		slave_grip_detected=False
+  	else:
+  		master_grip_detected=False
+  	end
+  	timeout = 0
+  	timeout_limit = 3000000
+  	while get_digital_in(9) == False:
+  	  if timeout > timeout_limit:
+  	    break
+  	  end
+  	  timeout = timeout+1
+  	  sync()
+  	end
+  	def bit(input):
+  	  msb=65536
+  	  local i=0
+  	  local output=0
+  	  while i<17:
+  	    set_digital_out(8,True)
+  	    if input>=msb:
+  	      input=input-msb
+  	      set_digital_out(9,False)
+  	    else:
+  	      set_digital_out(9,True)
+  	    end
+  	    if get_digital_in(8):
+  	      out=1
+  	    end
+  	    sync()
+  	    set_digital_out(8,False)
+  	    sync()
+  	    input=input*2
+  	    output=output*2
+  	    i=i+1
+  	  end
+  	  return output
+  	end
+  	target_width=target_width+9.2
+  	if target_force>40:
+  	target_force=40
+  	end
+  	if target_force<3:
+  	target_force=3
+  	end
+  	if target_width>110:
+  	target_width=110
+  	end
+  	if target_width<0:
+  	target_width=0
+  	end
+  	rg_data=floor(target_width)*4
+  	rg_data=rg_data+floor(target_force/2)*4*111
+  	rg_data=rg_data+32768
+  	if slave:
+  	rg_data=rg_data+16384
+  	end
+  	bit(rg_data)
+  	if slave==False:
+  	t_w_rg=pose_trans(get_actual_tool_flange_pose(), zmastcp)
+  	end
+  	if slave:
+  	t_w_rg=pose_trans(get_actual_tool_flange_pose(), zslatcp)
+  	end
+  	t_rg_w=pose_inv(t_w_rg)
+  	if depth_compensation:
+  	finger_length = 55.0/1000
+  	finger_heigth_disp = 5.0/1000
+  	center_displacement = 7.5/1000
+  
+  	start_pose = get_forward_kin()
+  	set_analog_inputrange(2, 1)
+  	zscale = (get_analog_in(2)-0.026)/2.5900013
+  	zangle = zscale*1.57079633+-0.08726646
+  	zwidth = 5.0+110*sin(zangle)
+  
+  	start_depth = cos(zangle)*finger_length
+  
+  	sleep(0.016)
+  	timeout = 0
+  	while get_digital_in(9) == True:
+  	  timeout=timeout+1
+  	  sleep(0.008)
+  	  if timeout > 20:
+  	    break
+  	  end
+  	end
+  	timeout = 0
+  	timeout_limit = 750000
+  	compensation_depth = 0
+  	while get_digital_in(9) == False:
+  	  zscale = (get_analog_in(2)-0.026)/2.5900013
+  	  zangle = zscale*1.57079633+-0.08726646
+  	  zwidth = 5.0+110*sin(zangle)
+  	  measure_depth = cos(zangle)*finger_length
+  	  compensation_depth = (measure_depth - start_depth)
+  	  target_pose =pose_add(start_pose,pose_trans(pose_trans(t_w_rg, p[0,0,-compensation_depth,0,0,0]),t_rg_w))
+  
+  	  if timeout > timeout_limit:
+  	    break
+  	  end
+  	  timeout=timeout+1
+  	#  servoj(get_inverse_kin(target_pose), t=0.008, lookahead_time=0.033, gain=1500)
+  	#  textmsg(point_dist(target_pose, get_forward_kin()))
+  	#end
+  	#textmsg("end gripper move!!!!!")
+  	#nspeedthr = 0.001
+  	#nspeed = norm(get_actual_tcp_speed())
+  	#while nspeed > nspeedthr:
+  	#  servoj(get_inverse_kin(target_pose), t=0.008, lookahead_time=0.033, gain=1500)
+  	#  nspeed = norm(get_actual_tcp_speed())
+  	#  textmsg(point_dist(target_pose, get_forward_kin()))
+  	#end
+  	servoj(get_inverse_kin(target_pose),0,0,0.008,0.01,2000)
+  	if point_dist(target_pose, get_forward_kin()) > 0.005:
+  	popup("Lower grasping force or max width",title="RG-lag threshold exceeded", warning=False, error=False, blocking=False)
+  	end
+  	end
+  	act_comp_pose = p[0,0,0,0,0,0]
+  	while norm(act_comp_pose) < norm(compensation_depth)-0.0002:
+  	servoj(get_inverse_kin(target_pose),0,0,0.008,0.01,2000)
+  	act_comp_pose = pose_trans(pose_inv(start_pose),get_forward_kin())
+  	end
+  	stopj(2)
+  	end
+  	if depth_compensation==False:
+  	timeout = 0
+  	timeout_count=20*0.008/0.002
+  	while get_digital_in(9) == True:
+  	  timeout = timeout+1
+  	  sync()
+  	  if timeout > timeout_count:
+  	    break
+  	  end
+  	end
+  	timeout = 0
+  	timeout_limit = 3000000
+  	while get_digital_in(9) == False:
+  	  timeout = timeout+1
+  	  sync()
+  	  if timeout > timeout_limit:
+  	    break
+  	  end
+  	end
+  	end
+  	sleep(0.024)
+  	if set_payload:
+  	if slave:
+  	if get_analog_in(3)/0.5180003 < 1.42:
+  	zslam=0
+  	else:
+  	zslam=payload
+  	end
+  	else:
+  	if get_digital_in(8) == False:
+  	zmasm=0
+  	else:
+  	zmasm=payload
+  	end
+  	end
+  	zload=zmasm+zslam+zsysm
+  	set_payload(zload,[(zsysx*zsysm+zmasx*zmasm+zslax*zslam)/zload,(zsysy*zsysm+zmasy*zmasm+zslay*zslam)/zload,(zsysz*zsysm+zmasz*zmasm+zslaz*zslam)/zload])
+  	end
+  	master_grip_detected=False
+  	master_lost_grip=False
+  	slave_grip_detected=False
+  	slave_lost_grip=False
+  	if True == get_digital_in(8):
+  		master_grip_detected=True
+  	end
+  	if get_analog_in(3)/0.5180003>1.97:
+  		slave_grip_detected=True
+  	end
+  	grip_detected=False
+  	lost_grip=False
+  	if True == get_digital_in(8):
+  		grip_detected=True
+  	end
+  	zscale = (get_analog_in(2)-0.026)/2.5900013
+  	zangle = zscale*1.57079633+-0.08726646
+  	zwidth = 5.0+110*sin(zangle)
+  	global measure_width = (floor(zwidth*10))/10-9.2
+  	if slave:
+  	slave_measure_width=measure_width
+  	else:
+  	master_measure_width=measure_width
+  	end
+  	return grip_detected
+  end
+  set_tool_voltage(24)
+  set_tcp(p[0,0,0.18659,0,-0,-3.14159])
+  # end: URCap Installation Node
+  step_count_0493af33_3885_4149_b980_14a0a81730b3 = 0.0
+  thread Step_Counter_Thread_f315eb26_ebf5_496f_b61e_5df43a5cd10a():
+    while (True):
+      step_count_0493af33_3885_4149_b980_14a0a81730b3 = step_count_0493af33_3885_4149_b980_14a0a81730b3 + 1.0
+      sync()
+    end
+  end
+  run Step_Counter_Thread_f315eb26_ebf5_496f_b61e_5df43a5cd10a()
+  $ 1 "BeforeStart"
+  $ 2 "스크립트: Feature.script"
+  ####
+  ####in Robotics.script by SBA
+  # convert from rotation matrix to rotation vector
+  ####
+  def rotmat2rotvec(rotmat):
+  
+    # array to matrix
+    r11 = rotmat[0]
+    r21 = rotmat[1]
+    r31 = rotmat[2]
+    r12 = rotmat[3]
+    r22 = rotmat[4]
+    r32 = rotmat[5]
+    r13 = rotmat[6]
+    r23 = rotmat[7]
+    r33 = rotmat[8]
+  
+    # rotation matrix to rotation vector
+    theta = acos((r11+r22+r33-1)/2)
+    sth = sin(theta)
+  
+    if ( (theta > d2r(179.99)) or (theta < d2r(-179.99)) ):
+      theta = d2r(180)
+      if (r21 < 0):
+        if (r31 < 0):
+          ux = sqrt((r11+1)/2)
+          uy = -sqrt((r22+1)/2)
+          uz = -sqrt((r33+1)/2)
+        else:
+          ux = sqrt((r11+1)/2)
+          uy = -sqrt((r22+1)/2)
+          uz = sqrt((r33+1)/2)
+        end
+      else:
+        if (r31 < 0):
+          ux = sqrt((r11+1)/2)
+          uy = sqrt((r22+1)/2)
+          uz = -sqrt((r33+1)/2)
+        else:
+          ux = sqrt((r11+1)/2)
+          uy = sqrt((r22+1)/2)
+          uz = sqrt((r33+1)/2)
+        end
+      end
+    else:
+      ux = (r32-r23)/(2*sth)
+      uy = (r13-r31)/(2*sth)
+      uz = (r21-r12)/(2*sth)
+    end
+  
+    rotvec = [(theta*ux),(theta*uy),(theta*uz)]
+  
+    return rotvec
+  end
+  ####
+  #####in Robotics.script by SBA
+  # cross product of two vectors u and v
+  ####
+  def cross_product(u, v):
+  
+    u1 = u[0]
+    u2 = u[1]
+    u3 = u[2]
+    v1 = v[0]
+    v2 = v[1]
+    v3 = v[2]
+  
+    s = [ (u2*v3-u3*v2), (u3*v1-u1*v3), (u1*v2-u2*v1) ]
+  
+    return s
+  end
+  ####
+  ## Line Feature를 생성 합니다
+  ## Y 좌표계 사용 용도
+  def get_feature_Line(p1, p2):
+  
+    d1 = [ p1[0], p1[1], p1[2] ]
+    d2 = [ p2[0]-p1[0], p2[1]-p1[1], p2[2]-p1[2] ]
+  
+    dx = cross_product(d1, d2)
+  
+    temp = norm(d2)
+    uy = [ d2[0]/temp, d2[1]/temp, d2[2]/temp ]
+    temp = norm(dx)
+    ux = [ dx[0]/temp, dx[1]/temp, dx[2]/temp ]
+  
+    uz = cross_product(ux, uy)
+  
+    #Z
+    #rotmat = [ uz[0], uz[1], uz[2], ux[0], ux[1], ux[2], uy[0], uy[1], uy[2] ]
+    #Y
+    rotmat = [ ux[0], ux[1], ux[2], uy[0], uy[1], uy[2], uz[0], uz[1], uz[2] ]
+    #X
+    #rotmat = [ uy[0], uy[1], uy[2], uz[0], uz[1], uz[2], ux[0], ux[1], ux[2] ]
+  
+    rotvec = rotmat2rotvec(rotmat)
+  
+    feature_plane = p[ p1[0], p1[1], p1[2], rotvec[0], rotvec[1], rotvec[2] ]
+  
+    return feature_plane
+  end
+  ## WP1,2 간의 수직 거리를 반환 합니다
+  ## 최저 거리가 구해짐
+  ## Pose_dist는 오리엔테이션을 고려한 거리값이 구해짐
+  def dis_vertical(p1,p2):
+    line_F = get_feature_Line(p1, p2)
+    return line_F[1]
+  end
+  
+  ## WP1의 위치에서 WP2 을 수직으로 바라보는 위치의 결과를 반환 합니다.
+  def pose_vertical(p1,p2):
+    line_F = get_feature_Line(p1, p2)
+    line_F = pose_trans(line_F,p[0,0,0,d2r(-90),0,0])
+    return pose_trans(line_F,p[0,0,0,0,0,d2r(180)])
+  end
+  
+  ## same as changing feature in Move command
+  ## Set offset into Plane and move position by it
+  ## 플레인에 오프셋을 먹인 후 포즈를 이동 합니다.
+  def plane_offset(fun_pose,p_offset,fun_plane=p[0,0,0,0,0,0]):
+    fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+    fun_plane = pose_trans(fun_plane,p[p_offset[0],p_offset[1],p_offset[2],0,0,0])
+    fun_p_result = pose_trans(pose_trans(fun_plane,p[0,0,0,p_offset[3],p_offset[4],p_offset[5]]),fun_p_feature)
+    return fun_p_result
+  end
+  
+  ## Move pose by offset of fun_plane (RPY)
+  ## 플레인 기준으로 오프셋을 얻은 후 오프셋 만큼 포즈를 이동합니다.
+  ## Plane_offset 과의 차이
+  ## Plane_offset은 Plane을 먼저 변경 하고 오프셋 적용
+  ## Feature_offset은 기존 Plane 대비 Offset을 포즈에 적용
+  ## Plane_offset은 이동명령어에서 Plane 기준으로 티칭을 해놓고 Plane을 변경해서 이동하라고 한 것과 결과가 같음
+  ## Feature_Offset은 fun_pose 위치에서 이동탭을 들어가고 Plane 좌표계 기준으로 offset 만큼 더해서 움직이라고 하면 결과가 같음.
+  def feature_offset(fun_pose,fun_offset,fun_plane=p[0,0,0,0,0,0]):
+    fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+    fun_offrot = rotvec2rpy([fun_p_feature[3],fun_p_feature[4],fun_p_feature[5]])
+    fun_offset = p[fun_offset[0],fun_offset[1],fun_offset[2],fun_offrot[0]+fun_offset[3],fun_offrot[1]+fun_offset[4],fun_offrot[2]+fun_offset[5]]
+    fun_offset_p = p[fun_offset[0],fun_offset[1],fun_offset[2],0,0,0]
+    fun_offrpy_rot = rpy2rotvec([fun_offset[3],fun_offset[4],fun_offset[5]])
+    fun_offset_rot = p[0,0,0,fun_offrpy_rot[0],fun_offrpy_rot[1],fun_offrpy_rot[2]]
+    fun_cal_p = pose_trans(fun_plane,pose_trans(fun_offset_p,fun_p_feature))
+    fun_cal_rot = pose_trans(fun_plane,fun_offset_rot)
+    result_cal = p[fun_cal_p[0],fun_cal_p[1],fun_cal_p[2],fun_cal_rot[3],fun_cal_rot[4],fun_cal_rot[5]]
+    return result_cal
+  end
+  ## Plane 기준 현재 위치 값을 반환 합니다.
+  def get_feature_pose(fun_pose,fun_plane=p[0,0,0,0,0,0]):
+    fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+    return fun_p_feature
+  end
+  ## 툴 좌표계 기준 오프셋을 줍니다. (RPY)
+  ## Pose_trans와의 차이는 이동탭에서 툴좌표계 기준으로 Offset 만큼 움직이라고 한 것과 같음
+  ## 참고로 Pose_trans은 이동탭에서 이동하란 것과 결과가 다름
+  def feature_tool_offset(fun_pose,fun_offset):
+    fun_pose_p = p[fun_pose[0],fun_pose[1],fun_pose[2],0,0,0]
+    fun_pose_rot = p[0,0,0,fun_pose[3],fun_pose[4],fun_pose[5]]
+    fun_plane = pose_trans((fun_pose_rot),fun_pose_p)
+    fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+    fun_offrot = rotvec2rpy([fun_p_feature[3],fun_p_feature[4],fun_p_feature[5]])
+    fun_offset = p[fun_offset[0],fun_offset[1],fun_offset[2],fun_offrot[0]+fun_offset[3],fun_offrot[1]+fun_offset[4],fun_offrot[2]+fun_offset[5]]
+    fun_offset_p = p[fun_offset[0],fun_offset[1],fun_offset[2],0,0,0]
+    fun_offrpy_rot = rpy2rotvec([fun_offset[3],fun_offset[4],fun_offset[5]])
+    fun_offset_rot = p[0,0,0,fun_offrpy_rot[0],fun_offrpy_rot[1],fun_offrpy_rot[2]]
+    fun_cal_p = pose_trans(fun_plane,pose_trans(fun_offset_p,fun_p_feature))
+    fun_cal_rot = pose_trans(fun_plane,fun_offset_rot)
+    result_cal = p[fun_cal_p[0],fun_cal_p[1],fun_cal_p[2],fun_cal_rot[3],fun_cal_rot[4],fun_cal_rot[5]]
+    return result_cal
+  end
+  
+  def base_move(x_mm,y_mm,z_mm,rx,ry,rz,Time=0.02,Lookahead_time=0.05,Gain=300):
+    get_cp=get_actual_tcp_pose()
+    target_pose = pose_add(get_cp,p[x_mm/1000,y_mm/1000,z_mm/1000,d2r(rx),d2r(ry),d2r(rz)])
+    servoj(get_inverse_kin(target_pose),0,0,Time,Lookahead_time,Gain)
+  end
+  
+  def tool_move(x_mm,y_mm,z_mm,rx,ry,rz,Time=0.02,Lookahead_time=0.05,Gain=300):
+    get_cp=get_actual_tcp_pose()
+    target_pose = feature_tool_offset(get_cp,p[x_mm/1000,y_mm/1000,z_mm/1000,d2r(rx),d2r(ry),d2r(rz)])
+    servoj(get_inverse_kin(target_pose),0,0,Time,Lookahead_time,Gain)
+  end
+  
+  def tcp_from_register(tcp_data):
+      tcp_i = 0
+      while(tcp_i<=5):
+          if (tcp_data[tcp_i] > 32768):
+              tcp_data[tcp_i] = tcp_data[tcp_i] - 65535
+          end
+  
+          if(tcp_i<3): #x,y,z
+              tcp_data[tcp_i] = tcp_data[tcp_i]/10000
+          else: #rx, ry, rz
+              tcp_data[tcp_i] = tcp_data[tcp_i]/1000
+          end
+          tcp_i = tcp_i + 1
+      end
+      return tcp_data
+  end
+  
+  def tcp_to_register(tcp_data):
+      tcp_i = 0
+      while(tcp_i<=5):
+          if(tcp_i<3): #x,y,z
+              tcp_data[tcp_i] = floor(tcp_data[tcp_i]*10000)
+          else: #rx, ry, rz
+              tcp_data[tcp_i] = floor(tcp_data[tcp_i]*1000)
+          end
+  
+          if (tcp_data[tcp_i] < 0):
+              tcp_data[tcp_i] = tcp_data[tcp_i] + 65535
+          end
+          tcp_i = tcp_i + 1
+      end
+      return tcp_data
+  end
+  
+  def bits_merge(MSB,LSB):
+    MSB = (MSB*2*2*2*2*2*2*2*2*2*2*2*2*2*2*2*2)
+    return MSB + LSB
+  end
+  
+  def bits_devide(g_val):
+    LSB = (g_val%65536)
+    MSB = floor(g_val/65536)
+    return [LSB,MSB]
+  end
+  
+  def modbus_ex(ipaddr):
+    modbus_add_signal(ipaddr, 255, 128, 2, "R1_x", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 129, 2, "R1_y", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 130, 2, "R1_z", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 131, 2, "R1_rx", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 132, 2, "R1_ry", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 133, 2, "R1_rz", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+  end
+  
+  
+  def modbus_tcp(ipaddr):
+    modbus_add_signal(ipaddr, 255, 400, 2, "R1_x", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 401, 2, "R1_y", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 402, 2, "R1_z", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 403, 2, "R1_rx", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 404, 2, "R1_ry", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 405, 2, "R1_rz", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+  end
+  
+  def modbus_get_data_tcp(r1_tcp):
+    R1_x = modbus_get_signal_status("R1_x")
+    R1_y = modbus_get_signal_status("R1_y")
+    R1_z = modbus_get_signal_status("R1_z")
+    R1_rx = modbus_get_signal_status("R1_rx")
+    R1_ry = modbus_get_signal_status("R1_ry")
+    R1_rz = modbus_get_signal_status("R1_rz")
+    g_data = tcp_from_register(p[R1_x,R1_y,R1_z,R1_rx,R1_ry,R1_rz])
+    return get_feature_pose(g_data,r1_tcp)
+  end
+  
+  def modbus_get_data():
+    R1_x = modbus_get_signal_status("R1_x")
+    R1_y = modbus_get_signal_status("R1_y")
+    R1_z = modbus_get_signal_status("R1_z")
+    R1_rx = modbus_get_signal_status("R1_rx")
+    R1_ry = modbus_get_signal_status("R1_ry")
+    R1_rz = modbus_get_signal_status("R1_rz")
+    return p[R1_x,R1_y,R1_z,R1_rx,R1_ry,R1_rz]
+  end
+  
+  def servo_move(servo_target,servo_speed=100):
+    system_bus = 2
+    servo_cp = get_actual_tcp_pose()
+    if ( point_dist (servo_cp, servo_target)>0.001 ):
+      global servo_dist= point_dist (servo_cp, servo_target)
+      global servo_pt=ceil(servo_dist*1000/(system_bus*servo_speed/1000))
+      global servo_t=0
+      while (servo_t<servo_pt):
+        servo_tp= interpolate_pose (servo_cp,servo_target,servo_t/servo_pt)
+        servoj(get_inverse_kin(servo_tp),t=system_bus/1000,lookahead_time=0.18,gain=100)
+        servo_t=servo_t+1
+      end
+    end
+  end
+  $ 3 "modbus_tcp('192.168.0.31')"
+  modbus_tcp("192.168.0.31")
+  while (True):
+    $ 4 "로봇 프로그램"
+    $ 5 "get_r1_cp≔modbus_get_data_tcp(p[0.21845,0.2799,0.60906,0,0,0])"
+    global get_r1_cp=modbus_get_data_tcp(p[0.21845,0.2799,0.60906,0,0,0])
+    $ 6 "cp_register≔pose_trans(포인트_1_const, get_r1_cp)"
+    global cp_register= pose_trans (p[0.100828086142851,-0.13229795239679626,0.6960984297361976,-5.8931012961484346E-5,-6.846522940790855E-5,2.0153566460370992E-5], get_r1_cp)
+    $ 7 "servo_move(cp_register)"
+    servo_move(cp_register)
+  end
+end

@@ -1,0 +1,12 @@
+ Program
+   BeforeStart
+     Script: Feature.script
+     modbus_tcp("192.168.0.31")
+     MoveJ
+       Waypoint_3
+   Robot Program
+     'var_1≔p[0.69701,0.86627,0.08359,0,0,0]'
+     var_1≔p[0.507,0.40325,0.98358,0,0,0]
+     get_r1_cp≔modbus_get_data_tcp(var_1)
+     cp_register≔pose_trans(Waypoint_3, get_r1_cp)
+     servo_move(cp_register)

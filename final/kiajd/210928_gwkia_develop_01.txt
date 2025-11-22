@@ -1,0 +1,42 @@
+ Program
+   BeforeStart
+     socket_close()
+     ip_address≔"192.168.0.101"
+     'socket_open(ip_address,1000)'
+     'var_1≔size(i_Read_Value)'
+     'var_2≔size(i_Write_Value)'
+     comm_open≔socket_open(ip_address,1000)
+     Loop comm_open≟ False 
+       comm_open≔socket_open(ip_address,1000)
+     tDivision≔65536
+   Robot Program
+     Wait: 1.0
+     i_Write_Value[1]=1
+     Wait: 1.0
+     i_Write_Value[1]=0
+   Thread_1
+     Wait: 0.01
+     tRead_Int≔socket_read_binary_integer(25)
+     tSize_Int≔size(tRead_Int)
+     If tSize_Int≥25
+       cnt_i≔1
+       Loop (cnt_i < tSize_Int) and (cnt_i < 26)
+         out_index≔cnt_i*2
+         tF≔1.0/tDivision
+         tHi≔floor(tRead_Int[cnt_i]*tF)
+         tLow≔tRead_Int[cnt_i]%tDivision
+         i_Read_Value[out_index+1]=tLow
+         i_Read_Value[out_index+0]=tHi
+         cnt_i=cnt_i+1
+   Thread_2
+     Wait: 0.01
+     tSize_Int2≔size(i_Write_Value)
+     tWrite_Int≔[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+     cnt_i2≔0
+     Loop cnt_i2<(tSize_Int2/2)
+       in_index≔cnt_i2*2
+       tHi2≔i_Write_Value[in_index+1]*tDivision
+       tLow2≔i_Write_Value[in_index+0]
+       tWrite_Int[cnt_i2]=tHi2+tLow2
+       cnt_i2=cnt_i2+1
+     socket_send_int(tWrite_Int)

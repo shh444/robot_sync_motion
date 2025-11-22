@@ -1,0 +1,89 @@
+ 프로그램
+   BeforeStart
+     'Cnt≔'Step 1 to overwrite variable position''
+     'p1_up=p[0,0,0,0,0,0]'
+     'p1=p[0,0,0,0,0,0]'
+     'p2=p[0,0,0,0,0,0]'
+     'p3=p[0,0,0,0,0,0]'
+     'p4=p[0,0,0,0,0,0]'
+     'p4_up=p[0,0,0,0,0,0]'
+     Cnt1≔'Step 1 to overwrite variable position'
+   로봇 프로그램
+     기다림: 0.01
+     position_variable_save
+       w1_up≔wp_1_up
+       w1≔wp_1
+       w2≔wp_2
+       w3≔wp_3
+       w4≔wp_4
+       w4_up≔wp_4_up
+     Pick and place
+       Object detection
+         MoveJ
+           Detect
+         Find object
+       Pick
+         MoveJ
+           AbovePickArea
+           If Cnt1≟ False 
+             Pose_transe_invers
+               p1_up=pose_trans(pose_inv(PickitPick), w1_up)
+               p1=pose_trans(pose_inv(PickitPick),w1)
+               p2=pose_trans(pose_inv(PickitPick), w2)
+               p3=pose_trans(pose_inv(PickitPick), w3)
+               p4=pose_trans(pose_inv(PickitPick), w4)
+               p4_up=pose_trans(pose_inv(PickitPick), w4_up)
+               'p1_up≔pose_trans(pose_inv(PickitPick), w1_up)'
+               'p1≔pose_trans(pose_inv(PickitPick), w1)'
+               'p2≔pose_trans(pose_inv(PickitPick), w2)'
+               'p3≔pose_trans(pose_inv(PickitPick), w3)'
+               'p4≔pose_trans(pose_inv(PickitPick), w4)'
+               'p4_up≔pose_trans(pose_inv(PickitPick), w4_up)'
+               'Cnt≔ False '
+               Cnt1≔ False 
+           Pose_trans_Moving
+             Point_1_up=pose_trans(PickitPick, p1_up)
+             Point_1=pose_trans(PickitPick, p1)
+             Point_2=pose_trans(PickitPick, p2)
+             Point_3=pose_trans(PickitPick, p3)
+             Point_4=pose_trans(PickitPick, p4)
+             Point_4_up=pose_trans(PickitPick, p4_up)
+             'Point_1_up≔pose_trans(PickitPick, p1_up)'
+             'Point_1≔pose_trans(PickitPick, p1)'
+             'Point_2≔pose_trans(PickitPick, p2)'
+             'Point_3≔pose_trans(PickitPick, p3)'
+             'Point_4≔pose_trans(PickitPick, p4)'
+             'Point_4_up≔pose_trans(PickitPick, p4_up)'
+         'Script_Moving'
+         stopl(0.5)
+         Variable_Point_Moving
+           MoveL
+             Point_1_up
+             Point_1
+             '원형이동'
+             Point_4_up
+             기다림: 100.0
+       Place
+         MoveJ
+           Re_Detect
+       Action after end
+         기다림: 0.01
+         If pickit_break_called()
+           '팝업: Pick and place terminated by a call to pickit_break().'
+         If pickit_empty_roi()
+           '팝업: There are no pickable objects: The ROI is empty.'
+         If pickit_no_object_found()
+           '팝업: There are no pickable objects: The ROI is not empty, but the requested object was not found.'
+         If pickit_no_object_reachable()
+           '팝업: There are no pickable objects: All detections are unreachable.'
+         If pickit_no_image_captured()
+           '팝업: Failed to capture a camera image. Is it disconnected?'
+   Pickit_Guidance_teaching
+     Teaching_position
+       MoveJ
+         wp_1_up
+         wp_1
+         wp_2
+         wp_3
+         wp_4
+         wp_4_up

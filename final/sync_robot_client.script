@@ -1,0 +1,348 @@
+def sync_robot_client():
+  global _hidden_verificationVariable=0
+  set_target_payload(0.530000, [-0.002000, -0.011000, 0.025000], [0.000534, 0.000534, 0.000534, 0.000000, 0.000000, 0.000000])
+  set_safety_mode_transition_hardness(1)
+  set_tool_communication(False, 115200, 0, 1, 1.5, 3.5)
+  set_tool_output_mode(0)
+  set_tool_digital_output_mode(0, 1)
+  set_tool_digital_output_mode(1, 1)
+  set_tool_voltage(0)
+  set_standard_analog_input_domain(0, 1)
+  set_standard_analog_input_domain(1, 1)
+  set_tool_analog_input_domain(0, 1)
+  set_tool_analog_input_domain(1, 1)
+  set_analog_outputdomain(0, 0)
+  set_analog_outputdomain(1, 0)
+  set_input_actions_to_default()
+  set_gravity([0.0, 0.0, 9.82])
+  set_tcp(p[0.0,0.0,0.07,0.0,0.0,0.0])
+  global Point_1=p[-0.7000177571699909,0.8501730937646093,0.08367450418070861,0.0,0.0,0.0]
+  step_count_172a5fac_e707_43e8_88d8_af57333b8aeb = 0.0
+  thread Step_Counter_Thread_c60379ee_5c4e_48a2_8da7_93cbf3190aea():
+    while (True):
+      step_count_172a5fac_e707_43e8_88d8_af57333b8aeb = step_count_172a5fac_e707_43e8_88d8_af57333b8aeb + 1.0
+      sync()
+    end
+  end
+  run Step_Counter_Thread_c60379ee_5c4e_48a2_8da7_93cbf3190aea()
+  global Waypoint_3_p=p[-.510005958074, .387185376853, .983667883759, .000078082516, .000009212365, -.000046327076]
+  global Waypoint_3_q=[-0.9222276846515101, -0.09270520628009038, -1.678085207939148, 0.19984452306713862, 1.5668710470199585, 2.495680809020996]
+  $ 1 "BeforeStart"
+  $ 2 "Script: Feature.script"
+  ####
+  ####in Robotics.script by SBA
+  # convert from rotation matrix to rotation vector
+  ####
+  def rotmat2rotvec(rotmat):
+  
+    # array to matrix
+    r11 = rotmat[0]
+    r21 = rotmat[1]
+    r31 = rotmat[2]
+    r12 = rotmat[3]
+    r22 = rotmat[4]
+    r32 = rotmat[5]
+    r13 = rotmat[6]
+    r23 = rotmat[7]
+    r33 = rotmat[8]
+  
+    # rotation matrix to rotation vector
+    theta = acos((r11+r22+r33-1)/2)
+    sth = sin(theta)
+  
+    if ( (theta > d2r(179.99)) or (theta < d2r(-179.99)) ):
+      theta = d2r(180)
+      if (r21 < 0):
+        if (r31 < 0):
+          ux = sqrt((r11+1)/2)
+          uy = -sqrt((r22+1)/2)
+          uz = -sqrt((r33+1)/2)
+        else:
+          ux = sqrt((r11+1)/2)
+          uy = -sqrt((r22+1)/2)
+          uz = sqrt((r33+1)/2)
+        end
+      else:
+        if (r31 < 0):
+          ux = sqrt((r11+1)/2)
+          uy = sqrt((r22+1)/2)
+          uz = -sqrt((r33+1)/2)
+        else:
+          ux = sqrt((r11+1)/2)
+          uy = sqrt((r22+1)/2)
+          uz = sqrt((r33+1)/2)
+        end
+      end
+    else:
+      ux = (r32-r23)/(2*sth)
+      uy = (r13-r31)/(2*sth)
+      uz = (r21-r12)/(2*sth)
+    end
+  
+    rotvec = [(theta*ux),(theta*uy),(theta*uz)]
+  
+    return rotvec
+  end
+  ####
+  #####in Robotics.script by SBA
+  # cross product of two vectors u and v
+  ####
+  def cross_product(u, v):
+  
+    u1 = u[0]
+    u2 = u[1]
+    u3 = u[2]
+    v1 = v[0]
+    v2 = v[1]
+    v3 = v[2]
+  
+    s = [ (u2*v3-u3*v2), (u3*v1-u1*v3), (u1*v2-u2*v1) ]
+  
+    return s
+  end
+  ####
+  ## Line Feature를 생성 합니다
+  ## Y 좌표계 사용 용도
+  def get_feature_Line(p1, p2):
+  
+    d1 = [ p1[0], p1[1], p1[2] ]
+    d2 = [ p2[0]-p1[0], p2[1]-p1[1], p2[2]-p1[2] ]
+  
+    dx = cross_product(d1, d2)
+  
+    temp = norm(d2)
+    uy = [ d2[0]/temp, d2[1]/temp, d2[2]/temp ]
+    temp = norm(dx)
+    ux = [ dx[0]/temp, dx[1]/temp, dx[2]/temp ]
+  
+    uz = cross_product(ux, uy)
+  
+    #Z
+    #rotmat = [ uz[0], uz[1], uz[2], ux[0], ux[1], ux[2], uy[0], uy[1], uy[2] ]
+    #Y
+    rotmat = [ ux[0], ux[1], ux[2], uy[0], uy[1], uy[2], uz[0], uz[1], uz[2] ]
+    #X
+    #rotmat = [ uy[0], uy[1], uy[2], uz[0], uz[1], uz[2], ux[0], ux[1], ux[2] ]
+  
+    rotvec = rotmat2rotvec(rotmat)
+  
+    feature_plane = p[ p1[0], p1[1], p1[2], rotvec[0], rotvec[1], rotvec[2] ]
+  
+    return feature_plane
+  end
+  ## WP1,2 간의 수직 거리를 반환 합니다
+  ## 최저 거리가 구해짐
+  ## Pose_dist는 오리엔테이션을 고려한 거리값이 구해짐
+  def dis_vertical(p1,p2):
+    line_F = get_feature_Line(p1, p2)
+    return line_F[1]
+  end
+  
+  ## WP1의 위치에서 WP2 을 수직으로 바라보는 위치의 결과를 반환 합니다.
+  def pose_vertical(p1,p2):
+    line_F = get_feature_Line(p1, p2)
+    line_F = pose_trans(line_F,p[0,0,0,d2r(-90),0,0])
+    return pose_trans(line_F,p[0,0,0,0,0,d2r(180)])
+  end
+  
+  ## same as changing feature in Move command
+  ## Set offset into Plane and move position by it
+  ## 플레인에 오프셋을 먹인 후 포즈를 이동 합니다.
+  def plane_offset(fun_pose,p_offset,fun_plane=p[0,0,0,0,0,0]):
+    fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+    fun_plane = pose_trans(fun_plane,p[p_offset[0],p_offset[1],p_offset[2],0,0,0])
+    fun_p_result = pose_trans(pose_trans(fun_plane,p[0,0,0,p_offset[3],p_offset[4],p_offset[5]]),fun_p_feature)
+    return fun_p_result
+  end
+  
+  ## Move pose by offset of fun_plane (RPY)
+  ## 플레인 기준으로 오프셋을 얻은 후 오프셋 만큼 포즈를 이동합니다.
+  ## Plane_offset 과의 차이
+  ## Plane_offset은 Plane을 먼저 변경 하고 오프셋 적용
+  ## Feature_offset은 기존 Plane 대비 Offset을 포즈에 적용
+  ## Plane_offset은 이동명령어에서 Plane 기준으로 티칭을 해놓고 Plane을 변경해서 이동하라고 한 것과 결과가 같음
+  ## Feature_Offset은 fun_pose 위치에서 이동탭을 들어가고 Plane 좌표계 기준으로 offset 만큼 더해서 움직이라고 하면 결과가 같음.
+  def feature_offset(fun_pose,fun_offset,fun_plane=p[0,0,0,0,0,0]):
+    fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+    fun_offrot = rotvec2rpy([fun_p_feature[3],fun_p_feature[4],fun_p_feature[5]])
+    fun_offset = p[fun_offset[0],fun_offset[1],fun_offset[2],fun_offrot[0]+fun_offset[3],fun_offrot[1]+fun_offset[4],fun_offrot[2]+fun_offset[5]]
+    fun_offset_p = p[fun_offset[0],fun_offset[1],fun_offset[2],0,0,0]
+    fun_offrpy_rot = rpy2rotvec([fun_offset[3],fun_offset[4],fun_offset[5]])
+    fun_offset_rot = p[0,0,0,fun_offrpy_rot[0],fun_offrpy_rot[1],fun_offrpy_rot[2]]
+    fun_cal_p = pose_trans(fun_plane,pose_trans(fun_offset_p,fun_p_feature))
+    fun_cal_rot = pose_trans(fun_plane,fun_offset_rot)
+    result_cal = p[fun_cal_p[0],fun_cal_p[1],fun_cal_p[2],fun_cal_rot[3],fun_cal_rot[4],fun_cal_rot[5]]
+    return result_cal
+  end
+  ## Plane 기준 현재 위치 값을 반환 합니다.
+  def get_feature_pose(fun_pose,fun_plane=p[0,0,0,0,0,0]):
+    fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+    return fun_p_feature
+  end
+  ## 툴 좌표계 기준 오프셋을 줍니다. (RPY)
+  ## Pose_trans와의 차이는 이동탭에서 툴좌표계 기준으로 Offset 만큼 움직이라고 한 것과 같음
+  ## 참고로 Pose_trans은 이동탭에서 이동하란 것과 결과가 다름
+  def feature_tool_offset(fun_pose,fun_offset):
+    fun_pose_p = p[fun_pose[0],fun_pose[1],fun_pose[2],0,0,0]
+    fun_pose_rot = p[0,0,0,fun_pose[3],fun_pose[4],fun_pose[5]]
+    fun_plane = pose_trans((fun_pose_rot),fun_pose_p)
+    fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+    fun_offrot = rotvec2rpy([fun_p_feature[3],fun_p_feature[4],fun_p_feature[5]])
+    fun_offset = p[fun_offset[0],fun_offset[1],fun_offset[2],fun_offrot[0]+fun_offset[3],fun_offrot[1]+fun_offset[4],fun_offrot[2]+fun_offset[5]]
+    fun_offset_p = p[fun_offset[0],fun_offset[1],fun_offset[2],0,0,0]
+    fun_offrpy_rot = rpy2rotvec([fun_offset[3],fun_offset[4],fun_offset[5]])
+    fun_offset_rot = p[0,0,0,fun_offrpy_rot[0],fun_offrpy_rot[1],fun_offrpy_rot[2]]
+    fun_cal_p = pose_trans(fun_plane,pose_trans(fun_offset_p,fun_p_feature))
+    fun_cal_rot = pose_trans(fun_plane,fun_offset_rot)
+    result_cal = p[fun_cal_p[0],fun_cal_p[1],fun_cal_p[2],fun_cal_rot[3],fun_cal_rot[4],fun_cal_rot[5]]
+    return result_cal
+  end
+  
+  def base_move(x_mm,y_mm,z_mm,rx,ry,rz,Time=0.02,Lookahead_time=0.05,Gain=300):
+    get_cp=get_actual_tcp_pose()
+    target_pose = pose_add(get_cp,p[x_mm/1000,y_mm/1000,z_mm/1000,d2r(rx),d2r(ry),d2r(rz)])
+    servoj(get_inverse_kin(target_pose),0,0,Time,Lookahead_time,Gain)
+  end
+  
+  def tool_move(x_mm,y_mm,z_mm,rx,ry,rz,Time=0.02,Lookahead_time=0.05,Gain=300):
+    get_cp=get_actual_tcp_pose()
+    target_pose = feature_tool_offset(get_cp,p[x_mm/1000,y_mm/1000,z_mm/1000,d2r(rx),d2r(ry),d2r(rz)])
+    servoj(get_inverse_kin(target_pose),0,0,Time,Lookahead_time,Gain)
+  end
+  
+  def tcp_from_register(tcp_data):
+      tcp_i = 0
+      while(tcp_i<=5):
+          if (tcp_data[tcp_i] > 32768):
+              tcp_data[tcp_i] = tcp_data[tcp_i] - 65535
+          end
+  
+          if(tcp_i<3): #x,y,z
+              tcp_data[tcp_i] = tcp_data[tcp_i]/10000
+          else: #rx, ry, rz
+              tcp_data[tcp_i] = tcp_data[tcp_i]/1000
+          end
+          tcp_i = tcp_i + 1
+      end
+      return tcp_data
+  end
+  
+  def tcp_to_register(tcp_data):
+      tcp_i = 0
+      while(tcp_i<=5):
+          if(tcp_i<3): #x,y,z
+              tcp_data[tcp_i] = floor(tcp_data[tcp_i]*10000)
+          else: #rx, ry, rz
+              tcp_data[tcp_i] = floor(tcp_data[tcp_i]*1000)
+          end
+  
+          if (tcp_data[tcp_i] < 0):
+              tcp_data[tcp_i] = tcp_data[tcp_i] + 65535
+          end
+          tcp_i = tcp_i + 1
+      end
+      return tcp_data
+  end
+  
+  def bits_merge(MSB,LSB):
+    MSB = (MSB*2*2*2*2*2*2*2*2*2*2*2*2*2*2*2*2)
+    return MSB + LSB
+  end
+  
+  def bits_devide(g_val):
+    LSB = (g_val%65536)
+    MSB = floor(g_val/65536)
+    return [LSB,MSB]
+  end
+  
+  def modbus_ex(ipaddr):
+    modbus_add_signal(ipaddr, 255, 128, 2, "R1_x", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 129, 2, "R1_y", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 130, 2, "R1_z", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 131, 2, "R1_rx", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 132, 2, "R1_ry", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 133, 2, "R1_rz", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+  end
+  
+  
+  def modbus_tcp(ipaddr):
+    modbus_add_signal(ipaddr, 255, 400, 2, "R1_x", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 401, 2, "R1_y", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 402, 2, "R1_z", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 403, 2, "R1_rx", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 404, 2, "R1_ry", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+    modbus_add_signal(ipaddr, 255, 405, 2, "R1_rz", False)
+    modbus_set_signal_update_frequency("R1_x", 500)
+  end
+  
+  def modbus_get_data_tcp(r1_tcp):
+    R1_x = modbus_get_signal_status("R1_x")
+    R1_y = modbus_get_signal_status("R1_y")
+    R1_z = modbus_get_signal_status("R1_z")
+    R1_rx = modbus_get_signal_status("R1_rx")
+    R1_ry = modbus_get_signal_status("R1_ry")
+    R1_rz = modbus_get_signal_status("R1_rz")
+    g_data = tcp_from_register(p[R1_x,R1_y,R1_z,R1_rx,R1_ry,R1_rz])
+    return get_feature_pose(g_data,r1_tcp)
+  end
+  
+  def modbus_get_data():
+    R1_x = modbus_get_signal_status("R1_x")
+    R1_y = modbus_get_signal_status("R1_y")
+    R1_z = modbus_get_signal_status("R1_z")
+    R1_rx = modbus_get_signal_status("R1_rx")
+    R1_ry = modbus_get_signal_status("R1_ry")
+    R1_rz = modbus_get_signal_status("R1_rz")
+    return p[R1_x,R1_y,R1_z,R1_rx,R1_ry,R1_rz]
+  end
+  
+  def servo_move(servo_target,servo_speed=100):
+    system_bus = 2
+    servo_cp = get_actual_tcp_pose()
+    if ( pose_dist (servo_cp, servo_target)>0.0002 ):
+        servoj(get_inverse_kin(servo_target),t=system_bus/1000,lookahead_time=0.18,gain=100)
+    end
+  end
+  
+  def servo_move2(servo_target,servo_speed=100):
+    system_bus = 2
+    servo_cp = get_actual_tcp_pose()
+    if ( pose_dist (servo_cp, servo_target)>0.0002 ):
+      global servo_dist= pose_dist (servo_cp, servo_target)
+      global servo_pt=ceil(servo_dist*1000/(system_bus*servo_speed/1000))
+      global servo_t=0
+      while (servo_t<servo_pt):
+        servo_tp= interpolate_pose (servo_cp,servo_target,servo_t/servo_pt)
+        servoj(get_inverse_kin(servo_tp),t=system_bus/1000,lookahead_time=0.18,gain=100)
+        servo_t=servo_t+1
+      end
+    end
+  end
+  $ 3 "modbus_tcp('192.168.0.31')"
+  modbus_tcp("192.168.0.31")
+  $ 4 "MoveJ"
+  $ 5 "Waypoint_3" "breakAfter"
+  movej(get_inverse_kin(Waypoint_3_p, qnear=Waypoint_3_q), a=1.3962634015954636, v=1.0471975511965976)
+  while (True):
+    $ 6 "Robot Program"
+    $ 8 "var_1≔p[0.507,0.40325,0.98358,0,0,0]"
+    global var_1=p[0.507,0.40325,0.98358,0,0,0]
+    $ 9 "get_r1_cp≔modbus_get_data_tcp(var_1)"
+    global get_r1_cp=modbus_get_data_tcp(var_1)
+    $ 10 "cp_register≔pose_trans(Waypoint_3, get_r1_cp)"
+    global cp_register= pose_trans (Waypoint_3_p, get_r1_cp)
+    $ 11 "servo_move(cp_register)"
+    servo_move(cp_register)
+  end
+end

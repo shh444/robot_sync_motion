@@ -1,0 +1,22 @@
+ 프로그램
+   로봇 프로그램
+     MoveJ
+       Home_pos
+     MoveJ
+       P1_up
+     MoveL
+       P1
+     기다림: 0.75
+     MoveL
+       P1_up
+     지정 DO[4]=HI:Pulse 0.5
+     MoveJ
+       P2_up
+     MoveJ
+       P2
+     기다림: 0.75
+     MoveL
+       P2_up
+     지정 DO[5]=HI:Pulse 0.5
+     MoveJ
+       Home_pos

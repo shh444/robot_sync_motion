@@ -1,0 +1,624 @@
+def P210928_gwkia_develop_04():
+  set_tool_communication(True, 1000000, 2, 1, 1.5, 3.5)
+  set_tool_output_mode(0)
+  set_tool_digital_output_mode(0, 1)
+  set_tool_digital_output_mode(1, 1)
+  set_tool_voltage(24)
+  step_count_df3f5f2c_d262_45ce_b557_ee8862d922af = 0.0
+  thread Step_Counter_Thread_46a1a654_06b0_4bf2_8c8a_fba4f4c37f4c():
+    while (True):
+      step_count_df3f5f2c_d262_45ce_b557_ee8862d922af = step_count_df3f5f2c_d262_45ce_b557_ee8862d922af + 1.0
+      sync()
+    end
+  end
+  run Step_Counter_Thread_46a1a654_06b0_4bf2_8c8a_fba4f4c37f4c()
+  set_target_payload(3.630000, [0.003000, 0.001000, 0.071000], [0.013198, 0.013198, 0.013198, 0.000000, 0.000000, 0.000000])
+  set_gravity([0.0, 0.0, 9.82])
+  set_standard_analog_input_domain(0, 1)
+  set_standard_analog_input_domain(1, 1)
+  set_tool_analog_input_domain(0, 1)
+  set_tool_analog_input_domain(1, 1)
+  set_analog_outputdomain(0, 0)
+  set_analog_outputdomain(1, 0)
+  set_input_actions_to_default()
+  set_tcp(p[0.0,0.0,0.0,0.0,0.0,0.0])
+  set_safety_mode_transition_hardness(1)
+  global i_cnt_pad_2=2
+  global i_cnt_pad_1=0
+  global i_Write_Value=[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+  global i_Read_Value=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  # begin: URCap Installation Node
+  #   Source: OnRobot, 5.10.1, OnRobot A/S
+  #   Type: OnRobot 설정
+  # end: URCap Installation Node
+  global Home_pos_p=p[-1.043018633409, .040610177221, .648312954844, -2.574521893784, -1.478726442229, .066777957393]
+  global Home_pos_q=[-0.19828635851015264, -1.0085743826678772, 0.9311273733722132, -1.6401783428587855, -1.6773164908038538, 0.32663553953170776]
+  global pFilmPickup_p=p[1.234922355246, -.213406581939, .353125904187, 2.216021097755, -2.216890146430, -.017271047926]
+  global pFilmPickup_q=[-0.03193408647646123, -2.693674226800436, -0.40329110622406006, -1.6285091839232386, 1.5640778541564941, -0.03142673174013311]
+  global pFilmPick_p=p[1.234929822879, -.213424567950, .353130860940, 2.216017525264, -2.216904731285, -.017203356453]
+  global pFilmPick_q=[-0.03194600740541631, -2.6936985454955042, -0.4032421410083771, -1.6284972629942835, 1.5640535354614258, -0.03143054643739873]
+  global p_film_door_app_p=p[1.234949434421, -.213346914057, .353117801515, 2.216130883096, -2.216905042673, -.017235513078]
+  global p_film_door_app_q=[-0.03188974062074834, -2.6937061748900355, -0.40325844287872314, -1.6284328899779261, 1.5641264915466309, -0.031426254902974904]
+  global p_dr_touchup_p=p[1.234951018830, -.213373700522, .353068762431, 2.216097071727, -2.216852413727, -.017300813088]
+  global p_dr_touchup_q=[-0.03190976778139287, -2.693758626977438, -0.40322619676589966, -1.6284848652281703, 1.564110517501831, -0.03145438829530889]
+  global p_dr_touchdown_p=p[1.234945450028, -.213398285797, .353017590656, 2.216015343136, -2.216867544520, -.017378317211]
+  global p_dr_touchdown_q=[-0.031929794942037404, -2.6937786541380824, -0.40326234698295593, -1.6284967861571253, 1.564110517501831, -0.03143054643739873]
+  global p_dr_p1_p=p[1.234930537292, -.213408359820, .353124813988, 2.216060157606, -2.216920931076, -.017254765589]
+  global p_dr_p1_q=[-0.03193790117372686, -2.6936899624266566, -0.4032706618309021, -1.628472467462057, 1.5641064643859863, -0.03143483797182256]
+  global p_dr_p2_p=p[1.234925636995, -.213414703200, .353093548886, 2.215977688624, -2.216873733120, -.017276359220]
+  global p_dr_p2_q=[-0.03193790117372686, -2.6937018833556117, -0.4032868444919586, -1.628517290154928, 1.564049482345581, -0.03141814867128545]
+  def subIOTest():
+    $ 40 "subIOTest" "noBreak"
+    $ 41 "var_3≔i_Read_Value[26]"
+    global var_3=i_Read_Value[26]
+    $ 42 "cnt_j1≔16"
+    global cnt_j1=16
+    $ 43 "Loop cnt_j1<34"
+    while (cnt_j1<34):
+      $ 44 "i_Write_Value[cnt_j1]=0"
+      i_Write_Value[cnt_j1]=0
+      $ 45 "cnt_j1=cnt_j1+1"
+      cnt_j1=cnt_j1+1
+    end
+    $ 46 "tIO_num≔'Select_IO'"
+    global tIO_num=request_integer_from_primary_client("Select_IO")
+    $ 47 "Switch tIO_num"
+    switch_1 = tIO_num
+    $ 48 "Case 1"
+    if (1 == switch_1):
+      $ 49 "Upper Film Cyl L Down"
+      $ 50 "i_Write_Value[17]=1"
+      i_Write_Value[17]=1
+      $ 51 "Wait i_Read_Value[17]≟1"
+      while (not(i_Read_Value[17] == 1)):
+        sync()
+      end
+      $ 52 "Popup: Upper Film Cyl L Down Test"
+      popup("Upper Film Cyl L Down Test", "메시지", False, False, blocking=True)
+      $ 53 "i_Write_Value[17]=0"
+      i_Write_Value[17]=0
+    elif (2 == switch_1):
+      $ 54 "Case 2"
+      $ 55 "Upper Film Cyl R Down"
+      $ 56 "i_Write_Value[19]=1"
+      i_Write_Value[19]=1
+      $ 57 "Wait i_Read_Value[19]≟1"
+      while (not(i_Read_Value[19] == 1)):
+        sync()
+      end
+      $ 58 "Popup: Upper_Cyl R Down Test"
+      popup("Upper_Cyl R Down Test", "메시지", False, False, blocking=True)
+      $ 59 "i_Write_Value[19]=0"
+      i_Write_Value[19]=0
+    elif (3 == switch_1):
+      $ 60 "Case 3"
+      $ 61 "Upper Film Cyl L Up"
+      $ 62 "i_Write_Value[16]=1"
+      i_Write_Value[16]=1
+      $ 63 "Wait i_Read_Value[16]≟1"
+      while (not(i_Read_Value[16] == 1)):
+        sync()
+      end
+      $ 64 "Popup: Upper Film Cyl L Up Test"
+      popup("Upper Film Cyl L Up Test", "메시지", False, False, blocking=True)
+      $ 65 "i_Write_Value[16]=0"
+      i_Write_Value[16]=0
+    elif (4 == switch_1):
+      $ 66 "Case 4"
+      $ 67 "Upper Film Cyl R Up"
+      $ 68 "i_Write_Value[18]=1"
+      i_Write_Value[18]=1
+      $ 69 "Wait i_Read_Value[18]≟1"
+      while (not(i_Read_Value[18] == 1)):
+        sync()
+      end
+      $ 70 "Popup: Upper Film Cyl R Up Test"
+      popup("Upper Film Cyl R Up Test", "메시지", False, False, blocking=True)
+      $ 71 "i_Write_Value[18]=0"
+      i_Write_Value[18]=0
+    elif (5 == switch_1):
+      $ 72 "Case 5"
+      $ 73 "Upper Film Cyl Vacuum 1s"
+      $ 74 "i_Write_Value[20]=1"
+      i_Write_Value[20]=1
+      $ 75 "Wait i_Read_Value[20]≟1"
+      while (not(i_Read_Value[20] == 1)):
+        sync()
+      end
+      $ 76 "Popup: Upper_Cyl Vacuum Test"
+      popup("Upper_Cyl Vacuum Test", "메시지", False, False, blocking=True)
+      $ 77 "Wait: 1.0"
+      sleep(1.0)
+      $ 78 "i_Write_Value[20]=0"
+      i_Write_Value[20]=0
+      $ 79 "Wait i_Read_Value[20]≟0"
+      while (not(i_Read_Value[20] == 0)):
+        sync()
+      end
+    elif (6 == switch_1):
+      $ 80 "Case 6"
+      $ 81 "Lower Film Off"
+      $ 82 "i_Write_Value[22]=1"
+      i_Write_Value[22]=1
+      $ 83 "Wait i_Read_Value[22]≟1"
+      while (not(i_Read_Value[22] == 1)):
+        sync()
+      end
+      $ 84 "Popup: Lower Film Off"
+      popup("Lower Film Off", "메시지", False, False, blocking=True)
+      $ 85 "i_Write_Value[22]=0"
+      i_Write_Value[22]=0
+    elif (7 == switch_1):
+      $ 86 "Case 7"
+      $ 87 "ACT Clamp"
+      $ 88 "i_Write_Value[32]=0"
+      i_Write_Value[32]=0
+      $ 89 "i_Write_Value[31]=1"
+      i_Write_Value[31]=1
+      $ 90 "Wait i_Read_Value[31]≟1"
+      while (not(i_Read_Value[31] == 1)):
+        sync()
+      end
+      $ 91 "Popup: ACT Clamp"
+      popup("ACT Clamp", "메시지", False, False, blocking=True)
+      $ 92 "i_Write_Value[31]=0"
+      i_Write_Value[31]=0
+    elif (8 == switch_1):
+      $ 93 "Case 8"
+      $ 94 "ACT Unclamp"
+      $ 95 "i_Write_Value[31]=0"
+      i_Write_Value[31]=0
+      $ 96 "i_Write_Value[32]=1"
+      i_Write_Value[32]=1
+      $ 97 "i_Write_Value[33]=1"
+      i_Write_Value[33]=1
+      $ 98 "Wait i_Read_Value[32]≟1"
+      while (not(i_Read_Value[32] == 1)):
+        sync()
+      end
+      $ 99 "Popup: ACT Unclamp"
+      popup("ACT Unclamp", "메시지", False, False, blocking=True)
+      $ 100 "i_Write_Value[32]=0"
+      i_Write_Value[32]=0
+      $ 101 "i_Write_Value[33]=0"
+      i_Write_Value[33]=0
+    elif (9 == switch_1):
+      $ 102 "Case 9"
+      $ 103 "Upper Emblem1 Vacuum 1s"
+      $ 104 "i_Write_Value[24]=1"
+      i_Write_Value[24]=1
+      $ 105 "Wait i_Read_Value[24]≟1"
+      while (not(i_Read_Value[24] == 1)):
+        sync()
+      end
+      $ 106 "Popup: Upper Emblem1 Vac Test"
+      popup("Upper Emblem1 Vac Test", "메시지", False, False, blocking=True)
+      $ 107 "Wait: 1.0"
+      sleep(1.0)
+      $ 108 "i_Write_Value[24]=0"
+      i_Write_Value[24]=0
+      $ 109 "Wait i_Read_Value[24]≟0"
+      while (not(i_Read_Value[24] == 0)):
+        sync()
+      end
+    elif (10 == switch_1):
+      $ 110 "Case 10"
+      $ 111 "Upper Emblem2 Vacuum 1s"
+      $ 112 "i_Write_Value[25]=1"
+      i_Write_Value[25]=1
+      $ 113 "Wait i_Read_Value[25]≟1"
+      while (not(i_Read_Value[25] == 1)):
+        sync()
+      end
+      $ 114 "Popup: Upper Emblem2 Vacuum Test"
+      popup("Upper Emblem2 Vacuum Test", "메시지", False, False, blocking=True)
+      $ 115 "Wait: 1.0"
+      sleep(1.0)
+      $ 116 "i_Write_Value[25]=0"
+      i_Write_Value[25]=0
+      $ 117 "Wait i_Read_Value[25]≟0"
+      while (not(i_Read_Value[25] == 0)):
+        sync()
+      end
+    elif (11 == switch_1):
+      $ 118 "Case 11"
+      $ 119 "Upper Emblem3 Vacuum 1s"
+      $ 120 "i_Write_Value[26]=1"
+      i_Write_Value[26]=1
+      $ 121 "Wait i_Read_Value[26]≟1"
+      while (not(i_Read_Value[26] == 1)):
+        sync()
+      end
+      $ 122 "Popup: Upper Emblem3 Vacuum Test"
+      popup("Upper Emblem3 Vacuum Test", "메시지", False, False, blocking=True)
+      $ 123 "Wait: 1.0"
+      sleep(1.0)
+      $ 124 "i_Write_Value[26]=0"
+      i_Write_Value[26]=0
+      $ 125 "Wait i_Read_Value[26]≟0"
+      while (not(i_Read_Value[26] == 0)):
+        sync()
+      end
+    elif (12 == switch_1):
+      $ 126 "Case 12"
+      $ 127 "Lower Emblem 1 Off"
+      $ 128 "i_Write_Value[27]=1"
+      i_Write_Value[27]=1
+      $ 129 "Popup: Lower Emblem 1 Off"
+      popup("Lower Emblem 1 Off", "메시지", False, False, blocking=True)
+      $ 130 "Wait i_Read_Value[27]≟1"
+      while (not(i_Read_Value[27] == 1)):
+        sync()
+      end
+      $ 131 "i_Write_Value[27]=0"
+      i_Write_Value[27]=0
+    elif (13 == switch_1):
+      $ 132 "Case 13"
+      $ 133 "Lower Emblem 2 Off"
+      $ 134 "i_Write_Value[28]=1"
+      i_Write_Value[28]=1
+      $ 135 "Popup: Lower Emblem 2 Off"
+      popup("Lower Emblem 2 Off", "메시지", False, False, blocking=True)
+      $ 136 "Wait i_Read_Value[28]≟1"
+      while (not(i_Read_Value[28] == 1)):
+        sync()
+      end
+      $ 137 "i_Write_Value[28]=0"
+      i_Write_Value[28]=0
+    elif (14 == switch_1):
+      $ 138 "Case 14"
+      $ 139 "Lower Emblem 3 Off"
+      $ 140 "i_Write_Value[29]=1"
+      i_Write_Value[29]=1
+      $ 141 "Popup: Lower Emblem 3 Off"
+      popup("Lower Emblem 3 Off", "메시지", False, False, blocking=True)
+      $ 142 "Wait i_Read_Value[29]≟1"
+      while (not(i_Read_Value[29] == 1)):
+        sync()
+      end
+      $ 143 "i_Write_Value[29]=0"
+      i_Write_Value[29]=0
+    end
+  end
+  def sub_chg_emblem():
+    $ 144 "sub_chg_emblem" "noBreak"
+    $ 145 "Wait: 0.1"
+    sleep(0.1)
+    $ 146 "Wait tGovern_Emblem≠0"
+    while (not(tGovern_Emblem != 0)):
+      sync()
+    end
+  end
+  def sub_chg_film():
+    $ 147 "sub_chg_film" "noBreak"
+    $ 148 "Wait: 0.1"
+    sleep(0.1)
+  end
+  def sub_attach_emblem():
+    $ 149 "sub_attach_emblem" "noBreak"
+    $ 150 "Wait: 0.1"
+    sleep(0.1)
+  end
+  def sub_attach_flim():
+    $ 151 "sub_attach_flim" "noBreak"
+    $ 152 "Wait: 0.1"
+    sleep(0.1)
+    $ 153 "MoveJ"
+    $ 154 "Home_pos" "breakAfter"
+    movej(get_inverse_kin(Home_pos_p, qnear=Home_pos_q), a=1.3962634015954636, v=1.0471975511965976)
+    $ 155 "DownCylLR"
+    $ 156 "If i_Read_Value[17]≠1 and i_Read_Value[19]≠1"
+    if (i_Read_Value[17] != 1  and  i_Read_Value[19] != 1):
+      $ 157 "i_Write_Value[17]=1"
+      i_Write_Value[17]=1
+      $ 158 "i_Write_Value[19]=1"
+      i_Write_Value[19]=1
+      $ 159 "Wait i_Read_Value[17]≟1 and i_Read_Value[19]≟1"
+      while (not(i_Read_Value[17] == 1  and  i_Read_Value[19] == 1)):
+        sync()
+      end
+      $ 160 "i_Write_Value[17]=0"
+      i_Write_Value[17]=0
+      $ 161 "i_Write_Value[19]=0"
+      i_Write_Value[19]=0
+    end
+    $ 163 "MoveJ"
+    $ 164 "pFilmPickup" "breakAfter"
+    movej(get_inverse_kin(pFilmPickup_p, qnear=pFilmPickup_q), a=1.3962634015954636, v=1.0471975511965976)
+    $ 165 "MoveL"
+    $ 166 "pFilmPick" "breakAfter"
+    movel(pFilmPick_p, a=1.2, v=0.25)
+    $ 167 "Pick Film"
+    $ 168 "i_Write_Value[20]=1"
+    i_Write_Value[20]=1
+    $ 170 "Wait i_Read_Value[20]≟1"
+    while (not(i_Read_Value[20] == 1)):
+      sync()
+    end
+    $ 173 "Wait: 0.5"
+    sleep(0.5)
+    $ 174 "MoveL"
+    $ 175 "pFilmPickup" "breakAfter"
+    movel(pFilmPickup_p, a=1.2, v=0.25)
+    $ 176 "UpCylLR"
+    $ 177 "i_Write_Value[16]=1"
+    i_Write_Value[16]=1
+    $ 178 "i_Write_Value[18]=1"
+    i_Write_Value[18]=1
+    $ 179 "Wait i_Read_Value[16]≟1 and i_Read_Value[18]≟1"
+    while (not(i_Read_Value[16] == 1  and  i_Read_Value[18] == 1)):
+      sync()
+    end
+    $ 180 "i_Write_Value[16]=0"
+    i_Write_Value[16]=0
+    $ 181 "i_Write_Value[18]=0"
+    i_Write_Value[18]=0
+    $ 182 "tUnderFilmOff= True "
+    tUnderFilmOff=  True
+    $ 183 "MoveJ"
+    $ 184 "p_film_door_app" "breakAfter"
+    movej(get_inverse_kin(p_film_door_app_p, qnear=p_film_door_app_q), a=1.3962634015954636, v=1.0471975511965976)
+    $ 185 "p_dr_touchup" "breakAfter"
+    movej(get_inverse_kin(p_dr_touchup_p, qnear=p_dr_touchup_q), a=1.3962634015954636, v=1.0471975511965976)
+    $ 186 "MoveL"
+    $ 187 "p_dr_touchdown" "breakAfter"
+    movel(p_dr_touchdown_p, a=1.2, v=0.25)
+    $ 188 "MoveL"
+    $ 189 "p_dr_p1" "breakAfter"
+    movel(p_dr_p1_p, a=1.2, v=0.25)
+    $ 190 "p_dr_p2" "breakAfter"
+    movel(p_dr_p2_p, a=1.2, v=0.25)
+    $ 191 "Put Flim"
+    $ 192 "i_Write_Value[20]=0"
+    i_Write_Value[20]=0
+    $ 194 "Wait i_Read_Value[20]≟0"
+    while (not(i_Read_Value[20] == 0)):
+      sync()
+    end
+    $ 195 "Wait: 0.5"
+    sleep(0.5)
+    $ 196 "MoveL"
+    $ 197 "p_dr_touchup" "breakAfter"
+    movel(p_dr_touchup_p, a=1.2, v=0.25)
+    $ 198 "MoveJ"
+    $ 199 "p_film_door_app" "breakAfter"
+    movej(get_inverse_kin(p_film_door_app_p, qnear=p_film_door_app_q), a=1.3962634015954636, v=1.0471975511965976)
+    $ 200 "Home_pos" "breakAfter"
+    movej(get_inverse_kin(Home_pos_p, qnear=Home_pos_q), a=1.3962634015954636, v=1.0471975511965976)
+  end
+  $ 1 "BeforeStart"
+  $ 2 "socket_close()"
+  socket_close()
+  $ 3 "ip_address≔'192.168.0.101'"
+  global ip_address="192.168.0.101"
+  $ 7 "comm_open≔socket_open(ip_address,1000)"
+  global comm_open=socket_open(ip_address,1000)
+  $ 8 "Loop comm_open≟ False "
+  while (comm_open ==   False  ):
+    $ 9 "comm_open≔socket_open(ip_address,1000)"
+    global comm_open=socket_open(ip_address,1000)
+  end
+  $ 10 "tDivision≔65536"
+  global tDivision=65536
+  $ 11 "tDiv2≔256"
+  global tDiv2=256
+  $ 12 "tGovern≔0"
+  global tGovern=0
+  $ 13 "tGovern_Emblem≔0"
+  global tGovern_Emblem=0
+  $ 14 "i_Write_Value[0]=1"
+  i_Write_Value[0]=1
+  $ 15 "i_Write_Value[10]=1"
+  i_Write_Value[10]=1
+  $ 16 "tUnderFilmOff≔ False "
+  global tUnderFilmOff=  False  
+  $ 17 "tIOTest≔ True "
+  global tIOTest=  True  
+  $ 201 "Thread_1"
+  thread Thread_1():
+    while (True):
+      $ 202 "Wait: 0.1"
+      sleep(0.1)
+      $ 203 "tRead_Int≔socket_read_binary_integer(25)"
+      global tRead_Int=socket_read_binary_integer(25)
+      $ 204 "tSize_Int≔size(tRead_Int)"
+      global tSize_Int=size(tRead_Int)
+      $ 205 "If tSize_Int≥25"
+      if (tSize_Int >= 25):
+        $ 206 "cnt_i≔1"
+        global cnt_i=1
+        $ 207 "Loop (cnt_i < tSize_Int) and (cnt_i < 26)"
+        while ((cnt_i < tSize_Int)  and  (cnt_i < 26)):
+          $ 208 "out_index≔(cnt_i-1)*2"
+          global out_index=(cnt_i-1)*2
+          $ 209 "tF≔1.0/tDivision"
+          global tF=1.0/tDivision
+          $ 210 "tF2≔1.0/tDiv2"
+          global tF2=1.0/tDiv2
+          $ 211 "tHi≔floor(tRead_Int[cnt_i]*tF)"
+          global tHi=floor(tRead_Int[cnt_i]*tF)
+          $ 212 "tLow≔tRead_Int[cnt_i]%tDivision"
+          global tLow=tRead_Int[cnt_i]%tDivision
+          $ 213 "tHiHi≔((tHi%tDiv2)*tDiv2)+floor(tHi*tF2)"
+          global tHiHi=((tHi%tDiv2)*tDiv2)+floor(tHi*tF2)
+          $ 214 "tLoLo≔((tLow%tDiv2)*tDiv2)+floor(tLow*tF2)"
+          global tLoLo=((tLow%tDiv2)*tDiv2)+floor(tLow*tF2)
+          $ 215 "i_Read_Value[out_index+1]=tLoLo"
+          i_Read_Value[out_index+1]=tLoLo
+          $ 216 "i_Read_Value[out_index+0]=tHiHi"
+          i_Read_Value[out_index+0]=tHiHi
+          $ 217 "cnt_i=cnt_i+1"
+          cnt_i=cnt_i+1
+        end
+      end
+    end
+  end
+  threadId_Thread_1 = run Thread_1()
+  $ 218 "Thread_2"
+  thread Thread_2():
+    while (True):
+      $ 219 "Wait: 0.2"
+      sleep(0.2)
+      $ 220 "tSize_Int2≔size(i_Write_Value)"
+      global tSize_Int2=size(i_Write_Value)
+      $ 221 "tWrite_Int≔[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]"
+      global tWrite_Int=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+      $ 222 "tF2≔1.0/tDiv2"
+      global tF2=1.0/tDiv2
+      $ 223 "cnt_i2≔0"
+      global cnt_i2=0
+      $ 224 "Loop cnt_i2<(tSize_Int2/2)"
+      while (cnt_i2<(tSize_Int2/2)):
+        $ 225 "in_index≔cnt_i2*2"
+        global in_index=cnt_i2*2
+        $ 226 "tHi2≔i_Write_Value[in_index+1]%tDiv2*tDiv2+floor(i_Write_Value[in_index+1]*tF2)"
+        global tHi2=i_Write_Value[in_index+1]%tDiv2*tDiv2+floor(i_Write_Value[in_index+1]*tF2)
+        $ 227 "tLow2≔(i_Write_Value[in_index+0]%tDiv2*tDiv2+floor(i_Write_Value[in_index+0]*tF2))*tDivision"
+        global tLow2=(i_Write_Value[in_index+0]%tDiv2*tDiv2+floor(i_Write_Value[in_index+0]*tF2))*tDivision
+        $ 230 "tWrite_Int[cnt_i2]=tHi2+tLow2"
+        tWrite_Int[cnt_i2]=tHi2+tLow2
+        $ 231 "cnt_i2=cnt_i2+1"
+        cnt_i2=cnt_i2+1
+      end
+      $ 232 "cnt_i3≔0"
+      global cnt_i3=0
+      $ 233 "Loop cnt_i3<(tSize_Int2/2)"
+      while (cnt_i3<(tSize_Int2/2)):
+        $ 234 "socket_send_int(tWrite_Int[cnt_i3])"
+        socket_send_int(tWrite_Int[cnt_i3])
+        $ 235 "cnt_i3=cnt_i3+1"
+        cnt_i3=cnt_i3+1
+      end
+    end
+  end
+  threadId_Thread_2 = run Thread_2()
+  $ 236 "Thread_3"
+  thread Thread_3():
+    while (True):
+      $ 237 "Wait: 0.01"
+      sleep(0.01)
+      $ 238 "Governer"
+      $ 239 "'Main_Prg selector'"
+      # 'Main_Prg selector'
+      $ 240 "If i_Read_Value[11]≟1"
+      if (i_Read_Value[11] == 1):
+        $ 241 "tGovern=1"
+        tGovern=1
+      else:
+        $ 242 "ElseIf i_Read_Value[12]≟1"
+        if (i_Read_Value[12] == 1):
+          $ 243 "tGovern=2"
+          tGovern=2
+        else:
+          $ 244 "ElseIf i_Read_Value[13]≟1"
+          if (i_Read_Value[13] == 1):
+            $ 245 "tGovern=3"
+            tGovern=3
+          else:
+            $ 246 "ElseIf i_Read_Value[14]≟1"
+            if (i_Read_Value[14] == 1):
+              $ 247 "tGovern=4"
+              tGovern=4
+            else:
+              $ 248 "ElseIf tIOTest≟ True "
+              if (tIOTest ==   True  ):
+                $ 249 "tGovern=5"
+                tGovern=5
+              else:
+                $ 250 "Else" "noBreak"
+                $ 251 "tGovern=0"
+                tGovern=0
+              end
+            end
+          end
+        end
+      end
+      $ 252 "Govern_Emblem"
+      $ 253 "'Emblem Selector'"
+      # 'Emblem Selector'
+      $ 254 "If i_Read_Value[34]≟1"
+      if (i_Read_Value[34] == 1):
+        $ 255 "tGovern_Emblem=1"
+        tGovern_Emblem=1
+      else:
+        $ 256 "ElseIf i_Read_Value[35]≟1"
+        if (i_Read_Value[35] == 1):
+          $ 257 "tGovern_Emblem=2"
+          tGovern_Emblem=2
+        else:
+          $ 258 "ElseIf i_Read_Value[36]≟1"
+          if (i_Read_Value[36] == 1):
+            $ 259 "tGovern_Emblem=3"
+            tGovern_Emblem=3
+          else:
+            $ 260 "Else" "noBreak"
+            $ 261 "tGovern_Emblem=0"
+            tGovern_Emblem=0
+          end
+        end
+      end
+      $ 262 "Under_film_off"
+      $ 263 "If tUnderFilmOff≟ True "
+      if (tUnderFilmOff ==   True  ):
+        $ 264 "i_Write_Value[22]=1"
+        i_Write_Value[22]=1
+        $ 265 "Wait i_Read_Value[22]≟1"
+        while (not(i_Read_Value[22] == 1)):
+          sync()
+        end
+        $ 266 "i_Write_Value[22]=0"
+        i_Write_Value[22]=0
+        $ 267 "tUnderFilmOff≔ False "
+        global tUnderFilmOff=  False  
+      end
+    end
+  end
+  threadId_Thread_3 = run Thread_3()
+  while (True):
+    $ 18 "Robot Program"
+    $ 19 "Wait tGovern≠0"
+    while (not(tGovern != 0)):
+      sync()
+    end
+    $ 20 "Switch tGovern"
+    switch_1 = tGovern
+    $ 21 "Case 1"
+    if (1 == switch_1):
+      $ 22 "Wait: 0.1"
+      sleep(0.1)
+      $ 23 "Call sub_attach_flim"
+      sub_attach_flim()
+    elif (2 == switch_1):
+      $ 24 "Case 2"
+      $ 25 "Wait: 0.1"
+      sleep(0.1)
+      $ 26 "Call sub_attach_emblem"
+      sub_attach_emblem()
+    elif (3 == switch_1):
+      $ 27 "Case 3"
+      $ 28 "Wait: 0.1"
+      sleep(0.1)
+      $ 29 "Call sub_chg_film"
+      sub_chg_film()
+    elif (4 == switch_1):
+      $ 30 "Case 4"
+      $ 31 "Wait: 0.1"
+      sleep(0.1)
+      $ 32 "Call sub_chg_emblem"
+      sub_chg_emblem()
+    elif (5 == switch_1):
+      $ 33 "Case 5"
+      $ 34 "Wait: 0.01"
+      sleep(0.01)
+      $ 35 "Call subIOTest"
+      subIOTest()
+    else:
+      $ 36 "Default Case"
+      $ 37 "Wait: 0.1"
+      sleep(0.1)
+      $ 38 "MoveJ"
+      $ 39 "Home_pos" "breakAfter"
+      movej(get_inverse_kin(Home_pos_p, qnear=Home_pos_q), a=1.3962634015954636, v=1.0471975511965976)
+    end
+  end
+end

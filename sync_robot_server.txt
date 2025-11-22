@@ -1,0 +1,13 @@
+ 프로그램
+   BeforeStart
+     스크립트: Feature.script
+   로봇 프로그램
+     get_cp_point≔get_feature_pose(get_actual_tcp_pose(),포인트_1_const)
+     cp_register≔tcp_to_register(get_cp_point)
+     write_port_register(128,cp_register[0])
+     write_port_register(129,cp_register[1])
+     write_port_register(130,cp_register[2])
+     write_port_register(131,cp_register[3])
+     write_port_register(132,cp_register[4])
+     write_port_register(133,cp_register[5])
+     sync()

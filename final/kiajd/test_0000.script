@@ -1,0 +1,84 @@
+def unnamed():
+  step_count_b61b287b_f5be_43d9_aad4_2386eda46d92 = 0.0
+  thread Step_Counter_Thread_387e6866_381a_4675_9a69_0ee5f3baaeea():
+    while (True):
+      step_count_b61b287b_f5be_43d9_aad4_2386eda46d92 = step_count_b61b287b_f5be_43d9_aad4_2386eda46d92 + 1.0
+      sync()
+    end
+  end
+  run Step_Counter_Thread_387e6866_381a_4675_9a69_0ee5f3baaeea()
+  set_target_payload(0.830000, [0.027000, 0.000000, 0.068000], [0.001128, 0.001128, 0.001128, 0.000000, 0.000000, 0.000000])
+  set_tool_communication(True, 1000000, 2, 1, 1.5, 3.5)
+  set_tool_output_mode(0)
+  set_tool_digital_output_mode(0, 1)
+  set_tool_digital_output_mode(1, 1)
+  set_tool_voltage(0)
+  set_gravity([0.0, 0.0, 9.82])
+  set_tcp(p[0.1855388403960654,-5.290686837335079E-6,0.20138312064302455,0.0,0.5235987755982987,0.0])
+  set_safety_mode_transition_hardness(1)
+  set_standard_analog_input_domain(0, 1)
+  set_standard_analog_input_domain(1, 1)
+  set_tool_analog_input_domain(0, 1)
+  set_tool_analog_input_domain(1, 1)
+  set_analog_outputdomain(0, 0)
+  set_analog_outputdomain(1, 0)
+  set_input_actions_to_default()
+  set_runstate_standard_digital_outputs([4,5])
+  set_runstate_standard_digital_output_to_value(4, 1)
+  set_runstate_standard_digital_output_to_value(5, 1)
+  global i_cnt_pad_2=2
+  global i_cnt_pad_1=0
+  global Home_pos_p=p[-.679064640725, .490241052632, .491124035579, 2.902468548280, -1.202187129424, .000004897253]
+  global Home_pos_q=[-0.8381503264056605, -1.3283451211503525, 1.2897308508502405, -2.054955144921774, -1.5515583197223108, 1.5269138813018799]
+  global P1_up_p=p[-.808613823477, .625774224212, .311848946678, -2.876322296051, 1.193909072347, .089831340868]
+  global P1_up_q=[-0.8325670401202601, -1.0156727594188233, 1.1746819655047815, -2.3159638843932093, -1.5547187964068812, 1.5313100814819336]
+  global P1_p=p[-.808628817209, .625713986726, .211846024304, -2.876356937629, 1.193858279527, .089802156126]
+  global P1_q=[-0.8324468771563929, -0.9752923411181946, 1.2903426329242151, -2.471968790093893, -1.554335896168844, 1.5305789709091187]
+  global P2_up_p=p[-.631855701690, .448998867004, .311806360187, -2.876368999885, 1.193834933269, .089771233010]
+  global P2_up_q=[-0.8485334555255335, -1.4223202925971528, 1.7343977133380335, -2.4686247311034144, -1.5442341009723108, 1.5183393955230713]
+  global P2_p=p[-.631823880111, .448999110062, .211765102232, -2.876391622421, 1.193940240284, .089693801620]
+  global P2_q=[-0.848306957875387, -1.357249767785408, 1.8460825125323694, -2.645292898217672, -1.543873135243551, 1.5178000926971436]
+  $ 1 "로봇 프로그램"
+  $ 2 "MoveJ"
+  $ 3 "Home_pos" "breakAfter"
+  movej(get_inverse_kin(Home_pos_p, qnear=Home_pos_q), a=1.3962634015954636, v=1.0471975511965976)
+  $ 4 "MoveJ"
+  $ 5 "P1_up" "breakAfter"
+  movej(get_inverse_kin(P1_up_p, qnear=P1_up_q), a=1.3962634015954636, v=1.0471975511965976, r=0.025)
+  $ 6 "MoveL"
+  $ 7 "P1" "breakAfter"
+  movel(P1_p, a=1.2, v=0.25)
+  $ 8 "기다림: 0.75"
+  sleep(0.75)
+  $ 9 "MoveL"
+  $ 10 "P1_up" "breakAfter"
+  movel(P1_up_p, a=1.2, v=0.25, r=0.025)
+  $ 11 "지정 DO[4]=HI:Pulse 0.5"
+  thread SinglePulse12():
+    set_standard_digital_out(4, True)
+    sleep(0.5)
+    set_standard_digital_out(4, False)
+  end
+  singlePulse12 = run SinglePulse12()
+  $ 12 "MoveJ"
+  $ 13 "P2_up" "breakAfter"
+  movej(get_inverse_kin(P2_up_p, qnear=P2_up_q), a=1.3962634015954636, v=1.0471975511965976, r=0.025)
+  $ 14 "MoveJ"
+  $ 15 "P2" "breakAfter"
+  movej(get_inverse_kin(P2_p, qnear=P2_q), a=1.3962634015954636, v=1.0471975511965976)
+  $ 16 "기다림: 0.75"
+  sleep(0.75)
+  $ 17 "MoveL"
+  $ 18 "P2_up" "breakAfter"
+  movel(P2_up_p, a=1.2, v=0.25, r=0.025)
+  $ 19 "지정 DO[5]=HI:Pulse 0.5"
+  thread SinglePulse13():
+    set_standard_digital_out(5, True)
+    sleep(0.5)
+    set_standard_digital_out(5, False)
+  end
+  singlePulse13 = run SinglePulse13()
+  $ 20 "MoveJ"
+  $ 21 "Home_pos" "breakAfter"
+  movej(get_inverse_kin(Home_pos_p, qnear=Home_pos_q), a=1.3962634015954636, v=1.0471975511965976)
+end

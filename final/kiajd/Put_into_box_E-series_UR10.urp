@@ -1,0 +1,51 @@
+<URProgram name="Put_into_box_E-series_UR10" installation="default" installationRelativePath="default" directory="/programs" createdIn="3.0.0.0" lastSavedIn="5.11.0.108249" robotSerialNumber="20215200361" crcValue="1322112944">
+  <kinematics status="NOT_LINEARIZED" validChecksum="true">
+    <deltaTheta value="-1.0984655589828669E-7, 0.9882275490390238, -1.0294233333186547, 0.04119633259742413, -6.608167903261947E-8, 4.454726798343604E-7"/>
+    <a value="-9.815140861129529E-5, -0.33694567982444024, -0.5710289999834208, -3.455656436091624E-5, 2.188912849484965E-5, 0.0"/>
+    <d value="0.1810752757119985, -2104.905136596968, 2113.031444464902, -7.9519573668771075, 0.11993116546289936, 0.11579199554765432"/>
+    <alpha value="1.5706344031300095, -2.4296307237860708E-4, -0.0028966650530963317, 1.5699806165092656, -1.5709879756245106, 0.0"/>
+    <jointChecksum value="-1323417956, -1286711554, 861964714, -1325673898, -1323799943, -1324367961"/>
+  </kinematics>
+  <children>
+    <MainProgram runOnlyOnce="true" InitVariablesNode="false">
+      <children>
+        <Set type="NoAction" payload="0.0" tcpAsCog="true"/>
+        <Move motionType="MoveJ" speed="0.8726646259971648" acceleration="1.7453292519943295" useActiveTCP="false" positionType="JointAngles">
+          <feature class="GeomFeatureReference" referencedName="Joint_0_name"/>
+          <children>
+            <Waypoint type="Fixed" name="Home" kinematicsFlags="3">
+              <motionParameters/>
+              <position>
+                <JointAngles angles="1.33514404296875E-5, -1.5707886976054688, -4.76837158203125E-6, -1.5707953733256836, -1.3653432027638246E-5, 1.5735626220703125E-5"/>
+                <TCPOffset pose="0.0, 0.0, 0.0, 0.0, 0.0, 0.0"/>
+                <Kinematics status="NOT_INITIALIZED" validChecksum="true">
+                  <deltaTheta value="0.0, 0.0, 0.0, 0.0, 0.0, 0.0"/>
+                  <a value="0.0, -0.6127, -0.57155, 0.0, 0.0, 0.0"/>
+                  <d value="0.1807, 0.0, 0.0, 0.17415, 0.11985, 0.11655"/>
+                  <alpha value="1.570796327, 0.0, 0.0, 1.570796327, -1.570796327, 0.0"/>
+                  <jointChecksum value="-1525557677, -1522462190, 776615010, -1374659399, -1374828431, -1374764527"/>
+                </Kinematics>
+              </position>
+              <BaseToFeature pose="0.0, 0.0, 0.0, 0.0, 0.0, 0.0"/>
+            </Waypoint>
+            <Waypoint type="Fixed" name="End" kinematicsFlags="3">
+              <motionParameters/>
+              <position>
+                <JointAngles angles="3.1415953636169434, -1.5708004436888636, -2.879786491394043, -1.832592626611227, 3.1416053771972656, 3.1415421962738037"/>
+                <TCPOffset pose="0.0, 0.0, 0.0, 0.0, 0.0, 0.0"/>
+                <Kinematics status="NOT_INITIALIZED" validChecksum="true">
+                  <deltaTheta value="0.0, 0.0, 0.0, 0.0, 0.0, 0.0"/>
+                  <a value="0.0, -0.6127, -0.57155, 0.0, 0.0, 0.0"/>
+                  <d value="0.1807, 0.0, 0.0, 0.17415, 0.11985, 0.11655"/>
+                  <alpha value="1.570796327, 0.0, 0.0, 1.570796327, -1.570796327, 0.0"/>
+                  <jointChecksum value="-1525557677, -1522462190, 776615010, -1374659399, -1374828431, -1374764527"/>
+                </Kinematics>
+              </position>
+              <BaseToFeature pose="0.0, 0.0, 0.0, 0.0, 0.0, 0.0"/>
+            </Waypoint>
+          </children>
+        </Move>
+      </children>
+    </MainProgram>
+  </children>
+</URProgram>

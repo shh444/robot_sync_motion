@@ -1,0 +1,1681 @@
+def P2021_0325_gwkia_test001():
+  step_count_cad1682e_872f_49c0_b64f_8498fd0d4fdd = 0
+  thread Step_Counter_Thread_efa33d07_b875_470f_8019_25e39a35c68e():
+    while (True):
+      step_count_cad1682e_872f_49c0_b64f_8498fd0d4fdd = step_count_cad1682e_872f_49c0_b64f_8498fd0d4fdd + 1
+      sync()
+    end
+  end
+  run Step_Counter_Thread_efa33d07_b875_470f_8019_25e39a35c68e()
+  set_gravity([0.0, 0.0, 9.82])
+  set_tcp(p[0.0,0.0,0.0,0.0,0.0,0.0])
+  set_payload(0.8,[0.0,0.0,0.064])
+  set_safety_mode_transition_hardness(1)
+  set_tool_communication(True, 1000000, 2, 1, 1.5, 3.5)
+  set_tool_output_mode(0)
+  set_tool_digital_output_mode(0, 1)
+  set_tool_digital_output_mode(1, 1)
+  set_tool_voltage(24)
+  set_standard_analog_input_domain(0, 1)
+  set_standard_analog_input_domain(1, 1)
+  set_tool_analog_input_domain(0, 1)
+  set_tool_analog_input_domain(1, 1)
+  set_analog_outputdomain(0, 0)
+  set_analog_outputdomain(1, 0)
+  set_input_actions_to_default()
+  set_runstate_standard_digital_outputs([4,5])
+  set_runstate_standard_digital_output_to_value(4, 1)
+  set_runstate_standard_digital_output_to_value(5, 1)
+  global i_cnt_pad_2=2
+  global i_cnt_pad_1=0
+  global u46972u51064_1=p[0.0,0.0,0.0,0.0,0.0,0.0]
+  global u54252u51064u53944_1=p[0.0,0.0,0.0,0.0,0.0,0.0]
+  # begin: URCap Installation Node
+  #   Source: OnRobot, 5.7.1, OnRobot A/S
+  #   Type: OnRobot 설정
+  if (False):
+    global rg_Busy = 0
+    global rg_Depth = 0
+    global rg_DepthRel = 0
+    global rg_Grip_detected = 0
+    global rg_Width = 0
+  end
+  ON_BASE_SHIFT_FLOAT = 24
+  ON_BASE_SHIFT_INT = 24
+  ON_BASE_SHIFT_BOOL = 64
+  ON_COMMON_SHIFT_FLOAT = 12
+  ON_COMMON_SHIFT_INT = 0
+  ON_COMMON_SHIFT_BOOL = 1
+  ON_DEVICE_SHIFT_FLOAT = 3
+  ON_DEVICE_SHIFT_INT = 4
+  ON_DEVICE_SHIFT_BOOL = 7
+  ON_DI_SINGLE = 0
+  ON_DI_PRIMARY = 1
+  ON_DI_SECONDARY = 2
+  ON_DI_DUAL = 3
+  on_robot_type = 10
+  on_robot_cycle = 2.0
+  on_device_ip = "localhost"
+  on_device_socket_port = 51234
+  on_xmlrpc = rpc_factory("xmlrpc", "http://localhost:41414")
+  on_RPC = rpc_factory("xmlrpc", "http://127.0.0.1:31416")
+  ON_DEBUG_LOG = False
+  on_isMetric = True
+  on_toolConnector = True
+  on_ioqc = False
+  on_dual = False
+  on_computebox = False
+  on_gripper = [False, False, False]
+  rg_index = 0
+  on_gripper[rg_index] = True
+  on_ft = False
+  #======    OnRobot Globals    ======#
+  
+  ON_MATH_PI=3.141593
+  ON_ZEROPOSE=p[0.0,0.0,0.0,0.0,0.0,0.0]
+  ON_ZEROFRAME=p[0.0,0.0,0.0,0.0,0.0,0.0]
+  ON_ZERO3D=[0.0,0.0,0.0]
+  ON_ZERO6D=[0.0,0.0,0.0,0.0,0.0,0.0]
+  ON_ZERO8D=[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]
+  ON_FALSE3D=[False,False,False]
+  ON_FALSE6D=[False,False,False,False,False,False]
+  ON_FALSE8D=[False,False,False,False,False,False,False,False]
+  global on_return=0
+  on_speedL=ON_ZERO6D
+  on_speedBase=ON_ZERO6D
+  on_speedVect=ON_ZERO6D
+  on_speedExtra=ON_ZERO6D
+  on_speedDC=ON_ZERO6D
+  on_speedGecko=ON_ZERO6D
+  ON_DEVICE_ID_MISSING=0
+  ON_INIT_TIMEOUT=500
+  on_robot_TCP_offset=ON_ZEROFRAME
+  on_tcp_offset_actual=ON_ZEROFRAME
+  on_cog_actual=ON_ZEROFRAME
+  on_mass_actual=0.0
+  on_robot_mount=[0.0,0.0]
+  
+  #======    End of OnRobot Globals    ======#
+  #======    OnRobot RG Globals    ======#
+  
+  RG_DEVICE_ID_RG2=32
+  RG_DEVICE_ID_RG6=33
+  if ON_DEBUG_LOG:
+  textmsg("RG Dual: False, Index: ",rg_index)
+  if False:
+  rg_index=-1
+  end 
+  end 
+  rg_Width_arr=[0,0,0]
+  rg_Depth_arr=[0,0,0]
+  rg_DepthRel_arr=[0,0,0]
+  rg_Device_ID_arr=[0,0,0]
+  rg_Status_arr=[0,0,0]
+  rg_Grip_detected_arr=[False,False,False]
+  rg_Busy_arr=[False,False,False]
+  rg_S1_pushed_arr=[False,False,False]
+  rg_S1_triggered_arr=[False,False,False]
+  rg_S2_pushed_arr=[False,False,False]
+  rg_S2_triggered_arr=[False,False,False]
+  rg_Safety_error_arr=[False,False,False]
+  rg_Speed_arr=[0,0,0]
+  rg_Angle_arr=[0,0,0]
+  rg_Angle_speed_arr=[0,0,0]
+  rg_Depth_prev_arr=[0,0,0]
+  rg_speedDC=ON_ZERO6D
+  rg_data_error_arr=[0,0,0]
+  rg_mounting_angle_arr=[0,0,0]
+  rg_fingertip_arr=[0,0,0]
+  rg_Grip_guard_arr=[False,False,False]
+  
+  rg_Width=0
+  rg_Depth=0
+  rg_DepthRel=0
+  rg_Busy=False
+  rg_Grip_detected=False
+  def get_rg_Width():
+  return rg_Width
+  end 
+  def get_rg_Depth():
+  return rg_Depth
+  end 
+  def get_rg_DepthRel():
+  return rg_DepthRel
+  end 
+  def get_rg_Busy():
+  return rg_Busy
+  end 
+  def get_rg_Grip_detected():
+  return rg_Grip_detected
+  end 
+  
+  rg2_mount_bracket_offset=35.0/1000.0
+  rg2_mount_body_offset=p[0.0,0.0,0.180,0.0,0.0,0.0]
+  rg2_mount_cog_offset=p[0.0,0.0,0.065,0.0,0.0,0.0]
+  rg6_mount_bracket_offset=35.0/1000.0
+  rg6_mount_body_offset=p[0.0,0.0,0.230,0.0,0.0,0.0]
+  rg6_mount_cog_offset=p[0.0,0.0,0.080,0.0,0.0,0.0]
+  
+  #======    End of OnRobot RG Globals    ======#
+  #======    OnRobot Interface Messages    ======#
+  
+  on_devices_primary_log="OnRobot 장치"
+  on_devices_secondary_log="OnRobot 보조 장치"
+  on_device_error_title="OnRobot - 장치 오류"
+  on_install_error="OnRobot 설정이 올바르지 않습니다.<br>설치 탭의 OnRobot 설정 페이지에서 상태를 확인하십시오.<br>프로그램이 중지됐습니다."
+  on_device_missing="연결된 장치가 없습니다.<br>프로그램이 중지됐습니다."
+  ft_device_missing="연결된 OnRobot F/T 센서가 없습니다.<br>프로그램이 중지됐습니다."
+  cb_device_missing="연결된 OnRobot F/T 장치가 없습니다.<br>프로그램이 중지됐습니다."
+  hex_device_missing="연결된 HEX 센서가 없습니다.<br>프로그램이 중지됐습니다."
+  rg2ft_device_missing="연결된 RG2-FT 그리퍼가 없습니다.<br>프로그램이 중지됐습니다."
+  rg_device_missing="연결된 RG 그리퍼가 없습니다.<br>프로그램이 중지됐습니다."
+  vg_device_missing="연결된 VG 그리퍼가 없습니다.<br>프로그램이 중지됐습니다."
+  gg_device_missing="연결된 Gecko Gripper가 없습니다.<br>프로그램이 중지됐습니다."
+  sg_device_missing="연결된 Soft Gripper가 없습니다.<br>프로그램이 중지됐습니다."
+  tfg_device_missing="연결된 3FG 그리퍼가 없습니다.<br>프로그램이 중지됐습니다."
+  sdr_device_missing="연결된 OnRobot Sander 센서가 없습니다.<br>프로그램이 중지됐습니다."
+  twofg_device_missing="연결된 2FG 그리퍼가 없습니다.<br>프로그램이 중지됐습니다."
+  vgp_device_missing="연결된 VGP 그리퍼가 없습니다.<br>프로그램이 중지됐습니다."
+  mg_device_missing="No Magnetic Gripper connected.<br>Program halted."
+  on_xmlrpc_start_ip="OnRobot XML-RPC 서버에 연결:"
+  on_java_comm_error_textmsg_title="OnRobot - 통신 오류:"
+  on_java_comm_controlsocket_open_error="’javaSocket’ 소켓 열기에 실패했습니다."
+  on_java_comm_error_title="OnRobot - 통신 오류"
+  on_java_comm_socket_open_error="URCap과의 연결 시간을 초과했습니다.<br>설치 탭의 OnRobot 설정 페이지에서 상태를 확인하십시오.<br>프로그램이 중지됐습니다."
+  on_rtde_feed_error_textmsg_title="OnRobot - 통신 오류:"
+  on_rtde_feed_open_error_textmsg="’rtdeFeed’ 소켓 열기에 실패했습니다."
+  on_rtde_feed_error_title="OnRobot - 통신 오류"
+  on_rtde_feed_open_error="장치와의 연결 시간을 초과했습니다.<br>OnRobot 장치가 작동 중인지 확인하고 설치 탭의 OnRobot 설정 페이지에서 상태를 확인하십시오."
+  
+  #======    End of OnRobot Interface Messages    ======#
+  #======    OnRobot Interface    ======#
+  
+  on_portopened_javaSocket=False
+  on_rtde_feed_opened=False
+  on_dataRead_running=False
+  def on_error(status_flag,message,title,stop_var=False):
+  if(status_flag):
+  popup(message,title=title,error=True,blocking=False)
+  stop_var=True
+  end 
+  return stop_var
+  end 
+  def on_warning(status_flag,message,title,isPopupNeeded=False,is_shown=False):
+  if(status_flag):
+  if(not is_shown):
+  if(isPopupNeeded):
+  popup(message,title=title,warning=True,blocking=False)
+  else:
+  textmsg(title+": ",message)
+  end 
+  is_shown=True
+  end 
+  else:
+  is_shown=False
+  end 
+  return is_shown
+  end 
+  def on_missing():
+  popup(on_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def ft_missing():
+  popup(ft_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def cb_missing():
+  popup(ft_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def hex_missing():
+  popup(hex_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def rg2ft_missing():
+  popup(rg2ft_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def rg_missing():
+  popup(rg_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def vg_missing():
+  popup(vg_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def gg_missing():
+  popup(gg_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def sg_missing():
+  popup(sg_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def tfg_missing():
+  popup(tfg_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def sdr_missing():
+  popup(sdr_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def twofg_missing():
+  popup(twofg_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def vgp_missing():
+  popup(vgp_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def mg_missing():
+  popup(mg_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def on_portclose_javaSocket():
+  socket_close("javaSocket")
+  on_portopened_javaSocket=False
+  end 
+  def on_portopen_javaSocket():
+  on_portclose_javaSocket()
+  on_portopened_javaSocket=socket_open("127.0.0.1",44005,"javaSocket")
+  if not on_portopened_javaSocket:
+  textmsg(on_java_comm_error_textmsg_title,on_java_comm_controlsocket_open_error)
+  popup(on_java_comm_socket_open_error,title=on_java_comm_error_title,error=True,blocking=False)
+  halt
+  end 
+  end 
+  def on_rtde_feed_close():
+  socket_close("rtdeFeed")
+  on_rtde_feed_opened=False
+  end 
+  def on_rtde_feed_open():
+  on_rtde_feed_close()
+  on_rtde_feed_opened=socket_open(on_device_ip,on_device_socket_port,"rtdeFeed")
+  if not on_rtde_feed_opened:
+  on_rtde_feed_opened=socket_open(on_device_ip,on_device_socket_port,"rtdeFeed")
+  end 
+  if not on_rtde_feed_opened:
+  textmsg(on_rtde_feed_error_textmsg_title,on_rtde_feed_open_error_textmsg)
+  popup(on_rtde_feed_open_error,title=on_rtde_feed_error_title,error=True,blocking=False)
+  halt
+  end 
+  end 
+  def on_dataRead():
+  enter_critical
+  local reg_offset_float=ON_BASE_SHIFT_FLOAT
+  floatRegDummy=read_input_float_register(reg_offset_float+0)
+  on_speedVect[0]=floatRegDummy
+  floatRegDummy=read_input_float_register(reg_offset_float+1)
+  on_speedVect[1]=floatRegDummy
+  floatRegDummy=read_input_float_register(reg_offset_float+2)
+  on_speedVect[2]=floatRegDummy
+  floatRegDummy=read_input_float_register(reg_offset_float+3)
+  on_speedVect[3]=floatRegDummy
+  floatRegDummy=read_input_float_register(reg_offset_float+4)
+  on_speedVect[4]=floatRegDummy
+  floatRegDummy=read_input_float_register(reg_offset_float+5)
+  on_speedVect[5]=floatRegDummy
+  exit_critical
+  end 
+  def on_set_rtde_watchdog(updateHz=5,ftWD=False,gripperWD=-1):
+  local update_str=str_cat(" watchdog set to [Hz]: ",updateHz)
+  if ftWD:
+  watchdog_int_reg_str=str_cat("input_int_register_",0+ON_BASE_SHIFT_INT)
+  rtde_set_watchdog(watchdog_int_reg_str,updateHz,"stop")
+  if ON_DEBUG_LOG:
+  textmsg(watchdog_int_reg_str,update_str)
+  end 
+  end 
+  if not(gripperWD<0):
+  if(gripperWD==ON_DI_SINGLE or gripperWD==ON_DI_PRIMARY or gripperWD==ON_DI_DUAL):
+  watchdog_int_reg_str=str_cat("input_int_register_",ON_BASE_SHIFT_INT+ON_COMMON_SHIFT_INT)
+  rtde_set_watchdog(watchdog_int_reg_str,updateHz,"stop")
+  if ON_DEBUG_LOG:
+  textmsg(watchdog_int_reg_str,update_str)
+  end 
+  end 
+  if(gripperWD==ON_DI_SECONDARY or gripperWD==ON_DI_DUAL):
+  watchdog_int_reg_str=str_cat("input_int_register_",ON_BASE_SHIFT_INT+ON_COMMON_SHIFT_INT+ON_DEVICE_SHIFT_INT)
+  rtde_set_watchdog(watchdog_int_reg_str,updateHz,"stop")
+  if ON_DEBUG_LOG:
+  textmsg(watchdog_int_reg_str,update_str)
+  end 
+  end 
+  end 
+  end 
+  def on_speedVect_get():
+  return[on_speedVect[0],on_speedVect[1],on_speedVect[2],on_speedVect[3],on_speedVect[4],on_speedVect[5]]
+  end 
+  def on_speedDC_get():
+  local speedExtra=ON_ZERO6D
+  if on_speedl_for_depthcompensation:
+  speedExtra=[on_speedDC[0],on_speedDC[1],on_speedDC[2],on_speedDC[3],on_speedDC[4],on_speedDC[5]]
+  end 
+  return speedExtra
+  end 
+  def on_speedDC_set(speedDC):
+  on_speedDC=[speedDC[0],speedDC[1],speedDC[2],speedDC[3],speedDC[4],speedDC[5]]
+  end 
+  def on_speedGecko_get():
+  local speedExtra=ON_ZERO6D
+  if on_speedl_for_gecko:
+  speedExtra=[on_speedGecko[0],on_speedGecko[1],on_speedGecko[2],on_speedGecko[3],on_speedGecko[4],on_speedGecko[5]]
+  end 
+  return speedExtra
+  end 
+  def on_speedGecko_set(speedGecko):
+  on_speedGecko=[speedGecko[0],speedGecko[1],speedGecko[2],speedGecko[3],speedGecko[4],speedGecko[5]]
+  end 
+  thread on_dataRead_thread():
+  if ON_DEBUG_LOG:
+  textmsg("Starting on_dataRead thread")
+  end 
+  while on_dataRead_running:
+  sync()
+  on_dataRead()
+  end 
+  if ON_DEBUG_LOG:
+  textmsg("Stopping on_dataRead thread")
+  end 
+  end 
+  
+  #======    End of OnRobot Interface    ======#
+  #======    OnRobot QC Setup Tool Connector    ======#
+  
+  def tc_setup_tool():
+  if ON_DEBUG_LOG:
+  textmsg("QC Setup Tool Connector start...")
+  end 
+  set_tool_voltage(24)
+  
+  set_tool_communication(True,1000000,2,1,1.5,3.5)
+  
+  if ON_DEBUG_LOG:
+  textmsg("QC Setup Tool Connector end.")
+  end 
+  end 
+  
+  #======    End of OnRobot QC Setup Tool Connector    ======#
+  #======    OnRobot RG Interface    ======#
+  
+  rg_dataRead_running=False
+  def rg_dataRead_RTDE(tool_index):
+  local reg_offset_float=ON_BASE_SHIFT_FLOAT+ON_COMMON_SHIFT_FLOAT
+  local reg_offset_int=ON_BASE_SHIFT_INT+ON_COMMON_SHIFT_INT
+  local reg_offset_bool=ON_BASE_SHIFT_BOOL+ON_COMMON_SHIFT_BOOL
+  if(tool_index==ON_DI_SECONDARY):
+  reg_offset_float=reg_offset_float+ON_DEVICE_SHIFT_FLOAT
+  reg_offset_int=reg_offset_int+ON_DEVICE_SHIFT_INT
+  reg_offset_bool=reg_offset_bool+ON_DEVICE_SHIFT_BOOL
+  end 
+  enter_critical
+  floatRegDummy=read_input_float_register(reg_offset_float+0)
+  rg_Width_arr[tool_index]=floatRegDummy
+  floatRegDummy=read_input_float_register(reg_offset_float+1)
+  rg_Depth_arr[tool_index]=floatRegDummy
+  floatRegDummy=read_input_float_register(reg_offset_float+2)
+  rg_DepthRel_arr[tool_index]=floatRegDummy
+  intRegDummy=read_input_integer_register(reg_offset_int+0)
+  rg_Device_ID_arr[tool_index]=intRegDummy
+  intRegDummy=read_input_integer_register(reg_offset_int+1)
+  rg_Status_arr[tool_index]=intRegDummy
+  boolRegDummy=read_input_boolean_register(reg_offset_bool+0)
+  rg_Busy_arr[tool_index]=boolRegDummy
+  boolRegDummy=read_input_boolean_register(reg_offset_bool+1)
+  rg_Grip_detected_arr[tool_index]=boolRegDummy
+  boolRegDummy=read_input_boolean_register(reg_offset_bool+2)
+  rg_S1_pushed_arr[tool_index]=boolRegDummy
+  boolRegDummy=read_input_boolean_register(reg_offset_bool+3)
+  rg_S1_triggered_arr[tool_index]=boolRegDummy
+  boolRegDummy=read_input_boolean_register(reg_offset_bool+4)
+  rg_S2_pushed_arr[tool_index]=boolRegDummy
+  boolRegDummy=read_input_boolean_register(reg_offset_bool+5)
+  rg_S2_triggered_arr[tool_index]=boolRegDummy
+  boolRegDummy=read_input_boolean_register(reg_offset_bool+6)
+  rg_Safety_error_arr[tool_index]=boolRegDummy
+  exit_critical
+  end 
+  thread rg_dataRead_thread():
+  if ON_DEBUG_LOG:
+  textmsg("Starting rg_dataRead thread")
+  end 
+  while rg_dataRead_running:
+  sync()
+  rg_Depth_prev_arr=rg_Depth_arr
+  if(rg_index==ON_DI_DUAL):
+  rg_dataRead_RTDE(ON_DI_PRIMARY)
+  rg_dataRead_RTDE(ON_DI_SECONDARY)
+  else:
+  rg_dataRead_RTDE(rg_index)
+  end 
+  end 
+  if ON_DEBUG_LOG:
+  textmsg("Stopping rg_dataRead thread")
+  end 
+  end 
+  thread rg_start_watchdog_thread():
+  sleep(1)
+  on_set_rtde_watchdog(updateHz=5,gripperWD=rg_index)
+  end 
+  
+  #======    End of OnRobot RG Interface    ======#
+  #======    OnRobot TCP Messages    ======#
+  
+  on_tcp_log_msg_default="OnRobot: 로봇 TCP 오프셋 설정:"
+  on_tcp_log_msg_primary="OnRobot: 로봇 TCP 오프셋 주 설정:"
+  on_tcp_log_msg_secondary="OnRobot: 로봇 TCP 오프셋 보조 설정:"
+  
+  #======    End of OnRobot TCP Messages    ======#
+  #======    OnRobot TCP    ======#
+  
+  on_tcp_offset_actual=ON_ZEROFRAME
+  on_tcp_offset_primary=ON_ZEROFRAME
+  on_tcp_static_primary=ON_ZEROFRAME
+  on_tcp_dynamic_primary=ON_ZEROFRAME
+  on_tcp_vision_primary=ON_ZEROFRAME
+  on_tcp_qc_primary=ON_ZEROFRAME
+  on_tcp_base_primary=ON_ZEROFRAME
+  on_tcp_gripper_static_primary=ON_ZEROFRAME
+  on_tcp_tool_primary=ON_ZEROFRAME
+  on_tcp_gripper_dynamic_primary=ON_ZEROFRAME
+  on_tcp_gripper_primary=ON_ZEROFRAME
+  on_tcp_offset_secondary=ON_ZEROFRAME
+  on_tcp_static_secondary=ON_ZEROFRAME
+  on_tcp_dynamic_secondary=ON_ZEROFRAME
+  on_tcp_vision_secondary=ON_ZEROFRAME
+  on_tcp_qc_secondary=ON_ZEROFRAME
+  on_tcp_base_secondary=ON_ZEROFRAME
+  on_tcp_gripper_static_secondary=ON_ZEROFRAME
+  on_tcp_tool_secondary=ON_ZEROFRAME
+  on_tcp_gripper_dynamic_secondary=ON_ZEROFRAME
+  on_tcp_gripper_secondary=ON_ZEROFRAME
+  def on_tcp_update_primary():
+  if ON_DEBUG_LOG:
+  textmsg("TCP Update Primary start..")
+  end 
+  on_tcp_gripper_dynamic_primary=p[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  enter_critical
+  on_tcp_dynamic_primary=pose_trans(on_tcp_static_primary,on_tcp_gripper_dynamic_primary)
+  on_tcp_offset_primary=pose_trans(on_tcp_dynamic_primary,on_tcp_tool_primary)
+  exit_critical
+  if ON_DEBUG_LOG:
+  textmsg("TCP Update Primary end.")
+  end 
+  end 
+  def on_tcp_init_primary():
+  if ON_DEBUG_LOG:
+  textmsg("TCP Init Primary start..")
+  end 
+  enter_critical
+  on_tcp_base_primary=pose_trans(on_tcp_vision_primary,on_tcp_qc_primary)
+  on_tcp_static_primary=pose_trans(on_tcp_base_primary,on_tcp_gripper_static_primary)
+  exit_critical
+  on_tcp_update_primary()
+  if ON_DEBUG_LOG:
+  textmsg("TCP Init Primary end.")
+  end 
+  end 
+  def on_tcp_offset_set(TCP_offset):
+  if ON_DEBUG_LOG:
+  textmsg("TCP Offset set started!")
+  end 
+  on_tcp_offset_send(TCP_offset)
+  if(on_follow_tcp):
+  set_tcp(TCP_offset)
+  end 
+  on_robot_TCP_offset=TCP_offset
+  if ON_DEBUG_LOG:
+  textmsg("TCP Offset set to: ",on_robot_TCP_offset)
+  end 
+  end 
+  def on_tcp_offset_forced_set_actual(isPrimary=True):
+  if(not on_follow_tcp):
+  
+  local tcp_log_msg=on_tcp_log_msg_default
+  
+  textmsg(tcp_log_msg,on_tcp_offset_actual)
+  set_tcp(on_tcp_offset_actual)
+  end 
+  end 
+  def on_tcp_update(isPrimary=True):
+  on_tcp_update_primary()
+  
+  on_tcp_set_actual_to(isPrimary)
+  end 
+  def on_tcp_set_actual_to(isPrimary=True):
+  
+  on_tcp_offset_actual=on_tcp_offset_primary
+  if(on_follow_tcp):
+  textmsg(on_tcp_log_msg_default,on_tcp_offset_actual)
+  end 
+  
+  on_tcp_active_is_primary=isPrimary
+  on_tcp_offset_set(on_tcp_offset_actual)
+  end 
+  def on_tcp_update_tool_primary(tool_offset):
+  if ON_DEBUG_LOG:
+  textmsg("TCP Update Tool Primary start..")
+  end 
+  on_tcp_tool_primary=tool_offset
+  on_tcp_update_primary()
+  if ON_DEBUG_LOG:
+  textmsg("TCP Update Tool Primary end.")
+  end 
+  end 
+  def on_tcp_tool_rpy_get(xyz=[0.0,0.0,0.0],rpy=[0.0,0.0,0.0]):
+  local rotvec=rpy2rotvec(rpy)
+  local tool_offset=p[xyz[0],xyz[1],xyz[2],rotvec[0],rotvec[1],rotvec[2]]
+  return tool_offset
+  end 
+  
+  def on_tcp_update_tool(tool_offset,tool_index=0):
+  if ON_DEBUG_LOG:
+  textmsg("TCP Update Tool start..")
+  end 
+  if(tool_index!=ON_DI_SECONDARY):
+  on_tcp_update_tool_primary(tool_offset)
+  local isPrimary=True
+  
+  end 
+  on_tcp_set_actual_to(isPrimary)
+  if ON_DEBUG_LOG:
+  textmsg("TCP Update Tool end.")
+  end 
+  end 
+  def on_get_tcp_for(tool_index):
+  if tool_index==ON_DI_SECONDARY:
+  local actual_tcp=on_tcp_static_secondary
+  else:
+  local actual_tcp=on_tcp_static_primary
+  end 
+  return actual_tcp
+  end 
+  
+  #======    End of OnRobot TCP    ======#
+  #======    OnRobot Payload Messages    ======#
+  
+  on_mass_log_msg="OnRobot: 로봇 유효 하중 크기 설정:"
+  on_cog_log_msg="OnRobot: 로봇 유효 하중 무게 중심 설정:"
+  
+  #======    End of OnRobot Payload Messages    ======#
+  #======    OnRobot Payload    ======#
+  
+  on_cog_actual=ON_ZEROFRAME
+  on_mass_actual=0.0
+  on_cog_primary=ON_ZEROFRAME
+  on_cog_L1L2_primary=ON_ZEROFRAME
+  on_mass_primary=0.0
+  on_mass_L1L2_primary=0.0
+  on_cog_vision_primary=ON_ZEROFRAME
+  on_cog_qc_primary=ON_ZEROFRAME
+  on_cog_base_primary=ON_ZEROFRAME
+  on_cog_gripper_primary=ON_ZEROFRAME
+  on_cog_tool_primary=ON_ZEROFRAME
+  on_mass_vision_primary=0.0
+  on_mass_qc_primary=0.0
+  on_mass_base_primary=0.0
+  on_mass_gripper_primary=0.0
+  on_mass_tool_primary=0.0
+  on_cog_secondary=ON_ZEROFRAME
+  on_mass_secondary=0.0
+  on_cog_gripper_secondary=ON_ZEROFRAME
+  on_mass_gripper_secondary=0.0
+  on_cog_tool_secondary=ON_ZEROFRAME
+  on_mass_tool_secondary=0.0
+  ON_LB2KG001=0.45359237/100
+  def on_payload_update_primary():
+  if ON_DEBUG_LOG:
+  textmsg("Payload Update Primary start..")
+  end 
+  enter_critical
+  on_mass_primary=on_mass_L1L2_primary+on_mass_tool_primary
+  local massL1L2L3Ratio=on_mass_tool_primary/on_mass_primary
+  local toolAbsCOG=pose_trans(on_tcp_dynamic_primary,on_cog_tool_primary)
+  toolAbsCOG=p[toolAbsCOG[0],toolAbsCOG[1],toolAbsCOG[2],0.0,0.0,0.0]
+  on_cog_primary=interpolate_pose(on_cog_L1L2_primary,toolAbsCOG,massL1L2L3Ratio)
+  on_cog_primary=p[on_cog_primary[0],on_cog_primary[1],on_cog_primary[2],0.0,0.0,0.0]
+  exit_critical
+  if ON_DEBUG_LOG:
+  textmsg("Payload Update Primary end.")
+  end 
+  end 
+  def on_payload_init_primary():
+  if ON_DEBUG_LOG:
+  textmsg("Payload Init Primary start..")
+  end 
+  enter_critical
+  on_mass_base_primary=on_mass_vision_primary+on_mass_qc_primary
+  local massL0L1Ratio=on_mass_qc_primary/on_mass_base_primary
+  on_mass_L1L2_primary=on_mass_base_primary+on_mass_gripper_primary
+  local massL1L2Ratio=on_mass_gripper_primary/on_mass_L1L2_primary
+  local qcAbsCOG=pose_trans(on_tcp_vision_primary,on_cog_qc_primary)
+  qcAbsCOG=p[qcAbsCOG[0],qcAbsCOG[1],qcAbsCOG[2],0.0,0.0,0.0]
+  on_cog_base_primary=interpolate_pose(on_cog_vision_primary,qcAbsCOG,massL0L1Ratio)
+  on_cog_base_primary=p[on_cog_base_primary[0],on_cog_base_primary[1],on_cog_base_primary[2],0.0,0.0,0.0]
+  local gripperAbsCOG=pose_trans(on_tcp_base_primary,on_cog_gripper_primary)
+  gripperAbsCOG=p[gripperAbsCOG[0],gripperAbsCOG[1],gripperAbsCOG[2],0.0,0.0,0.0]
+  on_cog_L1L2_primary=interpolate_pose(on_cog_base_primary,gripperAbsCOG,massL1L2Ratio)
+  on_cog_L1L2_primary=p[on_cog_L1L2_primary[0],on_cog_L1L2_primary[1],on_cog_L1L2_primary[2],0.0,0.0,0.0]
+  exit_critical
+  on_payload_update_primary()
+  if ON_DEBUG_LOG:
+  textmsg("Payload Init Primary end.")
+  end 
+  end 
+  def on_payload_update():
+  on_payload_update_primary()
+  
+  on_mass_actual =on_mass_primary
+  on_cog_actual=on_cog_primary
+  
+  on_payload_set_actual()
+  end 
+  def on_payload_set_actual():
+  
+  on_mass_actual =on_mass_primary
+  on_cog_actual=on_cog_primary
+  
+  local CoG=[on_cog_actual[0],on_cog_actual[1],on_cog_actual[2]]
+  on_payload_set(on_mass_actual,CoG)
+  end 
+  def on_payload_update_tool_primary(tool_mass=0,tool_cog=[0.0,0.0,0.0]):
+  if ON_DEBUG_LOG:
+  textmsg("Payload Update Tool Primary start..")
+  end 
+  on_cog_tool_primary=p[tool_cog[0],tool_cog[1],tool_cog[2],0.0,0.0,0.0]
+  on_mass_tool_primary=tool_mass
+  on_payload_update_primary()
+  if ON_DEBUG_LOG:
+  textmsg("Payload Update Tool Primary end.")
+  end 
+  end 
+  def on_payload_set(mass,CoG):
+  if ON_DEBUG_LOG:
+  textmsg("Payload set started!")
+  end 
+  local center_of_gravity=[CoG[0],CoG[1],CoG[2]]
+  on_payload_send(center_of_gravity,mass)
+  if(on_isMetric):
+  local roundedMass=floor(mass*100+0.5)/100
+  else:
+  local roundedMass=floor(mass/ON_LB2KG001+0.5)*ON_LB2KG001
+  end 
+  set_payload(roundedMass,center_of_gravity)
+  on_mass_actual=roundedMass
+  on_cog_actual=p[CoG[0],CoG[1],CoG[2],0.0,0.0,0.0]
+  if ON_DEBUG_LOG:
+  textmsg("Payload mass, CoG set to: ",str_cat(str_cat(mass,", "),CoG))
+  end 
+  end 
+  
+  def on_payload_update_secondary():
+  end 
+  def on_payload_init_secondary():
+  end 
+  
+  def on_payload_update_tool(tool_mass,tool_cog=[0.0,0.0,0.0],tool_index=0):
+  if ON_DEBUG_LOG:
+  textmsg("Payload Update Tool start..")
+  end 
+  if(tool_index!=ON_DI_SECONDARY):
+  on_cog_tool_primary=p[tool_cog[0],tool_cog[1],tool_cog[2],0.0,0.0,0.0]
+  on_mass_tool_primary=tool_mass
+  else:
+  on_cog_tool_secondary=p[tool_cog[0],tool_cog[1],tool_cog[2],0.0,0.0,0.0]
+  on_mass_tool_secondary=tool_mass
+  end 
+  on_payload_update()
+  if ON_DEBUG_LOG:
+  textmsg("Payload Update Tool end.")
+  end 
+  end 
+  def on_payload_get_cog2tcp_tool(tool_index=0):
+  if(tool_index!=ON_DI_SECONDARY):
+  local cog_tool=[on_tcp_tool_primary[0],on_tcp_tool_primary[1],on_tcp_tool_primary[2]]
+  else:
+  local cog_tool=[on_tcp_tool_secondary[0],on_tcp_tool_secondary[1],on_tcp_tool_secondary[2]]
+  end 
+  return cog_tool
+  end 
+  
+  #======    End of OnRobot Payload    ======#
+  #======    OnRobot QC TCP    ======#
+  
+  onrobotmini=0
+  
+  def on_tcp_offset_send(TCP_offset):
+  on_robot_TCP_offset=TCP_offset
+  end 
+  def on_payload_send(CoG,mass):
+  on_robot_payload_cog=CoG
+  on_robot_payload_mass=mass
+  end 
+  
+  
+  #======    End of OnRobot QC TCP    ======#
+  #======    OnRobot RG TCP    ======#
+  
+  def rg_mount_tcp(gripper_angle,isRG2=True):
+  if ON_DEBUG_LOG:
+  textmsg("RG Mount TCP command starting..")
+  end 
+  if(isRG2):
+  local gripperBracket=rg2_mount_bracket_offset
+  local gripperBody=rg2_mount_body_offset
+  else:
+  local gripperBracket=rg6_mount_bracket_offset
+  local gripperBody=rg6_mount_body_offset
+  end 
+  local gripperRotVec=rpy2rotvec([gripper_angle,0.0,0.0])
+  local gripperMountOffset=p[0.0,0.0,gripperBracket,gripperRotVec[0],gripperRotVec[1],gripperRotVec[2]]
+  local gripperOffsetStatic=pose_trans(gripperMountOffset,gripperBody)
+  if ON_DEBUG_LOG:
+  textmsg("RG Mount TCP command ended.")
+  end 
+  return gripperOffsetStatic
+  end 
+  def rg_mount_cog(gripper_angle,isRG2=True):
+  if ON_DEBUG_LOG:
+  textmsg("RG Mount CoG command starting..")
+  end 
+  if(isRG2):
+  local gripperBracket=rg2_mount_bracket_offset
+  local gripperCoG=rg2_mount_cog_offset
+  else:
+  local gripperBracket=rg6_mount_bracket_offset
+  local gripperCoG=rg6_mount_cog_offset
+  end 
+  local gripperRotVec=rpy2rotvec([gripper_angle,0.0,0.0])
+  local gripperMountOffset=p[0.0,0.0,gripperBracket,gripperRotVec[0],gripperRotVec[1],gripperRotVec[2]]
+  local gripperCOGOffset=pose_trans(gripperMountOffset,gripperCoG)
+  gripperCOGOffset=p[gripperCOGOffset[0],gripperCOGOffset[1],gripperCOGOffset[2],0.0,0.0,0.0]
+  if ON_DEBUG_LOG:
+  textmsg("RG Mount CoG command ended.")
+  end 
+  return gripperCOGOffset
+  end 
+  def rg_fcp_depth_calc_frame(tool_index=0):
+  local gripperDepth=rg_Depth_arr[tool_index]
+  local z_offset=-gripperDepth/1000.0
+  return p[0.0,0.0,z_offset,0.0,0.0,0.0]
+  end 
+  def rg_tcp_dynamic_get(tool_index=0):
+  local offset=rg_fcp_depth_calc_frame(tool_index)
+  return offset
+  end 
+  def rg_payload_set(mass,tool_index=0,use_guard=False):
+  if ON_DEBUG_LOG:
+  textmsg("RG Payload mass command starting..")
+  end 
+  if(tool_index==ON_DI_SECONDARY):
+  local cogTool=[on_cog_tool_secondary[0],on_cog_tool_secondary[1],on_cog_tool_secondary[2]]
+  else:
+  local cogTool=[on_cog_tool_primary[0],on_cog_tool_primary[1],on_cog_tool_primary[2]]
+  end 
+  if(use_guard and rg_Grip_detected_arr[tool_index]):
+  local mass2set=mass
+  rg_Grip_guard_arr[tool_index]=not on_ioqc
+  else:
+  local mass2set=0.0
+  rg_Grip_guard_arr[tool_index]=False
+  end 
+  on_payload_update_tool(mass2set,cogTool,tool_index)
+  if ON_DEBUG_LOG:
+  textmsg("RG Payload mass command ended.")
+  end 
+  end 
+  
+  #======    End of OnRobot RG TCP    ======#
+  #======    OnRobot  Speedl    ======#
+  
+  on_speedl_thread_handler=0
+  on_speedl_is_enabled=False
+  on_speedl_is_running=False
+  on_speedl_acc=0.0
+  ft_speedl_hg_caranteen_reached=False
+  ft_speedl_hg_caranteen_safemode=False
+  on_speedl_for_ftcontrol=False
+  on_speedl_for_move=False
+  on_speedl_for_handguide=False
+  on_speedl_for_insertpart=False
+  on_speedl_for_depthcompensation=False
+  on_speedl_for_center=False
+  on_speedl_for_gecko=False
+  on_speedl_acc=10000.0 
+  on_speedl_acc_to_zero=3.0 
+  ON_SPEEDL_FTCONTROL=1
+  ON_SPEEDL_HANDGUIDE=2
+  ON_SPEEDL_TRAJECTORY=3
+  ON_SPEEDL_MOVE=ON_SPEEDL_TRAJECTORY
+  ON_SPEEDL_INSERTPART=4
+  ON_SPEEDL_DEPTHCOMP=5
+  ON_SPEEDL_CENTER=6
+  ON_SPEEDL_GECKO=7
+  def on_speedl_add_extra(speedBase,speedExtra):
+  speedSum=ON_ZERO6D
+  speedBaseP=p[speedBase[0],speedBase[1],speedBase[2],speedBase[3],speedBase[4],speedBase[5]]
+  speedExtraP=p[speedExtra[0],speedExtra[1],speedExtra[2],speedExtra[3],speedExtra[4],speedExtra[5]]
+  speedSumP=pose_add(speedExtraP,speedBaseP)
+  speedSum=[speedSumP[0],speedSumP[1],speedSumP[2],speedSumP[3],speedSumP[4],speedSumP[5]]
+  return speedSum
+  end 
+  
+  thread on_speedl_thread():
+  if ON_DEBUG_LOG:
+  textmsg("Speedl thread started..")
+  end 
+  enter_critical
+  on_speedl_is_running=True
+  on_speedl_is_enabled=True
+  exit_critical
+  on_speedL=ON_ZERO6D
+  on_speedL_last=ON_ZERO6D
+  
+  path_offset_enable()
+  
+  while on_speedl_is_running:
+  on_speedBase=on_speedVect_get()
+  on_speedL=on_speedBase
+  
+  on_speedExtra=on_speedDC_get()
+  on_speedL=on_speedl_add_extra(on_speedL,on_speedExtra)
+  
+  
+  
+  if on_speedl_is_enabled:
+  if(on_speedL==ON_ZERO6D):
+  on_speedL=[on_speedL_last[0]/100,on_speedL_last[1]/100,on_speedL_last[2]/100,on_speedL_last[3]/100,on_speedL_last[4]/100,on_speedL_last[5]/100]
+  end
+  speedl(on_speedL,a=on_speedl_acc,t=0.001)
+  else:
+  speedl(ON_ZERO6D,a=on_speedl_acc_to_zero,t=0.001)
+  end 
+  on_speedL_last=on_speedL
+  end 
+  
+  path_offset_disable()
+  
+  on_speedL=ON_ZERO6D
+  if ON_DEBUG_LOG:
+  textmsg("Speedl thread ended.")
+  end 
+  end 
+  def on_speedl_integer_get():
+  local speedl_integer=binary_list_to_integer([on_speedl_for_ftcontrol,on_speedl_for_handguide,on_speedl_for_move,on_speedl_for_insertpart,on_speedl_for_depthcompensation,on_speedl_for_center,on_speedl_for_gecko])
+  return speedl_integer
+  end 
+  def on_speedl_start_for(speedl_id):
+  if(speedl_id==ON_SPEEDL_FTCONTROL):
+  on_speedl_for_ftcontrol=True
+  elif(speedl_id==ON_SPEEDL_HANDGUIDE):
+  on_speedl_for_handguide=True
+  elif(speedl_id==ON_SPEEDL_TRAJECTORY):
+  on_speedl_for_move=True
+  elif(speedl_id==ON_SPEEDL_INSERTPART):
+  on_speedl_for_insertpart=True
+  elif(speedl_id==ON_SPEEDL_DEPTHCOMP):
+  on_speedl_for_depthcompensation=True
+  elif(speedl_id==ON_SPEEDL_CENTER):
+  on_speedl_for_center=True
+  elif(speedl_id==ON_SPEEDL_GECKO):
+  on_speedl_for_gecko=True
+  else:
+  textmsg("Unknown Start speedl ID received: ",speedl_id)
+  end 
+  local speedl_integer=on_speedl_integer_get()
+  if not(speedl_integer==0):
+  if not on_speedl_is_running:
+  on_speedl_thread_handler=run on_speedl_thread()
+  end 
+  end 
+  return on_speedl_is_running
+  end 
+  def on_speedl_stop_for(speedl_id,brake=10,brakeRot=10):
+  if(speedl_id==ON_SPEEDL_FTCONTROL):
+  on_speedl_for_ftcontrol=False
+  elif(speedl_id==ON_SPEEDL_HANDGUIDE):
+  on_speedl_for_handguide=False
+  elif(speedl_id==ON_SPEEDL_TRAJECTORY):
+  on_speedl_for_move=False
+  elif(speedl_id==ON_SPEEDL_INSERTPART):
+  on_speedl_for_insertpart=False
+  elif(speedl_id==ON_SPEEDL_DEPTHCOMP):
+  on_speedl_for_depthcompensation=False
+  on_speedDC_set(ON_ZERO6D)
+  elif(speedl_id==ON_SPEEDL_CENTER):
+  on_speedl_for_center=False
+  elif(speedl_id==ON_SPEEDL_GECKO):
+  on_speedl_for_gecko=False
+  on_speedGecko_set(ON_ZERO6D)
+  else:
+  textmsg("Unknown Stop speedl ID received: ",speedl_id)
+  end 
+  local speedl_integer=on_speedl_integer_get()
+  if(speedl_integer==0):
+  if(on_speedl_is_running):
+  kill on_speedl_thread_handler
+  enter_critical
+  on_speedl_is_running=False
+  exit_critical
+  
+  path_offset_disable()
+  
+  end 
+  if ON_DEBUG_LOG:
+  textmsg("Speedl thread stopped")
+  end 
+  stopl(brake,brakeRot)
+  end 
+  return on_speedl_is_running
+  end 
+  def on_speedl_pause():
+  on_speedl_is_enabled=False
+  return on_speedl_integer_get()
+  end 
+  def on_speedl_resume():
+  on_speedl_is_enabled=True
+  return on_speedl_integer_get()
+  end 
+  def on_wait_ms(time_ms):
+  local sync_time=ceil(norm(time_ms/2.0))
+  while(sync_time>0):
+  sync_time=sync_time-1
+  sync()
+  end
+  end
+  
+  #======    End of OnRobot  Speedl    ======#
+  #======    OnRobot RG Engine Messages    ======#
+  
+  rg_error_title="OnRobot - RG 오류"
+  rg_device_id_waiting="유효한 OnRobot RG ID를 기다리는 중..."
+  rg_device_id_timeout="유효한 OnRobot RG ID를 기다리는 동안 시간이 초과되었습니다.<br>프로그램이 중지되었습니다."
+  rg_data_error_title="OnRobot - RG 데이터 오류"
+  rg_data_error_type="Gripper가 연결되지 않았거나 알 수 없는 Gripper가 연결되었습니다."
+  rg_data_warning_title="OnRobot - RG 데이터 경고"
+  rg_status_error_title="OnRobot - RG 상태 오류"
+  rg_status_error_missing="RG 그리퍼와의 통신 문제 장치를 확인하십시오.<br>프로그램이 중지되었습니다."
+  rg_else_error="알 수 없는 오류 코드:"
+  rg_status_msg_single="RG 상태:"
+  rg_data_error_bit0_single="잘못된 부동 소수 데이터 크기 수신."
+  rg_data_error_bit1_single="잘못된 정수 데이터 크기 수신."
+  rg_data_error_bit2_single="잘못된 불(Boolean) 데이터 크기 수신."
+  rg_status_error_mismatch_single="RG의 상태가 안전 스위치 상태에 적합하지 않습니다."
+  rg_status_error_s1_triggered_single="S1 안전 스위치가 활성화되었습니다.<br>RG 그리퍼를 다시 시작하십시오."
+  rg_status_error_s1_pushed_single="S1 안전 스위치가 작동되었습니다."
+  rg_status_error_s2_triggered_single="S2 안전 스위치가 활성화되었습니다.<br>RG 그리퍼를 다시 시작하십시오."
+  rg_status_error_s2_pushed_single="S2 안전 스위치가 작동되었습니다."
+  rg_status_error_safety_system_single="안전 시스템에 오류가 발생했습니다.<br>RG 그리퍼를 다시 시작하십시오."
+  rg_status_msg_primary="메인 RG 상태:"
+  rg_data_error_bit0_primary="메인 RG에 잘못된 부동 소수 데이터 크기 수신."
+  rg_data_error_bit1_primary="메인 RG에 잘못된 정수 데이터 크기 수신."
+  rg_data_error_bit2_primary="메인 RG에 잘못된 불(Boolean) 데이터 크기 수신."
+  rg_status_error_mismatch_primary="메인 RG 상태가 안전 스위치 상태에 적합하지 않습니다."
+  rg_status_error_s1_pushed_primary="메인 RG의 S1 안전 스위치가 작동되었습니다."
+  rg_status_error_s1_triggered_primary="S1 안전 스위치가 메인 RG에서 활성화되었습니다.<br>메인 RG 그리퍼를 다시 시작하십시오."
+  rg_status_error_s2_pushed_primary="메인 RG의 S2 안전 스위치가 작동되었습니다."
+  rg_status_error_s2_triggered_primary="S2 안전 스위치가 메인 RG에서 활성화되었습니다.<br>메인 RG 그리퍼를 다시 시작하십시오."
+  rg_status_error_safety_system_primary="안전 시스템에 오류가 발생했습니다.<br>메인 RG 그리퍼를 다시 시작하십시오."
+  rg_status_msg_secondary="보조 RG 상태:"
+  rg_data_error_bit0_secondary="보조 RG에 잘못된 부동 소수 데이터 크기 수신."
+  rg_data_error_bit1_secondary="보조 RG에 잘못된 정수 데이터 크기 수신."
+  rg_data_error_bit2_secondary="보조 RG에 잘못된 불(Boolean) 데이터 크기 수신."
+  rg_status_error_mismatch_secondary="보조 RG의 상태가 안전 스위치 상태에 적합하지 않습니다."
+  rg_status_error_s1_pushed_secondary="보조 RG의 S1 안전 스위치가 작동되었습니다."
+  rg_status_error_s1_triggered_secondary="S1 안전 스위치가 보조 RG에서 활성화되었습니다.<br>보조 RG 그리퍼를 다시 시작하십시오."
+  rg_status_error_s2_pushed_secondary="보조 RG의 S2 안전 스위치가 작동되었습니다."
+  rg_status_error_s2_triggered_secondary="S2 안전 스위치가 보조 RG에서 활성화되었습니다.<br>보조 RG 그리퍼를 다시 시작하십시오."
+  rg_status_error_safety_system_secondary="안전 시스템 오류.<br>보조 RG 그리퍼를 다시 시작하십시오."
+  
+  #======    End of OnRobot RG Engine Messages    ======#
+  #======    OnRobot RG Engine    ======#
+  
+  rg_dataProcess_running=False
+  rg_start_flange=ON_ZEROPOSE
+  rg_start_pose=ON_ZEROPOSE
+  RG_STATUS_IGNORE_SHIFT=4
+  def rg_status_int_get(tool_index):
+  local status_int=binary_list_to_integer([rg_S1_pushed_arr[tool_index],rg_S1_triggered_arr[tool_index],rg_S2_pushed_arr[tool_index],rg_S2_triggered_arr[tool_index],rg_Safety_error_arr[tool_index]])
+  return status_int
+  end 
+  def rg_dataProcess_status_errors(rg_stop=False):
+  enter_critical
+  local tool_index=rg_index
+  if(tool_index==ON_DI_DUAL):
+  tool_index=ON_DI_SECONDARY
+  rg_stop=on_error((rg_Device_ID_arr[tool_index]==ON_DEVICE_ID_MISSING),rg_status_error_missing,rg_status_error_title,rg_stop)
+  tool_index=ON_DI_PRIMARY
+  end 
+  rg_stop=on_error((rg_Device_ID_arr[tool_index]==ON_DEVICE_ID_MISSING),rg_status_error_missing,rg_status_error_title,rg_stop)
+  
+  local switch_error_single=rg_status_int_get(tool_index)
+  local status_error_single=floor(rg_Status_arr[tool_index]/RG_STATUS_IGNORE_SHIFT)
+  if(status_error_single!=switch_error_single):
+  on_warning(((status_error_single-switch_error_single)>0),str_cat(rg_else_error,rg_Status_arr[tool_index]),rg_status_error_title)
+  end 
+  if(switch_error_single!=0):
+  rg_stop=on_error(rg_S1_pushed_arr[tool_index],rg_status_error_s1_pushed_single,rg_status_error_title,rg_stop)
+  rg_stop=on_error(rg_S1_triggered_arr[tool_index],rg_status_error_s1_triggered_single,rg_status_error_title,rg_stop)
+  rg_stop=on_error(rg_S2_pushed_arr[tool_index],rg_status_error_s2_pushed_single,rg_status_error_title,rg_stop)
+  rg_stop=on_error(rg_S2_triggered_arr[tool_index],rg_status_error_s2_triggered_single,rg_status_error_title,rg_stop)
+  rg_stop=on_error(rg_Safety_error_arr[tool_index],rg_status_error_safety_system_single,rg_status_error_title,rg_stop)
+  end 
+  
+  exit_critical
+  return rg_stop
+  end 
+  def rg_dataProcess():
+  enter_critical
+  local tool_index=rg_index
+  if tool_index==ON_DI_DUAL:
+  rg_Width_primary=rg_Width_arr[ON_DI_PRIMARY]
+  rg_Depth_primary=rg_Depth_arr[ON_DI_PRIMARY]
+  rg_DepthRel_primary=rg_DepthRel_arr[ON_DI_PRIMARY]
+  rg_Busy_primary=rg_Busy_arr[ON_DI_PRIMARY]
+  rg_Grip_detected_primary=rg_Grip_detected_arr[ON_DI_PRIMARY]
+  rg_Width_secondary=rg_Width_arr[ON_DI_SECONDARY]
+  rg_Depth_secondary=rg_Depth_arr[ON_DI_SECONDARY]
+  rg_DepthRel_secondary=rg_DepthRel_arr[ON_DI_SECONDARY]
+  rg_Busy_secondary=rg_Busy_arr[ON_DI_SECONDARY]
+  rg_Grip_detected_secondary=rg_Grip_detected_arr[ON_DI_SECONDARY]
+  else:
+  rg_Width=rg_Width_arr[tool_index]
+  rg_Depth=rg_Depth_arr[tool_index]
+  rg_DepthRel=rg_DepthRel_arr[tool_index]
+  rg_Busy=rg_Busy_arr[tool_index]
+  rg_Grip_detected=rg_Grip_detected_arr[tool_index]
+  end 
+  on_speedDC_set(ON_ZERO6D)
+  exit_critical
+  end 
+  thread rg_dataProcess_thread():
+  if ON_DEBUG_LOG:
+  textmsg("Starting rg_dataProcess thread")
+  end 
+  while rg_dataProcess_running:
+  sync()
+  local rg_stop=False
+  rg_stop=rg_dataProcess_status_errors(rg_stop)
+  if rg_stop:
+  halt
+  end 
+  rg_dataProcess()
+  end 
+  if ON_DEBUG_LOG:
+  textmsg("Stopping rg_dataProcess thread")
+  end 
+  end 
+  def rg_index_get():
+  return rg_index
+  end 
+  
+  #======    End of OnRobot RG Engine    ======#
+  rg_mounting_angle_arr[0] = 0.0
+  rg_fingertip_arr[0] = 4.599999904632568
+  rg_Depth_arr[0] = 17.29999923706054
+  textmsg(on_devices_primary_log, ": Quick Changer + RG2 + [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]")
+  on_install_tcp = False
+  on_follow_tcp = False
+  on_tcp_active_is_primary = True
+  on_tcp_vision_primary = p[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  on_cog_vision_primary = p[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  on_mass_vision_primary = 0.0
+  on_tcp_qc_primary = p[0.0, 0.0, 0.0136, 0.0, 0.0, 0.0]
+  on_cog_qc_primary = p[0.0, 0.0, 0.004, 0.0, 0.0, 0.0]
+  on_mass_qc_primary = 0.06
+  on_tcp_gripper_static_primary = rg_mount_tcp(rg_mounting_angle_arr[0])
+  on_cog_gripper_primary = rg_mount_cog(rg_mounting_angle_arr[0])
+  on_mass_gripper_primary = 0.78
+  on_tcp_tool_primary = p[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  on_cog_tool_primary = p[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  on_mass_tool_primary = 0.0
+  
+  #======    End of OnRobot RG Depth    ======#
+  #======    OnRobot RG Width Messages    ======#
+  
+  rg_grip_title="OnRobot - RG 그립"
+  rg_grip_return_error_n1="RG 그립 명령이 오류와 함께 반환되었습니다.<br>필요한 너비가 제한 사이에 있는지 확인하십시오.<br>프로그램이 중지됐습니다."
+  
+  #======    End of OnRobot RG Width Messages    ======#
+  #======    OnRobot RG Width    ======#
+  
+  RG_MIN_WIDTH=0
+  RG_MAX_WIDTH_RG2=110
+  RG_MAX_WIDTH_RG6=160
+  RG_MIN_FORCE=0
+  RG_MAX_FORCE_RG2=40
+  RG_MAX_FORCE_RG6=120
+  rg__grip_param_warning_width="The parameter 'width' is out of the limits. Limited value sent: "
+  rg__grip_param_warning_force="The parameter 'force' is out of the limits. Limited value sent: "
+  def rg_depth_compensate(tool_index,start_depth_mm):
+  local timeout=0
+  while not rg_Busy_arr[tool_index]:
+  sleep(0.008)
+  timeout=timeout+1
+  if timeout>20:
+  break
+  end
+  end
+  local start_pose=get_forward_kin()
+  if(tool_index==ON_DI_SECONDARY):
+  local tcp_static=on_tcp_static_secondary
+  else:
+  local tcp_static=on_tcp_static_primary
+  end 
+  local t_w_rg=pose_trans(get_actual_tool_flange_pose(),tcp_static)
+  local t_rg_w=pose_inv(t_w_rg)
+  local compensation_depth_mm=0
+  local after_ready_continue_count=10
+  while True:
+  local busy=rg_Busy_arr[tool_index]
+  if not busy:
+  if after_ready_continue_count>0:
+  after_ready_continue_count=after_ready_continue_count-1
+  else:
+  break
+  end
+  end
+  local measure_depth_mm=rg_Depth_arr[tool_index]
+  compensation_depth_mm=measure_depth_mm-start_depth_mm
+  local target_pose=pose_add(start_pose,pose_trans(pose_trans(t_w_rg,p[0,0,compensation_depth_mm/1000.0,0,0,0]),t_rg_w))
+  servoj(get_inverse_kin(target_pose),t=0.008,lookahead_time=0.033,gain=1500)
+  end
+  stopj(20)
+  end
+  def rg_grip(width,force,tool_index=0,blocking=True,depth_comp=False,popupmsg=True):
+  if ON_DEBUG_LOG:
+  textmsg("RG Grip start..")
+  end 
+  local retVal=0
+  local limitOffset=(2.0*rg_fingertip_arr[tool_index])
+  local width2send=width
+  if limitOffset>0:
+  local minWidth=RG_MIN_WIDTH
+  else:
+  local minWidth=RG_MIN_WIDTH-limitOffset
+  end 
+  if not(width2send>=minWidth):
+  width2send=minWidth
+  textmsg(rg__grip_param_warning_width,width2send)
+  elif not(force>=RG_MIN_FORCE):
+  force=RG_MIN_FORCE
+  textmsg(rg__grip_param_warning_force,force)
+  end 
+  if(rg_Device_ID_arr[tool_index]==RG_DEVICE_ID_RG6):
+  if not(width2send<=RG_MAX_WIDTH_RG6-limitOffset):
+  width2send=RG_MAX_WIDTH_RG6-limitOffset
+  textmsg(rg__grip_param_warning_width,width2send)
+  elif not(force<=RG_MAX_FORCE_RG6):
+  force=RG_MAX_FORCE_RG6
+  textmsg(rg__grip_param_warning_force,force)
+  end 
+  else:
+  if not(width2send<=RG_MAX_WIDTH_RG2-limitOffset):
+  width2send=RG_MAX_WIDTH_RG2-limitOffset
+  textmsg(rg__grip_param_warning_width,width2send)
+  elif not((force<=RG_MAX_FORCE_RG2)):
+  force=RG_MAX_FORCE_RG2
+  textmsg(rg__grip_param_warning_force,force)
+  end 
+  end 
+  rg_Grip_guard_arr[tool_index]=False
+  sync()
+  if(tool_index==ON_DI_SECONDARY):
+  local isPrimary=False
+  else:
+  local isPrimary=True
+  end 
+  if(on_follow_tcp):
+  on_tcp_set_actual_to(isPrimary)
+  end 
+  if depth_comp:
+  local start_depth_mm=rg_Depth_arr[tool_index]
+  end 
+  sync()
+  retVal=on_xmlrpc.rg_grip(tool_index,width2send+0.0,force+0.0)
+  if(retVal!=0):
+  popup(rg_grip_return_error_n1,rg_grip_title,error=True,blocking=False)
+  halt
+  end 
+  if depth_comp:
+  rg_depth_compensate(tool_index,start_depth_mm)
+  end 
+  if blocking:
+  if not depth_comp:
+  local timeout=0
+  while not rg_Busy_arr[tool_index]:
+  sleep(0.008)
+  timeout=timeout+1
+  if timeout>20:
+  break
+  end 
+  end 
+  end 
+  while(rg_Busy_arr[tool_index]==True):
+  sync()
+  end 
+  end 
+  if(on_follow_tcp):
+  on_tcp_update(isPrimary)
+  end 
+  if ON_DEBUG_LOG:
+  textmsg("RG Grip ended.")
+  end 
+  return retVal
+  end 
+  
+  #======    End of OnRobot RG Width    ======#
+  #======    OnRobot VG Monitor Messages    ======#
+  
+  rg_monitor_error_title="OnRobot - RG 그립 손실"
+  rg_monitor_grip_lost_error="그립 손실이 감지되었습니다.<br>프로그램이 중지되었습니다."
+  
+  #======    End of OnRobot VG Monitor Messages    ======#
+  #======    OnRobot RG Monitor    ======#
+  
+  thread rg_monitor_thread():
+  while True:
+  sync()
+  local rg_error=False
+  if(rg_index==ON_DI_DUAL):
+  local tool_index=ON_DI_SECONDARY
+  rg_error=rg_monitor_check(tool_index)
+  local tool_index=ON_DI_PRIMARY
+  else:
+  local tool_index=rg_index
+  end 
+  rg_error=rg_error or rg_monitor_check(tool_index)
+  if rg_error:
+  halt
+  end 
+  end 
+  end 
+  def rg_monitor_check(tool_index=0):
+  local error=False
+  if rg_Grip_guard_arr[tool_index]and not rg_Grip_detected_arr[tool_index]:
+  popup(rg_monitor_grip_lost_error,title=rg_monitor_error_title,error=True,blocking=False)
+  rg_payload_set(0,tool_index=tool_index)
+  error=True
+  end 
+  return error
+  end 
+  
+  #======    End of OnRobot RG Monitor    ======#
+  #======    OnRobot Run    ======#
+  
+  textmsg(on_xmlrpc_start_ip,on_device_ip)
+  on_portopen_javaSocket()
+  sync()
+  on_rtde_feed_open()
+  sync()
+  local gripperWDs=binary_list_to_integer(on_gripper)
+  if gripperWDs==0:
+  gripperWDs=-1
+  else:
+  gripperWDs=floor(gripperWDs/2)
+  end 
+  on_set_rtde_watchdog(updateHz=0.2,ftWD=on_ft,gripperWD=gripperWDs)
+  sync()
+  on_dataRead_running=True
+  sync()
+  on_dataRead_thrd=run on_dataRead_thread()
+  sync()
+  on_tcp_init_primary()
+  on_payload_init_primary()
+  
+  on_tcp_set_actual_to(on_tcp_active_is_primary)
+  if(on_follow_tcp):
+  on_payload_set_actual()
+  end 
+  
+  #======    End of OnRobot Run    ======#
+  #======    OnRobot QC Start    ======#
+  
+  if(on_toolConnector):
+  tc_setup_tool()
+  end 
+  sync()
+  
+  #======    End of OnRobot QC Start    ======#
+  #======    OnRobot RG Run    ======#
+  
+  def rg_wait_for_init(tool_index):
+  local rg_timeout=0
+  while not((rg_Device_ID_arr[tool_index]==RG_DEVICE_ID_RG2)or(rg_Device_ID_arr[tool_index]==RG_DEVICE_ID_RG6)):
+  sync()
+  rg_timeout=rg_timeout+1
+  if(rg_timeout>ON_INIT_TIMEOUT):
+  popup(rg_device_id_timeout,rg_error_title,error=True,blocking=False)
+  halt
+  end 
+  end 
+  if ON_DEBUG_LOG:
+  textmsg("Identified RG: ",rg_Device_ID_arr[tool_index])
+  end 
+  end 
+  rg_dataRead_running=True
+  sync()
+  rg_dataRead_thrd=run rg_dataRead_thread()
+  sync()
+  textmsg(rg_device_id_waiting)
+  if(rg_index==ON_DI_DUAL):
+  rg_wait_for_init(ON_DI_PRIMARY)
+  rg_wait_for_init(ON_DI_SECONDARY)
+  else:
+  rg_wait_for_init(rg_index)
+  end 
+  sync()
+  rg_dataProcess_running=True
+  sync()
+  rg_dataProcess_thrd=run rg_dataProcess_thread()
+  sync()
+  rg_watchdog_start_thrd=run rg_start_watchdog_thread()
+  sync()
+  rg_monitor_thread_handle=run rg_monitor_thread()
+  sync()
+  
+  #======    End of OnRobot RG Run    ======#
+  # end: URCap Installation Node
+  global before_start_p=p[.197876409883, -.980373070850, .369698321515, .948611502179, 2.869699486023, -.063753365827]
+  global before_start_q=[5.077515602111816, -2.139031072656149, -1.4064760208129883, -1.059495286350586, 1.6286559104919434, 1.0058789253234863]
+  global start_p1_p=p[.197876409824, -.980373070696, .323147974984, .948611501599, 2.869699487026, -.063753366795]
+  global start_p1_q=[5.0775308954077705, -2.1717497310399985, -1.4424237043905226, -0.9908512117628829, 1.6288201658174497, 1.0055166977577858]
+  global p2_p=p[.179198206224, -.973967845065, .318572773873, .659111782265, 3.003900830685, -.026437057174]
+  global p2_q=[5.064121246337891, -2.1633182964720667, -1.4507713317871094, -1.0485227865031739, 1.6102032661437988, 0.7836856842041016]
+  global p3_p=p[.102069144197, -.978382219961, .297611366956, .111563772165, 2.975476126747, -.110253711327]
+  global p3_q=[4.977137565612793, -2.170033117333883, -1.500941276550293, -0.922478513126709, 1.696382999420166, 0.34566354751586914]
+  global p3_up_p=p[.059826386066, -.994593020870, .322799085462, .848143930303, 2.586988057126, .309882390696]
+  global p3_up_q=[4.8945511314473755, -2.1920076971737696, -1.4043884479566975, -1.1207585980153087, 2.023879289713694, 0.8137927021772947]
+  global p4_up_p=p[.139668719387, -.994593020659, .329041418817, .848143927425, 2.586988049198, .309882395933]
+  global p4_up_q=[4.973181844313247, -2.1968671026202546, -1.3930425411406508, -1.088425994033022, 2.022661054864516, 0.9012313395195182]
+  global p4_p=p[.199134653127, -.963593206312, .320155671324, .881686112703, 2.853856588473, .002355527203]
+  global p4_q=[5.078078269958496, -2.152935644189352, -1.4777030944824219, -0.9874876302531739, 1.686300277709961, 0.9692025184631348]
+  global p5_p=p[.155484245761, -.947582322477, .302026923327, .270803139895, 2.936997290219, -.141542471406]
+  global p5_q=[5.039721965789795, -2.132197996179098, -1.5684404373168945, -0.8471101087382813, 1.6972241401672363, 0.5199770927429199]
+  global p6_p=p[.105361516964, -.949173076658, .292677443781, .218229326253, 2.980691898489, -.140234197772]
+  global p6_q=[4.991585731506348, -2.132329603234762, -1.5798349380493164, -0.8606508535197754, 1.6721439361572266, 0.43080949783325195]
+  global p6_up_p=p[.057357208240, -.974221210578, .323831414916, .848143913723, 2.586988011473, .309882421261]
+  global p6_up_q=[4.895818074240932, -2.1607936792990357, -1.4550825750340879, -1.1006529802698974, 2.0240304377462977, 0.815200671009516]
+  global p7_up_p=p[.151029017440, -.974221210287, .323831414917, .848143904342, 2.586987975726, .309882443874]
+  global p7_up_q=[4.989796415109005, -2.172712026306158, -1.4460234503370746, -1.0514534893074803, 2.022179697705198, 0.9196234731240414]
+  global p7_p=p[.208082225886, -.948088311996, .315709890469, .839403460114, 2.881294819349, .017770678525]
+  global p7_q=[5.093106269836426, -2.1376644573607386, -1.5074567794799805, -0.9900491994670411, 1.6816973686218262, 0.9507856369018555]
+  global p8_p=p[.170704467240, -.947360948160, .302628081479, .101917180202, 3.002356037025, -.079819140100]
+  global p8_q=[5.058048248291016, -2.1354104481139125, -1.543257713317871, -0.9339340490153809, 1.67100191116333, 0.417142391204834]
+  global p9_p=p[.098216050642, -.952396677698, .298733935721, .115914387140, 2.991795361890, -.054551335374]
+  global p9_q=[4.980734825134277, -2.132977148095602, -1.550410270690918, -0.9498909276774903, 1.693138599395752, 0.34930849075317383]
+  global p9_up_p=p[.059502017193, -.954914659613, .330764551598, .848143895365, 2.586987952057, .309882459763]
+  global p9_up_q=[4.901717381140553, -2.1272964713353026, -1.4975837547724282, -1.0887099143856158, 2.0241656510875377, 0.8218166934961186]
+  global p10_up_p=p[.157056419577, -.954914658714, .321051999194, .848143886026, 2.586987917730, .309882481417]
+  global p10_up_q=[5.001368065587445, -2.148132963815307, -1.494104150526666, -1.0222830471692026, 2.0218003031807825, 0.9324368062884981]
+  global p10_p=p[.237478775933, -.921159722832, .319734495676, .668196013719, 2.926479813259, -.119242875659]
+  global p10_q=[5.1397552490234375, -2.1019188366331996, -1.5753889083862305, -0.888840989475586, 1.6252026557922363, 0.8788657188415527]
+  global p11_p=p[.173851537718, -.915559565037, .294689469066, .736753886925, 2.905334431109, .015068725281]
+  global p11_q=[5.070792198181152, -2.1005646191039027, -1.6109533309936523, -0.9269192975810547, 1.6883912086486816, 0.8581204414367676]
+  global p11_up_p=p[.171995385864, -.908336590971, .349194418039, .727536626826, 2.878695509805, -.045850457333]
+  global p11_up_q=[5.071750640869141, -2.0424686870970667, -1.6059141159057617, -0.9403861326030274, 1.6876702308654785, 0.860590934753418]
+  global p12_up_p=p[.177994394703, -.938938385137, .320516450208, .848143866023, 2.586987847860, .309882525900]
+  global p12_up_q=[5.027455442353665, -2.130580615236033, -1.5274261680266932, -0.9937450186668739, 2.020478246804071, 0.9613532233892672]
+  global p12_p=p[.217617732598, -.922143213764, .309519207418, .690372865083, 2.818801545617, .083156276883]
+  global p12_q=[5.0996856689453125, -2.113582273522848, -1.5686922073364258, -0.9353464406779786, 1.7902112007141113, 0.8767790794372559]
+  global p13_p=p[.211795018234, -.897088615256, .304668210557, .767293990024, 2.991256999786, -.002267654424]
+  global p13_q=[5.127368927001953, -2.076101919213766, -1.6180543899536133, -0.9843014043620606, 1.6053709983825684, 0.9166965484619141]
+  global p13_up_p=p[.209673508250, -.892434965685, .355378605460, .757030215021, 2.957800342863, -.069688792792]
+  global p13_up_q=[5.127357006072998, -2.024604936639303, -1.6107492446899414, -0.9872716230205079, 1.6049389839172363, 0.9167442321777344]
+  global p14_up_p=p[.183432022673, -.917326834384, .325814223754, .848143850549, 2.586987802507, .309882554897]
+  global p14_up_q=[5.040310658977389, -2.09722198183076, -1.5729770122263655, -0.975257859549215, 2.019787835701221, 0.9756430247872586]
+  global p14_p=p[.232432922638, -.910867297635, .310678560023, .678421833019, 2.851962830847, .113004148187]
+  global p14_q=[5.120645999908447, -2.1025778255858363, -1.5754499435424805, -0.9709776204875489, 1.7764945030212402, 0.8806881904602051]
+  global p15_p=p[.218775448431, -.873460359323, .298933255258, .732916581736, 2.971421283002, -.067379415814]
+  global p15_q=[5.146145343780518, -2.0493604145445765, -1.6861772537231445, -0.8925154966166993, 1.5996875762939453, 0.9173078536987305]
+  global p15_up_p=p[.216275248866, -.868110315223, .337011595984, .724981030391, 2.943815768424, -.118345111900]
+  global p15_up_q=[5.1461334228515625, -2.006176610986227, -1.6862497329711914, -0.8921445173076172, 1.599639892578125, 0.9173316955566406]
+  global p16_up_p=p[.195712616562, -.897771875409, .334189385694, .848149366973, 2.587010515055, .309868989158]
+  global p16_up_q=[5.060120420030412, -2.0662955847968973, -1.6080801654651964, -0.9614182220485334, 2.018435375006341, 0.9976375837226599]
+  global p16_p=p[.255950763886, -.894158044810, .314730297856, .717055316570, 2.917917981546, .107429035954]
+  global p16_q=[5.159045219421387, -2.08375944713735, -1.586674690246582, -1.0116217893413086, 1.7136883735656738, 0.9297690391540527]
+  global p17_p=p[.216423554721, -.864064389372, .294310919209, .763743975125, 2.931735214590, .031500491276]
+  global p17_q=[5.139671325683594, -2.0434614620604457, -1.6983003616333008, -0.9164450925639649, 1.6643919944763184, 0.9382643699645996]
+  global p17_up_p=p[.215598280578, -.861262440848, .337515472359, .751084567546, 2.899847254157, -.025364090705]
+  global p17_up_q=[5.139791488647461, -1.9992333851256312, -1.6907024383544922, -0.9174741071513672, 1.6670827865600586, 0.9382400512695312]
+  global p18_up_p=p[.196784168745, -.879244874715, .321947813631, .848149359018, 2.587010488618, .309869005373]
+  global p18_up_q=[5.068392545292916, -2.05154419294095, -1.6577057376587891, -0.922577831059856, 2.017959406227021, 1.0066807048922042]
+  global p18_p=p[.275168370599, -.878730009338, .316766185880, .683513991389, 2.960229979801, .109301434099]
+  global p18_q=[5.188638210296631, -2.068911214868063, -1.600611686706543, -1.0323327344707032, 1.6880550384521484, 0.9298286437988281]
+  global p19_p=p[.237964330091, -.854183662099, .299611815333, .802902518537, 2.970311306357, .081556927275]
+  global p19_q=[5.168989181518555, -2.0343929729857386, -1.6875085830688477, -0.9886544507792969, 1.6471805572509766, 0.9836912155151367]
+  global p19_up_p=p[.238724832207, -.850030054695, .346892477185, .786376422733, 2.926146541953, .042154453082]
+  global p19_up_q=[5.169336318969727, -1.9864098034300746, -1.6771745681762695, -0.9965065282634278, 1.6663990020751953, 0.983726978302002]
+  global p20_up_p=p[.208687030588, -.856922094853, .322653960891, .848149343106, 2.587010416869, .309869049053]
+  global p20_up_q=[5.0902660437783105, -2.0241900100271764, -1.7020184236330929, -0.8950470390442469, 2.0162198293831395, 1.0308488788036436]
+  global p20_p=p[.285110933410, -.859419490814, .317220937512, .711682469983, 2.949772342472, .109778068319]
+  global p20_q=[5.208100318908691, -2.0464288196959437, -1.6368303298950195, -1.0127762121013184, 1.6908068656921387, 0.9692740440368652]
+  global p21_p=p[.246721465607, -.823472455028, .294223626718, .855457817087, 2.921653786498, .059681772738]
+  global p21_q=[5.19239616394043, -2.0010134182372035, -1.7609548568725586, -0.9119799894145508, 1.6615800857543945, 1.050255298614502]
+  global p21_up_p=p[.250177419386, -.824571612671, .353412807741, .839567523291, 2.883075836572, .040410675118]
+  global p21_up_q=[5.192456245422363, -1.9498535595335902, -1.7247323989868164, -0.961477593784668, 1.683079719543457, 1.050255298614502]
+  global p22_up_p=p[.217802734936, -.839257135869, .313751035919, .848149332827, 2.587010381376, .309869070485]
+  global p22_up_q=[5.107925780194295, -2.011794580493979, -1.7424256127889084, -0.8585804306578879, 2.0146820380387247, 1.0502473156287637]
+  global p22_p=p[.280238549326, -.827346275770, .310648060460, .419033008224, 2.952276001398, -.001494984120]
+  global p22_q=[5.220943450927734, -2.00441898922109, -1.7374448776245117, -0.8730471891215821, 1.6910834312438965, 0.7951245307922363]
+  global p23_p=p[.255126566505, -.800326402675, .296798222024, .697021715091, 2.917714812024, -.105734469848]
+  global p23_q=[5.220273494720459, -1.9689766369261683, -1.8345212936401367, -0.7626512807658692, 1.6204910278320312, 0.9789566993713379]
+  global p23_up_p=p[.251997863648, -.788996681137, .342720688742, .687820160363, 2.895072368368, -.098058140352]
+  global p23_up_q=[5.220656394958496, -1.907755037347311, -1.829686164855957, -0.815532998447754, 1.6415095329284668, 0.9791965484619141]
+  global sq_p1_up_p=p[.201868328655, -.950009246529, .343781233280, 2.582213884105, 1.418213343518, .152241754587]
+  global sq_p1_up_q=[5.0854010581970215, -2.113126417199606, -1.5186853408813477, -0.9032891553691407, 1.6902055740356445, 2.5193238258361816]
+  global sq_p1_p=p[.207360799688, -.943174072072, .312057987650, 2.528914548294, 1.406590887700, .157480056294]
+  global sq_p1_q=[5.092100143432617, -2.1312033138670863, -1.5680456161499023, -0.7844241422465821, 1.7016105651855469, 2.5192646980285645]
+  global sq_p2_p=p[.271384922438, -.765370373526, .294532981800, 2.277747824323, 1.668455722205, .427128966439]
+  global sq_p2_q=[5.220884323120117, -1.953865190545553, -1.9113035202026367, -0.590930776005127, 1.8935227394104004, 2.4255566596984863]
+  global u50920u51060u54252u51064u53944_1_p=p[.239475898150, -.761060189090, .367813344831, 2.277747823542, 1.668455721372, .427128967492]
+  global u50920u51060u54252u51064u53944_1_q=[5.186726561507079, -1.856438258536774, -1.8864591232611794, -0.7244194404660149, 1.9016867256984458, 2.3912181531963306]
+  while (True):
+    $ 1 "로봇 프로그램"
+    $ 2 "기다림: 3.0"
+    sleep(3.0)
+    $ 3 "MoveL"
+    $ 4 "before_start" "breakAfter"
+    movel(before_start_p, a=0.5, v=0.3)
+    $ 5 "start_p1" "breakAfter"
+    movel(start_p1_p, a=0.5, v=0.3)
+    $ 6 "포스"
+    sleep(0.02)
+    zero_ftsensor()
+    force_mode(p[0.0,0.0,0.0,0.0,0.0,0.0], [0, 0, 1, 0, 0, 0], [0.0, 0.0, -6.0, 0.0, 0.0, 0.0], 2, [0.1, 0.1, 0.3, 0.3490658503988659, 0.3490658503988659, 0.3490658503988659])
+    $ 7 "start_p1" "noBreak"
+    movel(start_p1_p, a=0.5, v=0.3)
+    $ 8 "p2" "noBreak"
+    movel(p2_p, a=0.5, v=0.3)
+    $ 9 "p3" "noBreak"
+    movel(p3_p, a=0.5, v=0.3)
+    end_force_mode()
+    stopl(5.0)
+    $ 10 "기다림: 0.01"
+    sleep(0.01)
+    $ 11 "p3_up" "breakAfter"
+    movel(p3_up_p, a=0.5, v=0.3, r=0.005)
+    $ 12 "p4_up" "breakAfter"
+    movel(p4_up_p, a=0.5, v=0.3, r=0.005)
+    $ 13 "p4" "breakAfter"
+    movel(p4_p, a=0.5, v=0.3)
+    $ 14 "포스"
+    sleep(0.02)
+    zero_ftsensor()
+    force_mode(p[0.0,0.0,0.0,0.0,0.0,0.0], [0, 0, 1, 0, 0, 0], [0.0, 0.0, -6.0, 0.0, 0.0, 0.0], 2, [0.1, 0.1, 0.3, 0.3490658503988659, 0.3490658503988659, 0.3490658503988659])
+    $ 15 "p4" "noBreak"
+    movel(p4_p, a=0.5, v=0.3)
+    $ 16 "p5" "noBreak"
+    movel(p5_p, a=0.5, v=0.3)
+    $ 17 "p6" "noBreak"
+    movel(p6_p, a=0.5, v=0.3)
+    end_force_mode()
+    stopl(5.0)
+    $ 18 "기다림: 0.01"
+    sleep(0.01)
+    $ 19 "p6_up" "breakAfter"
+    movel(p6_up_p, a=0.5, v=0.3, r=0.003)
+    $ 20 "p7_up" "breakAfter"
+    movel(p7_up_p, a=0.5, v=0.3, r=0.003)
+    $ 21 "p7" "breakAfter"
+    movel(p7_p, a=0.5, v=0.3)
+    $ 22 "포스"
+    sleep(0.02)
+    zero_ftsensor()
+    force_mode(p[0.0,0.0,0.0,0.0,0.0,0.0], [0, 0, 1, 0, 0, 0], [0.0, 0.0, -6.0, 0.0, 0.0, 0.0], 2, [0.1, 0.1, 0.3, 0.3490658503988659, 0.3490658503988659, 0.3490658503988659])
+    $ 23 "p7" "noBreak"
+    movel(p7_p, a=0.5, v=0.3)
+    $ 24 "p8" "noBreak"
+    movel(p8_p, a=0.5, v=0.3)
+    $ 25 "p9" "noBreak"
+    movel(p9_p, a=0.5, v=0.3)
+    end_force_mode()
+    stopl(5.0)
+    $ 26 "기다림: 0.01"
+    sleep(0.01)
+    $ 27 "p9_up" "breakAfter"
+    movel(p9_up_p, a=0.5, v=0.3, r=0.003)
+    $ 28 "p10_up" "breakAfter"
+    movel(p10_up_p, a=0.5, v=0.3, r=0.003)
+    $ 29 "p10" "breakAfter"
+    movel(p10_p, a=0.5, v=0.3)
+    $ 30 "포스"
+    sleep(0.02)
+    zero_ftsensor()
+    force_mode(p[0.0,0.0,0.0,0.0,0.0,0.0], [0, 0, 1, 0, 0, 0], [0.0, 0.0, -6.0, 0.0, 0.0, 0.0], 2, [0.1, 0.1, 0.3, 0.3490658503988659, 0.3490658503988659, 0.3490658503988659])
+    $ 31 "p10" "noBreak"
+    movel(p10_p, a=0.5, v=0.3)
+    $ 32 "p11" "noBreak"
+    movel(p11_p, a=0.5, v=0.3)
+    end_force_mode()
+    stopl(5.0)
+    $ 33 "기다림: 0.01"
+    sleep(0.01)
+    $ 34 "p11_up" "breakAfter"
+    movel(p11_up_p, a=0.5, v=0.3, r=0.003)
+    $ 35 "p12_up" "breakAfter"
+    movel(p12_up_p, a=0.5, v=0.3, r=0.003)
+    $ 36 "p12" "breakAfter"
+    movel(p12_p, a=0.5, v=0.3)
+    $ 37 "포스"
+    sleep(0.02)
+    zero_ftsensor()
+    force_mode(p[0.0,0.0,0.0,0.0,0.0,0.0], [0, 0, 1, 0, 0, 0], [0.0, 0.0, -6.0, 0.0, 0.0, 0.0], 2, [0.1, 0.1, 0.3, 0.3490658503988659, 0.3490658503988659, 0.3490658503988659])
+    $ 38 "p12" "noBreak"
+    movel(p12_p, a=0.5, v=0.3)
+    $ 39 "p13" "noBreak"
+    movel(p13_p, a=0.5, v=0.3)
+    end_force_mode()
+    stopl(5.0)
+    $ 40 "기다림: 0.01"
+    sleep(0.01)
+    $ 41 "p13_up" "breakAfter"
+    movel(p13_up_p, a=0.5, v=0.3, r=0.003)
+    $ 42 "p14_up" "breakAfter"
+    movel(p14_up_p, a=0.5, v=0.3, r=0.003)
+    $ 43 "p14" "breakAfter"
+    movel(p14_p, a=0.5, v=0.3)
+    $ 44 "포스"
+    sleep(0.02)
+    zero_ftsensor()
+    force_mode(p[0.0,0.0,0.0,0.0,0.0,0.0], [0, 0, 1, 0, 0, 0], [0.0, 0.0, -6.0, 0.0, 0.0, 0.0], 2, [0.1, 0.1, 0.3, 0.3490658503988659, 0.3490658503988659, 0.3490658503988659])
+    $ 45 "p14" "noBreak"
+    movel(p14_p, a=0.5, v=0.3)
+    $ 46 "p15" "noBreak"
+    movel(p15_p, a=0.5, v=0.3)
+    end_force_mode()
+    stopl(5.0)
+    $ 47 "기다림: 0.01"
+    sleep(0.01)
+    $ 48 "p15_up" "breakAfter"
+    movel(p15_up_p, a=0.5, v=0.3, r=0.003)
+    $ 49 "p16_up" "breakAfter"
+    movel(p16_up_p, a=0.5, v=0.3, r=0.003)
+    $ 50 "p16" "breakAfter"
+    movel(p16_p, a=0.5, v=0.3)
+    $ 51 "포스"
+    sleep(0.02)
+    zero_ftsensor()
+    force_mode(p[0.0,0.0,0.0,0.0,0.0,0.0], [0, 0, 1, 0, 0, 0], [0.0, 0.0, -6.0, 0.0, 0.0, 0.0], 2, [0.1, 0.1, 0.3, 0.3490658503988659, 0.3490658503988659, 0.3490658503988659])
+    $ 52 "p16" "noBreak"
+    movel(p16_p, a=0.5, v=0.3)
+    $ 53 "p17" "noBreak"
+    movel(p17_p, a=0.5, v=0.3)
+    end_force_mode()
+    stopl(5.0)
+    $ 54 "기다림: 0.01"
+    sleep(0.01)
+    $ 55 "p17_up" "breakAfter"
+    movel(p17_up_p, a=0.5, v=0.3, r=0.003)
+    $ 56 "p18_up" "breakAfter"
+    movel(p18_up_p, a=0.5, v=0.3, r=0.003)
+    $ 57 "p18" "breakAfter"
+    movel(p18_p, a=0.5, v=0.3)
+    $ 58 "포스"
+    sleep(0.02)
+    zero_ftsensor()
+    force_mode(p[0.0,0.0,0.0,0.0,0.0,0.0], [0, 0, 1, 0, 0, 0], [0.0, 0.0, -6.0, 0.0, 0.0, 0.0], 2, [0.1, 0.1, 0.3, 0.3490658503988659, 0.3490658503988659, 0.3490658503988659])
+    $ 59 "p18" "noBreak"
+    movel(p18_p, a=0.5, v=0.3)
+    $ 60 "p19" "noBreak"
+    movel(p19_p, a=0.5, v=0.3)
+    end_force_mode()
+    stopl(5.0)
+    $ 61 "기다림: 0.01"
+    sleep(0.01)
+    $ 62 "p19_up" "breakAfter"
+    movel(p19_up_p, a=0.5, v=0.3, r=0.003)
+    $ 63 "p20_up" "breakAfter"
+    movel(p20_up_p, a=0.5, v=0.3, r=0.003)
+    $ 64 "p20" "breakAfter"
+    movel(p20_p, a=0.5, v=0.3)
+    $ 65 "포스"
+    sleep(0.02)
+    zero_ftsensor()
+    force_mode(p[0.0,0.0,0.0,0.0,0.0,0.0], [0, 0, 1, 0, 0, 0], [0.0, 0.0, -6.0, 0.0, 0.0, 0.0], 2, [0.1, 0.1, 0.3, 0.3490658503988659, 0.3490658503988659, 0.3490658503988659])
+    $ 66 "p20" "noBreak"
+    movel(p20_p, a=0.5, v=0.3)
+    $ 67 "p21" "noBreak"
+    movel(p21_p, a=0.5, v=0.3)
+    end_force_mode()
+    stopl(5.0)
+    $ 68 "기다림: 0.01"
+    sleep(0.01)
+    $ 69 "p21_up" "breakAfter"
+    movel(p21_up_p, a=0.5, v=0.3, r=0.003)
+    $ 70 "p22_up" "breakAfter"
+    movel(p22_up_p, a=0.5, v=0.3, r=0.003)
+    $ 71 "p22" "breakAfter"
+    movel(p22_p, a=0.5, v=0.3)
+    $ 72 "포스"
+    sleep(0.02)
+    zero_ftsensor()
+    force_mode(p[0.0,0.0,0.0,0.0,0.0,0.0], [0, 0, 1, 0, 0, 0], [0.0, 0.0, -6.0, 0.0, 0.0, 0.0], 2, [0.1, 0.1, 0.3, 0.3490658503988659, 0.3490658503988659, 0.3490658503988659])
+    $ 73 "p22" "noBreak"
+    movel(p22_p, a=0.5, v=0.3)
+    $ 74 "p23" "noBreak"
+    movel(p23_p, a=0.5, v=0.3)
+    end_force_mode()
+    stopl(5.0)
+    $ 75 "기다림: 0.01"
+    sleep(0.01)
+    $ 76 "p23_up" "breakAfter"
+    movel(p23_up_p, a=0.5, v=0.3, r=0.003)
+    $ 77 "sq_p1_up" "breakAfter"
+    movel(sq_p1_up_p, a=0.5, v=0.3, r=0.003)
+    $ 78 "sq_p1" "breakAfter"
+    movel(sq_p1_p, a=0.5, v=0.3)
+    $ 79 "포스"
+    sleep(0.02)
+    zero_ftsensor()
+    force_mode(p[0.0,0.0,0.0,0.0,0.0,0.0], [0, 0, 1, 0, 0, 0], [0.0, 0.0, -7.0, 0.0, 0.0, 0.0], 2, [0.1, 0.1, 0.3, 0.3490658503988659, 0.3490658503988659, 0.3490658503988659])
+    $ 80 "sq_p1" "noBreak"
+    movel(sq_p1_p, a=0.5, v=0.3)
+    $ 81 "sq_p2" "noBreak"
+    movel(sq_p2_p, a=0.5, v=0.3)
+    end_force_mode()
+    stopl(5.0)
+    $ 82 "웨이포인트_1" "breakAfter"
+    movel(u50920u51060u54252u51064u53944_1_p, a=0.5, v=0.3)
+  end
+end

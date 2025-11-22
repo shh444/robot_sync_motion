@@ -1,0 +1,10 @@
+ 프로그램
+   BeforeStart
+     MoveJ
+       웨이포인트_2
+       웨이포인트_3
+   로봇 프로그램
+     MoveL
+       wp
+     기다림: 0.1
+     'MoveJ'
